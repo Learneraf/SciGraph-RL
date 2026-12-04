@@ -1,0 +1,18 @@
+# Model weights, caches, and large datasets
+.cache/
+cache/
+checkpoints/
+data/
+outputs/
+
+# Heavy RL rollout traces and raw logs
+results/logs/
+results/rollouts_*/
+
+# Python & IDE artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.DS_Store
