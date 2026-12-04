@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="550" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#222">GRPO Training Dynamics: Ours (Cost-Asymmetric) vs B4 (Uniform-Cost)</text>
+<text x="305.0" y="56" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#222">Mean Trajectory Reward (critic/score/mean)</text>
+<rect x="90" y="70" width="430" height="410" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="90" y1="480.0" x2="520" y2="480.0" stroke="#eee" stroke-width="1"/>
+<text x="82" y="484.0" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">0.00</text>
+<line x1="90" y1="377.5" x2="520" y2="377.5" stroke="#eee" stroke-width="1"/>
+<text x="82" y="381.5" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">0.46</text>
+<line x1="90" y1="275.0" x2="520" y2="275.0" stroke="#eee" stroke-width="1"/>
+<text x="82" y="279.0" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">0.91</text>
+<line x1="90" y1="172.5" x2="520" y2="172.5" stroke="#eee" stroke-width="1"/>
+<text x="82" y="176.5" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">1.37</text>
+<line x1="90" y1="70.0" x2="520" y2="70.0" stroke="#eee" stroke-width="1"/>
+<text x="82" y="74.0" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">1.82</text>
+<path d="M116.9,323.6 L143.8,312.3 L170.6,334.7 L197.5,278.8 L224.4,302.2 L251.2,347.3 L278.1,280.8 L305.0,320.5 L331.9,342.8 L358.8,324.4 L385.6,301.8 L412.5,301.5 L439.4,338.2 L466.2,329.1 L493.1,430.1 L520.0,343.1" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M116.9,128.5 L143.8,154.2 L170.6,198.4 L197.5,130.8 L224.4,140.7 L251.2,221.2 L278.1,103.8 L305.0,149.9 L331.9,179.2 L358.8,136.9 L385.6,138.0 L412.5,210.2 L439.4,200.4 L466.2,162.3 L493.1,302.3 L520.0,193.9" fill="none" stroke="#16a085" stroke-width="2.5"/>
+<text x="305.0" y="536" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#333">GRPO Step (1..16) | Red=B4 Uniform, Teal=Ours</text>
+<text x="825.0" y="56" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#222">Mean VLM Calls per Rollout Trajectory</text>
+<rect x="610" y="70" width="430" height="410" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="610" y1="480.0" x2="1040" y2="480.0" stroke="#eee" stroke-width="1"/>
+<text x="602" y="484.0" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">0.00</text>
+<line x1="610" y1="377.5" x2="1040" y2="377.5" stroke="#eee" stroke-width="1"/>
+<text x="602" y="381.5" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">0.25</text>
+<line x1="610" y1="275.0" x2="1040" y2="275.0" stroke="#eee" stroke-width="1"/>
+<text x="602" y="279.0" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">0.50</text>
+<line x1="610" y1="172.5" x2="1040" y2="172.5" stroke="#eee" stroke-width="1"/>
+<text x="602" y="176.5" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">0.75</text>
+<line x1="610" y1="70.0" x2="1040" y2="70.0" stroke="#eee" stroke-width="1"/>
+<text x="602" y="74.0" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">1.00</text>
+<path d="M636.9,275.0 L663.8,275.0 L690.6,275.0 L717.5,377.5 L744.4,326.2 L771.2,377.5 L798.1,223.8 L825.0,275.0 L851.9,326.2 L878.8,262.2 L905.6,262.2 L932.5,275.0 L959.4,236.6 L986.2,326.2 L1013.1,390.3 L1040.0,326.2" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M636.9,287.8 L663.8,275.0 L690.6,275.0 L717.5,377.5 L744.4,339.1 L771.2,390.3 L798.1,223.8 L825.0,275.0 L851.9,339.1 L878.8,275.0 L905.6,287.8 L932.5,275.0 L959.4,223.8 L986.2,326.2 L1013.1,377.5 L1040.0,326.2" fill="none" stroke="#16a085" stroke-width="2.5"/>
+<text x="825.0" y="536" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#333">GRPO Step (1..16) | Red=B4 Uniform, Teal=Ours</text>
+</svg>

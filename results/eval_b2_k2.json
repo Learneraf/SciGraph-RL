@@ -1,0 +1,4597 @@
+{
+  "method": "b2_k2",
+  "model": "policy",
+  "datasets": {
+    "sciroute": {
+      "summary": {
+        "num_samples": 69,
+        "elapsed_sec": 44.9,
+        "accuracy": 0.2319,
+        "token_f1": 0.2859,
+        "evid_recall": 0.7246,
+        "evid_f1": 0.4058,
+        "format_valid_rate": 1.0,
+        "avg_steps": 3.0,
+        "avg_graph_calls": 1.0,
+        "avg_table_calls": 0.0,
+        "avg_vlm_calls": 2.0,
+        "avg_cost": 2.1,
+        "avg_reward_ours": 0.4876,
+        "by_category": {
+          "L1_equation_lookup": {
+            "count": 11,
+            "accuracy": 0.2727,
+            "token_f1": 0.5283,
+            "evid_f1": 0.0,
+            "avg_vlm_calls": 2.0,
+            "avg_cost": 2.1
+          },
+          "L1_figure_grounding": {
+            "count": 24,
+            "accuracy": 0.125,
+            "token_f1": 0.5096,
+            "evid_f1": 0.5139,
+            "avg_vlm_calls": 2.0,
+            "avg_cost": 2.1
+          },
+          "L1_table_argmax": {
+            "count": 14,
+            "accuracy": 0.0714,
+            "token_f1": 0.1126,
+            "evid_f1": 0.381,
+            "avg_vlm_calls": 2.0,
+            "avg_cost": 2.1
+          },
+          "L1_table_diff": {
+            "count": 14,
+            "accuracy": 0.6429,
+            "token_f1": 0.0075,
+            "evid_f1": 0.619,
+            "avg_vlm_calls": 2.0,
+            "avg_cost": 2.1
+          },
+          "L2_citation_hop": {
+            "count": 3,
+            "accuracy": 0.0,
+            "token_f1": 0.0,
+            "evid_f1": 0.5556,
+            "avg_vlm_calls": 2.0,
+            "avg_cost": 2.1
+          },
+          "L2_cross_paper_table": {
+            "count": 3,
+            "accuracy": 0.0,
+            "token_f1": 0.0,
+            "evid_f1": 0.0,
+            "avg_vlm_calls": 2.0,
+            "avg_cost": 2.1
+          }
+        }
+      },
+      "predictions": [
+        {
+          "sample_id": "test_fig_21",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2410.12096::b",
+          "gold_answer": "2410.12096::fig:advan",
+          "cited_nodes": [
+            "2410.12096::p:14",
+            "2410.12096::fig:framework"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::fig:gslm_backbone",
+            "2410.12096::p:1",
+            "2410.12096::p:14",
+            "2410.12096::p:15",
+            "2410.12096::p:18",
+            "2410.12096::p:45",
+            "2410.12096::p:61"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.4,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_eq_42",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2504.20595::fig:flowchart",
+          "gold_answer": "2504.20595::eq:objective",
+          "cited_nodes": [
+            "2504.20595::fig:flowchart"
+          ],
+          "visited_nodes": [
+            "2409.11136::fig:teaser",
+            "2410.12096::p:18",
+            "2410.12096::p:41",
+            "2502.18418::p:52",
+            "2504.20595::fig:flowchart",
+            "2504.20595::p:19",
+            "2504.20595::p:62",
+            "2504.20595::p:8"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2409.11136",
+            "2410.12096",
+            "2502.18418"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.3333,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_tab_max_55",
+          "category": "L1_table_argmax",
+          "pred_answer": "The exact entry name that achieves the highest Pass (%) in the 'Ablation of online routing components on HumanEval Plus.' table is \"Full ProgRouter\".",
+          "gold_answer": "Full ProgRouter",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model",
+            "2608.25992::p:41",
+            "2608.25992::p:45",
+            "2608.25992::p:55",
+            "2608.25992::p:69",
+            "2608.25992::p:72",
+            "2608.25992::tab:ablation_routing"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0769,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_eq_13",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.07314::eqn:target",
+          "gold_answer": "2402.07314::eqn:target",
+          "cited_nodes": [
+            "2402.07314::p:12"
+          ],
+          "visited_nodes": [
+            "1411.4413::feynman",
+            "2303.00957::fig:main",
+            "2402.07314::p:10",
+            "2402.07314::p:12",
+            "2402.07314::p:28",
+            "2402.07314::p:34",
+            "2402.07314::p:51",
+            "2402.07314::p:72"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "1411.4413",
+            "2303.00957"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 1.0
+        },
+        {
+          "sample_id": "test_fig_33",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2503.09516::fig-2",
+          "gold_answer": "2503.09516::fig:apx:loss-mask",
+          "cited_nodes": [
+            "2503.09516::fig:joint-study",
+            "2503.09516::fig:apx:ppo-grpo-study"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:ppo-grpo-study",
+            "2503.09516::fig:joint-study",
+            "2503.09516::p:14",
+            "2503.09516::p:39",
+            "2503.09516::p:59",
+            "2503.09516::p:6",
+            "2503.09516::p:7",
+            "2506.09033::p:42"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "2506.09033"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.3333,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_tab_max_0",
+          "category": "L1_table_argmax",
+          "pred_answer": "WizardLM-13b",
+          "gold_answer": "ChatGPT-3.5",
+          "cited_nodes": [
+            "2304.12244::fig:win70k"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:win70k",
+            "2304.12244::p:2",
+            "2304.12244::p:39",
+            "2304.12244::p:7",
+            "2304.12244::tab:all_models",
+            "2410.02223::fig:routing_accuracy",
+            "2503.09516::p:32",
+            "2503.09516::p:50"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2410.02223",
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_eq_52",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2608.14575::max(1 - λ)Q_i(x) - λC(x) s.t. C_i(x) < B.",
+          "gold_answer": "2608.14575::eq:cost",
+          "cited_nodes": [
+            "2608.14575::fig:overview"
+          ],
+          "visited_nodes": [
+            "2608.14575::fig:overview",
+            "2608.14575::p:1",
+            "2608.14575::p:10",
+            "2608.14575::p:23",
+            "2608.14575::p:42",
+            "2608.14575::p:48",
+            "2608.14575::p:9",
+            "2611.10193::fig:routing-overview"
+          ],
+          "ranked_papers": [
+            "2608.14575",
+            "2611.10193"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.1111,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_eq_22",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2410.12096::ELBO",
+          "gold_answer": "2410.12096::eq:ELBO",
+          "cited_nodes": [
+            "2410.12096::p:29"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::fig:gslm_backbone",
+            "2410.12096::p:1",
+            "2410.12096::p:14",
+            "2410.12096::p:15",
+            "2410.12096::p:18",
+            "2410.12096::p:29",
+            "2410.12096::p:61"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.8,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_fig_45",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2506.09033::Figure 1",
+          "gold_answer": "2506.09033::model_figure",
+          "cited_nodes": [
+            "2506.09033::model_figure"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2506.09033::model_figure",
+            "2506.09033::p:3",
+            "2506.09033::p:33",
+            "2506.09033::p:4",
+            "2506.09033::p:42",
+            "2506.09033::p:43",
+            "2506.09033::p:8"
+          ],
+          "ranked_papers": [
+            "2506.09033",
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.6667,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_diff_54",
+          "category": "L1_table_diff",
+          "pred_answer": "The absolute difference in MAE between 'Structured path only' and 'Dual paths + meta-learner' is 0.0247.",
+          "gold_answer": "0.0247",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_predictor"
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model",
+            "2608.25992::p:45",
+            "2608.25992::p:69",
+            "2608.25992::p:71",
+            "2608.25992::p:72",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.639975
+        },
+        {
+          "sample_id": "test_eq_15",
+          "category": "L1_equation_lookup",
+          "pred_answer": "eq:log-likelihood",
+          "gold_answer": "2402.07314::eq:log-likelihood",
+          "cited_nodes": [
+            "2402.07314::p:70",
+            "2402.07314::p:28",
+            "2402.07314::p:25"
+          ],
+          "visited_nodes": [
+            "2402.07314::p:25",
+            "2402.07314::p:28",
+            "2402.07314::p:70",
+            "2402.07314::p:71",
+            "2402.07314::p:8",
+            "2409.02392::p:48",
+            "2410.12096::fig:framework",
+            "2503.00223::fig:approach"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2409.02392",
+            "2410.12096",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.8,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_fig_49",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.14575::fig1",
+          "gold_answer": "2608.14575::fig:router_overview",
+          "cited_nodes": [
+            "2608.14575::fig:router_overview"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2605.28268::p:4",
+            "2608.14575::fig:router_overview",
+            "2608.14575::p:1",
+            "2608.14575::p:13",
+            "2608.14575::p:4",
+            "2608.14575::p:48",
+            "2608.14575::p:9"
+          ],
+          "ranked_papers": [
+            "2608.14575",
+            "2410.12096",
+            "2605.28268"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.3333,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_fig_34",
+          "category": "L1_figure_grounding",
+          "pred_answer": "fig:apx:base-instruct",
+          "gold_answer": "2503.09516::fig:apx:base-instruct",
+          "cited_nodes": [
+            "2503.09516::p:60",
+            "2503.09516::p:37",
+            "2503.09516::fig:apx:base-instruct"
+          ],
+          "visited_nodes": [
+            "2410.12096::p:14",
+            "2502.18418::p:12",
+            "2503.09516::fig:apx:base-instruct",
+            "2503.09516::fig:joint-study",
+            "2503.09516::p:37",
+            "2503.09516::p:60",
+            "2506.20670::p:46",
+            "2506.20670::p:5"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "2410.12096",
+            "2502.18418",
+            "2506.20670"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.8571,
+          "evid_recall": 1.0,
+          "evid_f1": 0.5,
+          "reward_ours": 0.325
+        },
+        {
+          "sample_id": "test_fig_41",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2504.20595::fig1",
+          "gold_answer": "2504.20595::fig:fig1",
+          "cited_nodes": [
+            "2504.20595::fig:fig1"
+          ],
+          "visited_nodes": [
+            "2401.07324::p:24",
+            "2410.12096::fig:framework",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:24",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:3",
+            "2504.20595::p:37"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2401.07324",
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.8,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_l2tab_63",
+          "category": "L2_cross_paper_table",
+          "pred_answer": "The absolute difference between the highest MMLU score of 'ChatGPT-3.5' (75.6%) and the highest MMLU score of 'GRIT-7B' (74.7%) is 0.9%.",
+          "gold_answer": "2.05",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp] [2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:win70k",
+            "2304.12244::tab:all_models",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:29",
+            "2504.20595::tab:main_nlp",
+            "2605.28268::p:67"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2304.12244",
+            "2605.28268"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.05
+        },
+        {
+          "sample_id": "test_eq_14",
+          "category": "L1_equation_lookup",
+          "pred_answer": "The exact graph node ID of [TARGET_EQUATION] in the provided text is 2402.07314::1.",
+          "gold_answer": "2402.07314::eqn:data_collect",
+          "cited_nodes": [
+            "2303.00957::fig:reward_vis_1"
+          ],
+          "visited_nodes": [
+            "2303.00957::fig:reward_vis_1",
+            "2402.07314::p:22",
+            "2402.07314::p:25",
+            "2402.07314::p:36",
+            "2402.07314::p:71",
+            "2402.07314::p:76",
+            "2402.07314::p:94",
+            "2402.18571::fig:prompt-template"
+          ],
+          "ranked_papers": [
+            "2303.00957",
+            "2402.07314",
+            "2402.18571"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.1053,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_fig_20",
+          "category": "L1_figure_grounding",
+          "pred_answer": "The exact graph node ID of [TARGET_FIGURE] in the context of the paper \"Bridging Large Language Models and Graph Structure Learning Models for Robust Representation Learning\" (2410.12096) is: 2410.12096::a",
+          "gold_answer": "2410.12096::fig:framework",
+          "cited_nodes": [
+            "2410.12096::fig:framework"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::fig:gslm_backbone",
+            "2410.12096::p:1",
+            "2410.12096::p:14",
+            "2410.12096::p:15",
+            "2410.12096::p:18",
+            "2410.12096::p:61",
+            "2410.12096::p:9"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0588,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_fig_50",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.14575::fig:results",
+          "gold_answer": "2608.14575::fig:motivation",
+          "cited_nodes": [
+            "2608.14575::p:10",
+            "2608.14575::fig:results"
+          ],
+          "visited_nodes": [
+            "2608.14575::fig:results",
+            "2608.14575::fig:router_overview",
+            "2608.14575::p:10",
+            "2608.14575::p:44",
+            "2608.14575::p:47",
+            "2608.14575::p:48",
+            "2608.14575::p:5",
+            "2608.14575::p:9"
+          ],
+          "ranked_papers": [
+            "2608.14575"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.6667,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_tab_max_30",
+          "category": "L1_table_argmax",
+          "pred_answer": "topk=5",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::fig:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:ppo-grpo-study",
+            "2503.09516::fig:apx:topk",
+            "2503.09516::p:62",
+            "2503.09516::p:63",
+            "2503.09516::p:7",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_tab_max_53",
+          "category": "L1_table_argmax",
+          "pred_answer": "Baseline",
+          "gold_answer": "Structured path only",
+          "cited_nodes": [
+            "2608.25992::fig:framework"
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model",
+            "2608.25992::p:3",
+            "2608.25992::p:45",
+            "2608.25992::p:69",
+            "2608.25992::p:70",
+            "2608.25992::p:72",
+            "2608.25992::tab:ablation_predictor"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_eq_19",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.18571::eq:total-obj",
+          "gold_answer": "2402.18571::eq:total-obj",
+          "cited_nodes": [
+            "2402.18571::p:19"
+          ],
+          "visited_nodes": [
+            "2402.18571::fig:preference-conflict",
+            "2402.18571::fig:prompt-template",
+            "2402.18571::p:1",
+            "2402.18571::p:18",
+            "2402.18571::p:19",
+            "2402.18571::p:6",
+            "2402.18571::p:8",
+            "2402.18571::p:9"
+          ],
+          "ranked_papers": [
+            "2402.18571"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 1.0
+        },
+        {
+          "sample_id": "test_fig_16",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2402.18571::fig:prompt-template",
+          "gold_answer": "2402.18571::fig:prompt-template",
+          "cited_nodes": [
+            "2402.18571::fig:prompt-template"
+          ],
+          "visited_nodes": [
+            "2402.18571::fig:preference-conflict",
+            "2402.18571::fig:prompt-template",
+            "2402.18571::p:1",
+            "2402.18571::p:36",
+            "2402.18571::p:5",
+            "2402.18571::p:6",
+            "2402.18571::p:7",
+            "2402.18571::p:8"
+          ],
+          "ranked_papers": [
+            "2402.18571"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.639975
+        },
+        {
+          "sample_id": "test_tab_max_2",
+          "category": "L1_table_argmax",
+          "pred_answer": "WizardLM-13b",
+          "gold_answer": "ChatGPT-3.5",
+          "cited_nodes": [
+            "VLM Summary: The model that achieves the highest MMLU score in the table 'Performance comparison of ChatGPT-3.5",
+            "open-source baselines",
+            "and WizardLM-13b.' is **WizardLM-13b**."
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:win70k",
+            "2304.12244::p:39",
+            "2304.12244::p:7",
+            "2304.12244::tab:all_models",
+            "2502.17282::p:32",
+            "2503.09516::p:32",
+            "2503.09516::p:50",
+            "2504.20595::fig:fig1"
+          ],
+          "ranked_papers": [
+            "VLM Summary: The model that achieves the highest MMLU score in the table 'Performance comparison of ChatGPT-3.5",
+            "open-source baselines",
+            "and WizardLM-13b.' is **WizardLM-13b**.",
+            "2304.12244",
+            "2502.17282",
+            "2503.09516",
+            "2504.20595"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.05
+        },
+        {
+          "sample_id": "test_l2tab_65",
+          "category": "L2_cross_paper_table",
+          "pred_answer": "The absolute difference between the highest MMLU score of 'ChatGPT-3.5' and the highest MMLU score of 'GRIT-7B' is 0.9.",
+          "gold_answer": "11.1",
+          "cited_nodes": [
+            "2504.20595::fig:fig1] The highest MMLU score for 'GRIT-7B' is 74.7%.",
+            "2304.12244::tab:all_models] The highest MMLU score for 'ChatGPT-3.5' is 75.6%."
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:win70k",
+            "2304.12244::p:33",
+            "2304.12244::tab:all_models",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:29",
+            "2504.20595::tab:main_nlp"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2304.12244"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.05
+        },
+        {
+          "sample_id": "test_fig_43",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2504.20595::(a)",
+          "gold_answer": "2504.20595::fig:reasoning-query-example",
+          "cited_nodes": [
+            "2504.20595::p:74",
+            "2504.20595::fig:flowchart"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::tabdatasets",
+            "2502.18418::p:4",
+            "2504.20595::fig:flowchart",
+            "2504.20595::p:10",
+            "2504.20595::p:18",
+            "2504.20595::p:74",
+            "2506.20670::p:34"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2410.12096",
+            "2502.18418",
+            "2506.20670"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.4,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_tab_max_28",
+          "category": "L1_table_argmax",
+          "pred_answer": "PPO",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::fig:apx:ppo-grpo-study",
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:ppo-grpo-study",
+            "2503.09516::fig:apx:topk",
+            "2503.09516::p:62",
+            "2503.09516::p:63",
+            "2503.09516::p:7",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_tab_max_26",
+          "category": "L1_table_argmax",
+          "pred_answer": "PPO",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::fig:apx:ppo-grpo-study",
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:ppo-grpo-study",
+            "2503.09516::fig:apx:topk",
+            "2503.09516::p:62",
+            "2503.09516::p:63",
+            "2503.09516::p:7",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_fig_62",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.25992::HumanEval Plus",
+          "gold_answer": "2608.25992::fig:pareto",
+          "cited_nodes": [
+            "2608.25992::fig:pareto"
+          ],
+          "visited_nodes": [
+            "2605.28268::p:48",
+            "2608.25992::fig:framework",
+            "2608.25992::fig:pareto",
+            "2608.25992::p:3",
+            "2608.25992::p:41",
+            "2608.25992::p:45",
+            "2608.25992::p:47",
+            "2608.25992::p:55"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2605.28268"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.3333,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_diff_5",
+          "category": "L1_table_diff",
+          "pred_answer": "The absolute difference in ARC between 'ChatGPT-3.5' and 'Alpaca-13b' can be calculated using the values provided in the 'Performance comparison of ChatGPT-3.5, open-source baselines, and WizardLM-13b.' table. According to the table, the ARC score for 'ChatGPT-3.5' is 85.2, and for 'Alpaca-13b', it is 51.20. Therefore, the absolute difference in ARC is \\(85.2 - 51.20 = 33.99\\).",
+          "gold_answer": "34",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:win70k",
+            "2304.12244::p:23",
+            "2304.12244::p:39",
+            "2304.12244::p:7",
+            "2304.12244::tab:all_models",
+            "2402.18571::p:38",
+            "2404.14618::fig:routing_hardness",
+            "2502.17282::p:1"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2402.18571",
+            "2404.14618",
+            "2502.17282"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.639975
+        },
+        {
+          "sample_id": "test_tab_diff_58",
+          "category": "L1_table_diff",
+          "pred_answer": "The absolute difference in Energy (J) between 'Naive task progress/cost' and 'w/o budget penalty' is 5,545 J.",
+          "gold_answer": "3545",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing] Ablation of online routing components on HumanEval Plus."
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model",
+            "2608.25992::p:3",
+            "2608.25992::p:45",
+            "2608.25992::p:69",
+            "2608.25992::p:72",
+            "2608.25992::p:74",
+            "2608.25992::tab:ablation_routing"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.05
+        },
+        {
+          "sample_id": "test_l2cite_66",
+          "category": "L2_citation_hop",
+          "pred_answer": "The exact entry name for the Model that achieves the highest Gold WR v.s. IPO according to the table in the cited paper (2402.07314) is **\"Directional Preference Alignment (DPA)\"**.",
+          "gold_answer": "Online-ELHF-IPO",
+          "cited_nodes": [
+            "2402.07314::full",
+            "The evaluation results of the models from different RLHF algorithms. The gold win rates are computed on the hand-out test set from Ultra-feedback with 3K prompts",
+            "with the Offline DPO model as the reference. Details of AlpacaEval2 can be found in \\citet{dubois2023alpacafarm}."
+          ],
+          "visited_nodes": [
+            "2402.07314::full",
+            "2402.18571::fig:preference-conflict",
+            "2402.18571::fig:prompt-template",
+            "2402.18571::p:1",
+            "2402.18571::p:6",
+            "2402.18571::p:8",
+            "2402.18571::p:9",
+            "2402.18571::tab:comp"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "The evaluation results of the models from different RLHF algorithms. The gold win rates are computed on the hand-out test set from Ultra-feedback with 3K prompts",
+            "with the Offline DPO model as the reference. Details of AlpacaEval2 can be found in \\citet{dubois2023alpacafarm}.",
+            "2402.18571"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.316667
+        },
+        {
+          "sample_id": "test_l2tab_64",
+          "category": "L2_cross_paper_table",
+          "pred_answer": "The absolute difference between the highest MMLU scores of 'ChatGPT-3.5' and 'GRIT-7B' is 0.9%.",
+          "gold_answer": "4.1",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp] [2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:win70k",
+            "2304.12244::tab:all_models",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:29",
+            "2504.20595::tab:main_nlp",
+            "2605.28268::p:67"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2304.12244",
+            "2605.28268"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.05
+        },
+        {
+          "sample_id": "test_l2cite_68",
+          "category": "L2_citation_hop",
+          "pred_answer": "PPO",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::fig:apx:ppo-grpo-study"
+          ],
+          "visited_nodes": [
+            "2503.00223::p:44",
+            "2503.09516::fig:apx:ppo-grpo-study",
+            "2503.09516::fig:apx:topk",
+            "2503.09516::p:5",
+            "2503.09516::tab:apx:topk",
+            "2506.09033::p:43",
+            "2506.09033::p:7",
+            "2509.16679::p:51"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "2503.00223",
+            "2506.09033",
+            "2509.16679"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_tab_max_37",
+          "category": "L1_table_argmax",
+          "pred_answer": "ReasonIR",
+          "gold_answer": "Contriever",
+          "cited_nodes": [
+            "2504.20595::fig:fig1"
+          ],
+          "visited_nodes": [
+            "2303.00957::fig:iql_script_human",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:29",
+            "2504.20595::p:3",
+            "2504.20595::p:37",
+            "2504.20595::tab:main_nlp"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2303.00957"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_fig_51",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.14575::a",
+          "gold_answer": "2608.14575::fig:overview",
+          "cited_nodes": [
+            "2608.14575::p:8",
+            "2608.14575::fig:overview"
+          ],
+          "visited_nodes": [
+            "2608.14575::fig:overview",
+            "2608.14575::fig:router_overview",
+            "2608.14575::p:1",
+            "2608.14575::p:13",
+            "2608.14575::p:15",
+            "2608.14575::p:48",
+            "2608.14575::p:8",
+            "2608.14575::p:9"
+          ],
+          "ranked_papers": [
+            "2608.14575"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.4,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_fig_17",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2402.18571::DirectionalPreferenceAlignment",
+          "gold_answer": "2402.18571::fig:preference-conflict",
+          "cited_nodes": [
+            "2402.18571::fig:preference-conflict"
+          ],
+          "visited_nodes": [
+            "2402.18571::fig:preference-conflict",
+            "2402.18571::fig:prompt-template",
+            "2402.18571::p:1",
+            "2402.18571::p:14",
+            "2402.18571::p:42",
+            "2402.18571::p:6",
+            "2402.18571::p:7",
+            "2402.18571::p:8"
+          ],
+          "ranked_papers": [
+            "2402.18571"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.4,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_diff_40",
+          "category": "L1_table_diff",
+          "pred_answer": "Based on the provided evidence, the exact values for the 'Avg.' column in the table comparing '+ Hybrid (BM25)' and 'BM25' are not available. Therefore, it is not possible to determine the absolute difference in 'Avg.' between these two methods without access to the specific table from the paper.",
+          "gold_answer": "16.9",
+          "cited_nodes": [
+            "2504.20595::tab:recall_bright",
+            "Reasoning-intensive information retrieval performance on BRIGHT measured by Recall@100",
+            "which is strongly correlated with reranking performance. We highlight proprietary models with a gray background. ``Hybrid (BM25)'' refers to a hybrid version of \\modelname",
+            "where we combine the similarity scores from \\modelname and BM25 by interpolating them with a ratio of 0.5.",
+            "2504.20595::tab:main_bright",
+            "Reasoning-intensive information retrieval performance on BRIGHT. ``\\$'' denotes baselines that perform pointwise LLM reranking on the top-K documents retrieved by a retriever. ``+ BM25 (Hybrid)'' refers to a hybrid version of \\modelname",
+            "where we combine the similarity scores from \\modelname and BM25 by interpolating them with a ratio of 0.5. ``\\reranker'' is our proposed simple reranker method built on \\qwentb that does not require any training or long reasoning outputs."
+          ],
+          "visited_nodes": [
+            "2503.00223::fig:mainfig",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:26",
+            "2504.20595::p:56",
+            "2504.20595::p:62",
+            "2504.20595::p:63",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:recall_bright"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "Reasoning-intensive information retrieval performance on BRIGHT measured by Recall@100",
+            "which is strongly correlated with reranking performance. We highlight proprietary models with a gray background. ``Hybrid (BM25)'' refers to a hybrid version of \\modelname",
+            "where we combine the similarity scores from \\modelname and BM25 by interpolating them with a ratio of 0.5.",
+            "Reasoning-intensive information retrieval performance on BRIGHT. ``\\$'' denotes baselines that perform pointwise LLM reranking on the top-K documents retrieved by a retriever. ``+ BM25 (Hybrid)'' refers to a hybrid version of \\modelname",
+            "where we combine the similarity scores from \\modelname and BM25 by interpolating them with a ratio of 0.5. ``\\reranker'' is our proposed simple reranker method built on \\qwentb that does not require any training or long reasoning outputs.",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.311905
+        },
+        {
+          "sample_id": "test_fig_44",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2504.20595::Figure 1",
+          "gold_answer": "2504.20595::fig:flowchart",
+          "cited_nodes": [
+            "2504.20595::p:13",
+            "2504.20595::fig:flowchart"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::tabdatasets",
+            "2504.20595::fig:flowchart",
+            "2504.20595::p:13",
+            "2504.20595::p:37",
+            "2505.20977::p:24",
+            "2606.05868::p:20",
+            "2606.05868::p:29"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2410.12096",
+            "2505.20977",
+            "2606.05868"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.3333,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_fig_8",
+          "category": "L1_figure_grounding",
+          "pred_answer": "Figure \\ref{fig:overview}",
+          "gold_answer": "2304.12244::fig:overview",
+          "cited_nodes": [
+            "2304.12244::p:10"
+          ],
+          "visited_nodes": [
+            "2304.12244::p:10",
+            "2304.12244::p:13",
+            "2304.12244::p:14",
+            "2409.11136::p:12",
+            "2410.12096::p:14",
+            "2502.17282::fig:capability_instruction",
+            "2502.17282::p:18",
+            "2505.20977::fig:other_layer_wise"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2409.11136",
+            "2410.12096",
+            "2502.17282",
+            "2505.20977"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5714,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_fig_60",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.25992::fig1",
+          "gold_answer": "2608.25992::fig:framework",
+          "cited_nodes": [
+            "2608.25992::p:10",
+            "2608.25992::fig:framework"
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model",
+            "2608.25992::p:10",
+            "2608.25992::p:14",
+            "2608.25992::p:3",
+            "2608.25992::p:45",
+            "2608.25992::p:47",
+            "2608.25992::p:55"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.4,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_tab_max_57",
+          "category": "L1_table_argmax",
+          "pred_answer": "The exact entry name that achieves the highest Energy (J) in the 'Ablation of online routing components on HumanEval Plus.' table is not provided in the image. The image does not contain any data or tables related to energy consumption or ablation studies. To answer this question accurately, we would need the specific table mentioned in the caption, which is not included in the image.",
+          "gold_answer": "Naive task progress/cost",
+          "cited_nodes": [
+            "2608.25992::fig:framework] Caption: Overall procedure of \\textsc{ProgRouter}. A coordinator LLM agent manages a collaborative multi-agent LLM workflow by dispatching worker agents and observing real-time workflow states. The online task progress predictor estimates multi-view task progress from structured and semantic state representations",
+            "and the progress-guided router selects suitable LLMs from the model zoo by jointly considering predicted progress gain",
+            "remaining task difficulty",
+            "and cost-budget constraints.",
+            "2608.25992::fig:system-model] Caption: Overview of LLM agent orchestration in collaborative multi-agent LLM workflows."
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model",
+            "2608.25992::p:41",
+            "2608.25992::p:45",
+            "2608.25992::p:61",
+            "2608.25992::p:69",
+            "2608.25992::p:72",
+            "2608.25992::tab:ablation_routing"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "and the progress-guided router selects suitable LLMs from the model zoo by jointly considering predicted progress gain",
+            "remaining task difficulty",
+            "and cost-budget constraints."
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.05
+        },
+        {
+          "sample_id": "test_tab_diff_10",
+          "category": "L1_table_diff",
+          "pred_answer": "Based on the provided tables and citations, the absolute difference in Gold WR v.s. IPO between 'Online-ELHF-IPO' and 'SFT' cannot be determined directly. The necessary data is not available in the given information. The relevant table should be consulted for the exact values.",
+          "gold_answer": "0.659",
+          "cited_nodes": [
+            "2402.07314::full",
+            "The evaluation results of the models from different RLHF algorithms. The gold win rates are computed on the hand-out test set from Ultra-feedback with 3K prompts",
+            "with the Offline DPO model as the reference. Details of AlpacaEval2 can be found in \\citet{dubois2023alpacafarm}."
+          ],
+          "visited_nodes": [
+            "2303.00957::fig:human_vs_script",
+            "2402.07314::full",
+            "2402.07314::p:51",
+            "2402.07314::tab:ipo_search",
+            "2409.02392::p:3",
+            "2409.02392::p:71",
+            "2503.00223::p:44",
+            "2505.20977::fig:other_layer_wise"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "The evaluation results of the models from different RLHF algorithms. The gold win rates are computed on the hand-out test set from Ultra-feedback with 3K prompts",
+            "with the Offline DPO model as the reference. Details of AlpacaEval2 can be found in \\citet{dubois2023alpacafarm}.",
+            "2303.00957",
+            "2409.02392",
+            "2503.00223",
+            "2505.20977"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.433333
+        },
+        {
+          "sample_id": "test_eq_46",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2506.09033::formula:overall_reward",
+          "gold_answer": "2506.09033::formula:overall_reward",
+          "cited_nodes": [
+            "2506.09033::p:17"
+          ],
+          "visited_nodes": [
+            "2303.00957::fig:reward_vis_1",
+            "2503.00223::p:44",
+            "2506.09033::model_figure",
+            "2506.09033::p:17",
+            "2506.09033::p:3",
+            "2506.09033::p:4",
+            "2506.09033::p:43",
+            "2506.09033::p:8"
+          ],
+          "ranked_papers": [
+            "2506.09033",
+            "2303.00957",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 1.0
+        },
+        {
+          "sample_id": "test_tab_max_9",
+          "category": "L1_table_argmax",
+          "pred_answer": "Online-ELHF-IPO",
+          "gold_answer": "Online-ELHF-IPO",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2303.00957::fig:iql_script_human",
+            "2402.07314::full",
+            "2402.07314::p:45",
+            "2402.07314::tab:ipo_search",
+            "2409.02392::p:16",
+            "2409.02392::p:3",
+            "2503.00223::fig:approach",
+            "2503.00223::p:44"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2303.00957",
+            "2409.02392",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.639975
+        },
+        {
+          "sample_id": "test_fig_24",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2410.12096::Figure 1",
+          "gold_answer": "2410.12096::fig:rawclean_study",
+          "cited_nodes": [
+            "2410.12096::fig:framework",
+            "Caption: The pipeline of \\mname: (a)",
+            "LLM filters out irrelevant or noisy information from raw text and provides task-related text attributes using designed prompts. (b)",
+            "An iterative optimization process occurs between the LM and the graph structure learning model (GSLM)",
+            "where the LM generates graph structures",
+            "embeddings",
+            "and pseudo labels based on cleaned text attributes provided by the LLM. In turn",
+            "the GSLM refines the graph structure and provides updated pseudo labels back to the LM. Three interaction mechanisms are introduced between the vanilla GNN and graph structure refinement component in GSLM.",
+            "2410.12096::p:9",
+            "The common idea behind these works is to leverage the strengths of pre-trained language models to enhance node representations and achieve improved performance",
+            "however",
+            "they still face inherent limitations. Limitation 1: Existing LLM-based methods primarily rely on well-structured raw data ($e.g.$",
+            "titles and abstracts serve as node attributes in citation networks). However",
+            "it remains unclear whether LLMs have the capability to effectively clean noisy node attributes. Limitation 2: LLM-based graph representation learning methods typically depend on a fixed graph structure that remains static during training",
+            "making them incapable of updating noisy structures and handling scenarios where the graph structure is absent.",
+            "2410.12096::p:61",
+            "In this paper",
+            "we present \\mname",
+            "a novel framework that integrates language models and GSLMs to address the key challenges in graph representation learning. By leveraging LLMs for processing noisy node attributes",
+            "and harnessing the complementary strengths of LMs for generating task-related informative node embeddings",
+            "reliable graph structures",
+            "and pseudo labels",
+            "alongside GSLMs for refining graph structures and providing updated pseudo labels",
+            "LangGSL effectively considers both local and global graph information",
+            "achieving substantial improvements in node feature learning and structural optimization. Through comprehensive experimental evaluations across diverse datasets",
+            "LangGSL consistently outperforms state-of-the-art methods",
+            "demonstrating its robustness in handling raw",
+            "noisy",
+            "incomplete",
+            "absent",
+            "and adversarial graphs.",
+            "2410.12096::p:53",
+            "Table \\ref{tab:gslWStr} presents the accuracy and standard deviation comparison under the transductive node classification task in the TR scenario",
+            "where the original graph structure is available for each method. Based on the results",
+            "we have several observations: Observation 1: \\mname demonstrates significant improvements over state-of-the-art GSLMs across datasets. \\mname consistently surpasses all baseline models",
+            "achieving an average improvement of $3.1\\%$ compared to the second-best performance across all datasets. Notably",
+            "on Pubmed",
+            "\\mname exhibits a substantial near $15\\%$ improvement over the vanilla GCN",
+            "outperforming other methods by an even greater margin. These results validate \\mname's effectiveness across both heterophilous and homophilous graphs",
+            "as well as its ability to handle graph structures of varying scales. \\underline{Observation 2:} Leveraging abundant unlab"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::fig:gslm_backbone",
+            "2410.12096::p:1",
+            "2410.12096::p:14",
+            "2410.12096::p:18",
+            "2410.12096::p:53",
+            "2410.12096::p:61",
+            "2410.12096::p:9"
+          ],
+          "ranked_papers": [
+            "2410.12096",
+            "Caption: The pipeline of \\mname: (a)",
+            "LLM filters out irrelevant or noisy information from raw text and provides task-related text attributes using designed prompts. (b)",
+            "An iterative optimization process occurs between the LM and the graph structure learning model (GSLM)",
+            "where the LM generates graph structures",
+            "embeddings",
+            "and pseudo labels based on cleaned text attributes provided by the LLM. In turn",
+            "the GSLM refines the graph structure and provides updated pseudo labels back to the LM. Three interaction mechanisms are introduced between the vanilla GNN and graph structure refinement component in GSLM.",
+            "The common idea behind these works is to leverage the strengths of pre-trained language models to enhance node representations and achieve improved performance",
+            "however",
+            "they still face inherent limitations. Limitation 1: Existing LLM-based methods primarily rely on well-structured raw data ($e.g.$",
+            "titles and abstracts serve as node attributes in citation networks). However",
+            "it remains unclear whether LLMs have the capability to effectively clean noisy node attributes. Limitation 2: LLM-based graph representation learning methods typically depend on a fixed graph structure that remains static during training",
+            "making them incapable of updating noisy structures and handling scenarios where the graph structure is absent.",
+            "In this paper",
+            "we present \\mname",
+            "a novel framework that integrates language models and GSLMs to address the key challenges in graph representation learning. By leveraging LLMs for processing noisy node attributes",
+            "and harnessing the complementary strengths of LMs for generating task-related informative node embeddings",
+            "reliable graph structures",
+            "and pseudo labels",
+            "alongside GSLMs for refining graph structures and providing updated pseudo labels",
+            "LangGSL effectively considers both local and global graph information",
+            "achieving substantial improvements in node feature learning and structural optimization. Through comprehensive experimental evaluations across diverse datasets",
+            "LangGSL consistently outperforms state-of-the-art methods",
+            "demonstrating its robustness in handling raw",
+            "noisy",
+            "incomplete",
+            "absent",
+            "and adversarial graphs.",
+            "Table \\ref{tab:gslWStr} presents the accuracy and standard deviation comparison under the transductive node classification task in the TR scenario",
+            "where the original graph structure is available for each method. Based on the results",
+            "we have several observations: Observation 1: \\mname demonstrates significant improvements over state-of-the-art GSLMs across datasets. \\mname consistently surpasses all baseline models",
+            "achieving an average improvement of $3.1\\%$ compared to the second-best performance across all datasets. Notably",
+            "on Pubmed",
+            "\\mname exhibits a substantial near $15\\%$ improvement over the vanilla GCN",
+            "outperforming other methods by an even greater margin. These results validate \\mname's effectiveness across both heterophilous and homophilous graphs",
+            "as well as its ability to handle graph structures of varying scales. \\underline{Observation 2:} Leveraging abundant unlab"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.2857,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.09
+        },
+        {
+          "sample_id": "test_fig_7",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2304.12244::fig:intro_case",
+          "gold_answer": "2304.12244::fig:intro_case",
+          "cited_nodes": [
+            "2304.12244::p:5",
+            "2304.12244::fig:intro_case"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:intro_case",
+            "2304.12244::p:2",
+            "2304.12244::p:5",
+            "2304.12244::p:7",
+            "2409.11136::fig:teaser",
+            "2410.12096::p:14",
+            "2410.12096::p:18",
+            "2410.12096::p:9"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2409.11136",
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 1.523308
+        },
+        {
+          "sample_id": "test_fig_6",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2304.12244::fig1",
+          "gold_answer": "2304.12244::fig:difficulty",
+          "cited_nodes": [
+            "2304.12244::fig:difficulty"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:difficulty",
+            "2304.12244::fig:win70k",
+            "2304.12244::p:13",
+            "2304.12244::p:26",
+            "2304.12244::p:4",
+            "2304.12244::p:73",
+            "2304.12244::p:74",
+            "2304.12244::p:9"
+          ],
+          "ranked_papers": [
+            "2304.12244"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.4,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_diff_3",
+          "category": "L1_table_diff",
+          "pred_answer": "The absolute difference in MMLU between 'ChatGPT-3.5' and 'Alpaca-13b' can be calculated from the provided table. According to the table, 'ChatGPT-3.5' has an MMLU score of 70.0, while 'Alpaca-13b' has an MMLU score of 46.63. Therefore, the absolute difference in MMLU between 'ChatGPT-3.5' and 'Alpaca-13b' is \\(70.0 - 46.63 = 23.37\\).",
+          "gold_answer": "23.37",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:win70k",
+            "2304.12244::p:39",
+            "2304.12244::p:7",
+            "2304.12244::tab:all_models",
+            "2402.18571::p:38",
+            "2404.14618::fig:routing_hardness",
+            "2502.17282::p:1",
+            "2502.17282::p:32"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2402.18571",
+            "2404.14618",
+            "2502.17282"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0385,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.639975
+        },
+        {
+          "sample_id": "test_tab_max_11",
+          "category": "L1_table_argmax",
+          "pred_answer": "Offline-ELHF-IPO",
+          "gold_answer": "Online-ELHF-IPO",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2303.00957::fig:iql_script_human",
+            "2402.07314::full",
+            "2402.07314::p:45",
+            "2402.07314::tab:ipo_search",
+            "2409.02392::p:16",
+            "2409.02392::p:3",
+            "2503.00223::fig:approach",
+            "2503.00223::p:44"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2303.00957",
+            "2409.02392",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_eq_25",
+          "category": "L1_equation_lookup",
+          "pred_answer": "Based on the provided evidence, the exact graph node ID of [TARGET_EQUATION] is not directly provided in the text or figures. However, the context suggests that [TARGET_EQUATION] refers to Equation \\ref{eq:ELBO} in the paper, which is defined in Equation \\ref{eq:ELBO}.",
+          "gold_answer": "2410.12096::eq:ELBO_LM",
+          "cited_nodes": [
+            "2410.12096::p:29"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::fig:gslm_backbone",
+            "2410.12096::p:1",
+            "2410.12096::p:14",
+            "2410.12096::p:146",
+            "2410.12096::p:29",
+            "2410.12096::p:44",
+            "2410.12096::p:45"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0784,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_tab_diff_56",
+          "category": "L1_table_diff",
+          "pred_answer": "To determine the absolute difference in Pass (%) between 'Full ProgRouter' and 'Naive task progress/cost', we need to refer to the table titled 'Ablation of online routing components on HumanEval Plus.' According to the information provided, the 'Full ProgRouter' configuration has a Pass (%) of 93.0, while the 'Naive task progress/cost' configuration has a Pass (%) of 17.7. Therefore, the absolute difference is calculated as follows:\n\n\\[ |93.0 - 17.7| = 75.3 \\]\n\nThe absolute difference in Pass (%) between 'Full ProgRouter' and 'Naive task progress/cost' is 75.3%.",
+          "gold_answer": "75.3",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model",
+            "2608.25992::p:3",
+            "2608.25992::p:45",
+            "2608.25992::p:69",
+            "2608.25992::p:72",
+            "2608.25992::p:77",
+            "2608.25992::tab:ablation_routing"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0225,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.639975
+        },
+        {
+          "sample_id": "test_fig_48",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2506.09033::Figure 4",
+          "gold_answer": "2506.09033::fig:cost_pareto",
+          "cited_nodes": [
+            "2410.12096::fig:framework",
+            "2506.09033::model_figure"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2506.09033::model_figure",
+            "2506.09033::p:3",
+            "2506.09033::p:33",
+            "2506.09033::p:4",
+            "2506.09033::p:43",
+            "2506.09033::p:58",
+            "2506.09033::p:8"
+          ],
+          "ranked_papers": [
+            "2410.12096",
+            "2506.09033"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.2857,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_tab_max_35",
+          "category": "L1_table_argmax",
+          "pred_answer": "ReasonIR",
+          "gold_answer": "GRIT-7B",
+          "cited_nodes": [
+            "2504.20595::fig:fig1"
+          ],
+          "visited_nodes": [
+            "2303.00957::fig:iql_script_human",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:29",
+            "2504.20595::p:3",
+            "2504.20595::p:37",
+            "2504.20595::tab:main_nlp"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2303.00957"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_tab_max_39",
+          "category": "L1_table_argmax",
+          "pred_answer": "ReasonIR-8B",
+          "gold_answer": "+ Hybrid (BM25)",
+          "cited_nodes": [
+            "2504.20595::fig:fig1"
+          ],
+          "visited_nodes": [
+            "2503.00223::fig:mainfig",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:21",
+            "2504.20595::p:24",
+            "2504.20595::p:26",
+            "2504.20595::p:56",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:recall_bright"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_eq_23",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2410.12096::node_i",
+          "gold_answer": "2410.12096::eq:Sim()",
+          "cited_nodes": [
+            "2410.12096::p:39",
+            "2410.12096::fig:framework"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::fig:gslm_backbone",
+            "2410.12096::p:1",
+            "2410.12096::p:14",
+            "2410.12096::p:18",
+            "2410.12096::p:39",
+            "2410.12096::p:4",
+            "2410.12096::p:56"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.3333,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_l2cite_67",
+          "category": "L2_citation_hop",
+          "pred_answer": "The exact entry name for the method achieving the highest NQ cannot be determined from the provided information. The necessary table data is not available.",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2504.20595::p:12",
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:ppo-grpo-study",
+            "2503.09516::fig:apx:topk",
+            "2503.09516::p:62",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2504.20595::p:10",
+            "2504.20595::p:12"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_diff_27",
+          "category": "L1_table_diff",
+          "pred_answer": "Based on the provided table, the absolute difference in NQ between 'topk=3' and 'topk=1' is 0.054.",
+          "gold_answer": "0.054",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk] The number of retrieved passages study in \\Ours training. (LLM: Qwen2.5-7b-base",
+            "RL: PPO)"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:topk",
+            "2503.09516::fig:joint-study",
+            "2503.09516::p:10",
+            "2503.09516::p:40",
+            "2503.09516::p:62",
+            "2503.09516::p:63",
+            "2503.09516::p:64",
+            "2503.09516::tab:apx:topk"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "RL: PPO)"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 1.05
+        },
+        {
+          "sample_id": "test_fig_32",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2503.09516::fig:joint-study",
+          "gold_answer": "2503.09516::fig:joint-study",
+          "cited_nodes": [
+            "2503.09516::p:35",
+            "2503.09516::p:61",
+            "2503.09516::fig:joint-study"
+          ],
+          "visited_nodes": [
+            "2503.00223::p:103",
+            "2503.09516::fig:apx:ppo-grpo-study",
+            "2503.09516::fig:joint-study",
+            "2503.09516::p:35",
+            "2503.09516::p:38",
+            "2503.09516::p:60",
+            "2503.09516::p:61",
+            "2503.09516::p:69"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.5,
+          "reward_ours": 1.464975
+        },
+        {
+          "sample_id": "test_tab_diff_1",
+          "category": "L1_table_diff",
+          "pred_answer": "The absolute difference in Avg. between 'ChatGPT-3.5' and 'Alpaca-13b' can be calculated directly from the table provided. According to the table, the Avg. score for ChatGPT-3.5 is 76.15, and for Alpaca-13b, it is 43.44. Therefore, the absolute difference is \\(76.15 - 43.44 = 32.71\\).",
+          "gold_answer": "32.71",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:win70k",
+            "2304.12244::p:23",
+            "2304.12244::p:39",
+            "2304.12244::p:7",
+            "2304.12244::tab:all_models",
+            "2402.18571::p:38",
+            "2404.14618::fig:routing_hardness",
+            "2502.17282::p:1"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2402.18571",
+            "2404.14618",
+            "2502.17282"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0444,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.639975
+        },
+        {
+          "sample_id": "test_eq_61",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2608.25992::Online Task Progress Predictor",
+          "gold_answer": "2608.25992::eq:score",
+          "cited_nodes": [
+            "2608.25992::fig:framework"
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model",
+            "2608.25992::p:20",
+            "2608.25992::p:21",
+            "2608.25992::p:3",
+            "2608.25992::p:33",
+            "2608.25992::p:45",
+            "2608.25992::p:6"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.25,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_tab_diff_31",
+          "category": "L1_table_diff",
+          "pred_answer": "Based on the information provided in the table, the PopQA score for 'topk=3' is 0.457 and for 'topk=1' is 0.422. The absolute difference in PopQA between 'topk=3' and 'topk=1' is |0.457 - 0.422| = 0.035.",
+          "gold_answer": "0.035",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:topk",
+            "2503.09516::fig:joint-study",
+            "2503.09516::p:10",
+            "2503.09516::p:40",
+            "2503.09516::p:62",
+            "2503.09516::p:63",
+            "2503.09516::p:64",
+            "2503.09516::tab:apx:topk"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.639975
+        },
+        {
+          "sample_id": "test_tab_diff_38",
+          "category": "L1_table_diff",
+          "pred_answer": "The absolute difference in GPQA accuracy between 'Contriever' and 'Closed-book' is 3.0.",
+          "gold_answer": "5.1",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp] Performance on reasoning-intensive RAG tasks",
+            "MMLU and GPQA",
+            "where the questions are open-domain and no knowledge sources are readily provided for retrieval. We use Llama3.1-8B-Instruct as the reader and query rewriter for MMLU",
+            "and Qwen2.5-7B-Instruct for GPQA. We use filtered versions of MassiveDS \\citep{shao2024scaling} as the datastore."
+          ],
+          "visited_nodes": [
+            "2502.18418::fig:data",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:1",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:29",
+            "2504.20595::p:55",
+            "2504.20595::tab:main_nlp"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "MMLU and GPQA",
+            "where the questions are open-domain and no knowledge sources are readily provided for retrieval. We use Llama3.1-8B-Instruct as the reader and query rewriter for MMLU",
+            "and Qwen2.5-7B-Instruct for GPQA. We use filtered versions of MassiveDS \\citep{shao2024scaling} as the datastore.",
+            "2502.18418"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.05
+        },
+        {
+          "sample_id": "test_tab_diff_29",
+          "category": "L1_table_diff",
+          "pred_answer": "The absolute difference in TriviaQA between 'topk=3' and 'topk=1' is 0.024.",
+          "gold_answer": "0.024",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk] The number of retrieved passages study in \\Ours training. (LLM: Qwen2.5-7b-base",
+            "RL: PPO)",
+            "2503.09516::p:64] Evaluation results at step 500 are summarized in Table \\ref{tab:apx:topk}",
+            "where top-k = 3 yields the best overall performance."
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:topk",
+            "2503.09516::fig:joint-study",
+            "2503.09516::p:10",
+            "2503.09516::p:40",
+            "2503.09516::p:62",
+            "2503.09516::p:63",
+            "2503.09516::p:64",
+            "2503.09516::tab:apx:topk"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "RL: PPO)",
+            "where top-k = 3 yields the best overall performance."
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 1.05
+        },
+        {
+          "sample_id": "test_tab_diff_12",
+          "category": "L1_table_diff",
+          "pred_answer": "Based on the table 'The evaluation results of the models from different RLHF algorithms', the AlpacaEval2 WR for 'Online-ELHF-IPO' is 17.67, and for 'SFT' it is 4.63. The absolute difference in AlpacaEval2 WR between 'Online-ELHF-IPO' and 'SFT' is 17.67 - 4.63 = 13.04.",
+          "gold_answer": "13.04",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2303.00957::fig:human_vs_script",
+            "2402.07314::full",
+            "2402.07314::p:45",
+            "2402.07314::tab:ipo_search",
+            "2409.02392::p:3",
+            "2409.02392::p:71",
+            "2503.00223::p:44",
+            "2505.20977::fig:other_layer_wise"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2303.00957",
+            "2409.02392",
+            "2503.00223",
+            "2505.20977"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.639975
+        },
+        {
+          "sample_id": "test_fig_47",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2506.09033::Figure 2",
+          "gold_answer": "2506.09033::fig:dis",
+          "cited_nodes": [
+            "2506.09033::model_figure"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2506.09033::model_figure",
+            "2506.09033::p:3",
+            "2506.09033::p:33",
+            "2506.09033::p:34",
+            "2506.09033::p:4",
+            "2506.09033::p:41",
+            "2506.09033::p:43"
+          ],
+          "ranked_papers": [
+            "2506.09033",
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.3333,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "test_fig_59",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.25992::fig1",
+          "gold_answer": "2608.25992::fig:system-model",
+          "cited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model"
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:framework",
+            "2608.25992::fig:system-model",
+            "2608.25992::p:11",
+            "2608.25992::p:28",
+            "2608.25992::p:45",
+            "2608.25992::p:5",
+            "2608.25992::p:7",
+            "2608.25992::p:8"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.4,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_fig_18",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2402.18571::fig.DPA_procedure",
+          "gold_answer": "2402.18571::fig:DPA_procedure",
+          "cited_nodes": [
+            "2402.18571::p:19"
+          ],
+          "visited_nodes": [
+            "2402.18571::fig:DPA_procedure",
+            "2402.18571::fig:prompt-template",
+            "2402.18571::p:1",
+            "2402.18571::p:19",
+            "2402.18571::p:6",
+            "2402.18571::p:8",
+            "2402.18571::p:9",
+            "2402.18571::tab:comp"
+          ],
+          "ranked_papers": [
+            "2402.18571"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5714,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_tab_diff_36",
+          "category": "L1_table_diff",
+          "pred_answer": "The absolute difference in MMLU between 'GRIT-7B' and 'Closed-book' is **3.6%**.",
+          "gold_answer": "3",
+          "cited_nodes": [
+            "2504.20595::fig:fig1"
+          ],
+          "visited_nodes": [
+            "2502.18418::fig:data",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:1",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:29",
+            "2504.20595::p:3",
+            "2504.20595::tab:main_nlp"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2502.18418"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_tab_max_4",
+          "category": "L1_table_argmax",
+          "pred_answer": "WizardLM-13b",
+          "gold_answer": "ChatGPT-3.5",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:win70k",
+            "2304.12244::p:2",
+            "2304.12244::p:39",
+            "2304.12244::p:7",
+            "2304.12244::tab:all_models",
+            "2410.02223::fig:routing_accuracy",
+            "2503.09516::p:32",
+            "2503.09516::p:50"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2410.02223",
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        }
+      ]
+    },
+    "m3sciqa": {
+      "summary": {
+        "num_samples": 50,
+        "elapsed_sec": 137.92,
+        "accuracy": 0.1817,
+        "token_f1": 0.1856,
+        "evid_recall": 0.52,
+        "evid_f1": 0.2073,
+        "format_valid_rate": 1.0,
+        "avg_steps": 3.0,
+        "avg_graph_calls": 1.0,
+        "avg_table_calls": 0.0,
+        "avg_vlm_calls": 2.0,
+        "avg_cost": 2.1,
+        "avg_reward_ours": 0.3083,
+        "by_category": {
+          "m3sciqa_figure": {
+            "count": 25,
+            "accuracy": 0.1624,
+            "token_f1": 0.1666,
+            "evid_f1": 0.1253,
+            "avg_vlm_calls": 2.0,
+            "avg_cost": 2.1
+          },
+          "m3sciqa_table": {
+            "count": 25,
+            "accuracy": 0.201,
+            "token_f1": 0.2045,
+            "evid_f1": 0.2893,
+            "avg_vlm_calls": 2.0,
+            "avg_cost": 2.1
+          }
+        },
+        "mrr": 0.9537,
+        "recall@1": 0.47,
+        "recall@3": 0.64,
+        "recall@5": 0.73,
+        "evaluated_samples": 50.0
+      },
+      "predictions": [
+        {
+          "sample_id": "m3sciqa_val_414",
+          "category": "m3sciqa_table",
+          "pred_answer": "The specific method used by the model proposed in the paper to generate high-quality synthetic data for few-shot entity linking is a meta-learning mechanism. This mechanism automatically assigns different weights to the synthetic data instances to differentiate their quality for model training.",
+          "gold_answer": "MetaBLINK uses a two-stage architecture for generating high-quality synthetic data for few-shot entity linking. Initially, it employs a heuristic method to generate mention-entity pairs. Then, it adopts a weak supervision strategy based on these mention-entity pairs to generate synthetic data. This process leverages a natural language generation model (NLG), specifically the T5 model, to rewrite mentions for generating more effective synthetic samples in the target domain. Additionally, MetaBLINK incorporates a meta-learning mechanism to automatically assign different weights to each synthetic data instance, improving the quality of the synthetic data used for model training.",
+          "cited_nodes": [
+            "2310.12444::ev_78affc9ff8] Caption: Anchor table from arXiv:2310.12444",
+            "2207.05280::ev_34d7964e5e] Through exact matching and mention rewriting",
+            "we have a large number of training instances in the few-shot domain. And in the section \\ref{entity-link-model}",
+            "we give a deep learning based entity linking framework",
+            "which can be used to train on the weakly supervised dataset. However",
+            "part of the instances are noisy and may deteriorate the entity linking model's performance in the target domain. Therefore",
+            "we need to find an effective way to select suitable instances for the training process. Previous studies have shown that meta-learning can be used to reweight the instances during the training process automatically and gained relative success in neural ranking~\\cite{DBLP:conf/icml/RenZYU18}. Therefore",
+            "we adopt a meta-learning method to reweight these synthetic data in this section."
+          ],
+          "visited_nodes": [
+            "1810.04805::ev_9c68da4f5f",
+            "2106.00980::ev_3d439d7c59",
+            "2207.05280::ev_2d19428e66",
+            "2207.05280::ev_34d7964e5e",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.12444::fig_2062917516",
+            "2310.12444::fig_78affc9ff8"
+          ],
+          "ranked_papers": [
+            "2310.12444",
+            "2207.05280",
+            "we have a large number of training instances in the few-shot domain. And in the section \\ref{entity-link-model}",
+            "we give a deep learning based entity linking framework",
+            "which can be used to train on the weakly supervised dataset. However",
+            "part of the instances are noisy and may deteriorate the entity linking model's performance in the target domain. Therefore",
+            "we need to find an effective way to select suitable instances for the training process. Previous studies have shown that meta-learning can be used to reweight the instances during the training process automatically and gained relative success in neural ranking~\\cite{DBLP:conf/icml/RenZYU18}. Therefore",
+            "we adopt a meta-learning method to reweight these synthetic data in this section.",
+            "1810.04805",
+            "2106.00980",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.459259,
+          "token_f1": 0.4593,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.359259
+        },
+        {
+          "sample_id": "m3sciqa_val_128",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The paper indicates that dropout significantly improves the performance of solution-level verifiers, making them comparable to token-level verifiers in terms of mitigating overfitting. However, the specific performance improvement of using dropout as a regularizer for solution-level verifiers compared to token-level verifiers is not directly stated. The figure from the paper does not provide a direct comparison between these two types of verifiers or the impact of dropout on their performance.",
+          "gold_answer": "Similar level of performance as token-level verifiers",
+          "cited_nodes": [
+            "2310.114628::ev_d32bd29813"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2109.10616::ev_46427d4f30",
+            "2109.10616::ev_cfe48e777c",
+            "2110.14168::ev_d32bd29813",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.14628::fig_483abb9426",
+            "2310.14628::fig_831fda9586"
+          ],
+          "ranked_papers": [
+            "2310.114628",
+            "2104.08836",
+            "2109.10616",
+            "2110.14168",
+            "2309.14362",
+            "2310.14628"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.12987,
+          "token_f1": 0.1299,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.17987
+        },
+        {
+          "sample_id": "m3sciqa_val_220",
+          "category": "m3sciqa_table",
+          "pred_answer": "The specific aspect of the task embeddings derived from the model proposed in the paper that contributes to their effectiveness in capturing task relationships, as opposed to domain similarity, is their sensitivity to the type of task rather than domain similarity. This is evidenced by the high performance of the PHA (ours) method on the BoolQ task within the SuperGLUE dataset, achieving an average score of 85.5. This performance indicates that the task embeddings are adept at understanding and relating to the structure and requirements of the task itself, rather than just the domain from which the training data is drawn.",
+          "gold_answer": "Task embeddings capture task relationships more sensitively to the type of task than to domain similarity.",
+          "cited_nodes": [
+            "2310.11670::fig_90a37c6be6",
+            "2310.11670::fig_316146ce56"
+          ],
+          "visited_nodes": [
+            "2011.07832::ev_7b8acb0b44",
+            "2104.08836::ev_9ada291b13",
+            "2106.04489::ev_1984ee65db",
+            "2109.10616::ev_cfe48e777c",
+            "2110.07904::ev_c64b03aa88",
+            "2309.14362::ev_01ad87df11",
+            "2310.11670::fig_316146ce56",
+            "2310.11670::fig_90a37c6be6"
+          ],
+          "ranked_papers": [
+            "2310.11670",
+            "2011.07832",
+            "2104.08836",
+            "2106.04489",
+            "2109.10616",
+            "2110.07904",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.222222,
+          "token_f1": 0.2222,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.297222
+        },
+        {
+          "sample_id": "m3sciqa_val_154",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The Fleiss kappa inter-annotator agreement score for the Yoruba language in a 3-class sentiment classification is 0.600.",
+          "gold_answer": "0.600",
+          "cited_nodes": [
+            "2201.08277::ev_d076c8ce32"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_7715dd49bb",
+            "2104.08836::ev_9ada291b13",
+            "2106.00980::ev_3d439d7c59",
+            "2201.08277::ev_d076c8ce32",
+            "2208.11168::ev_7fd159984e",
+            "2309.14362::ev_01ad87df11",
+            "2310.14557::fig_20be493918",
+            "2310.14557::fig_fc6a63a968"
+          ],
+          "ranked_papers": [
+            "2201.08277",
+            "1707.07250",
+            "2104.08836",
+            "2106.00980",
+            "2208.11168",
+            "2309.14362",
+            "2310.14557"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "m3sciqa_val_423",
+          "category": "m3sciqa_table",
+          "pred_answer": "The specific implementation detail suggested to improve the stability of policy and value learning in the MAPPO model when dealing with the non-stationarity of Multi-Agent Reinforcement Learning (MARL) environments is the use of a belief state. A belief state provides a more robust and informative input to the agents, helping to stabilize the learning process.",
+          "gold_answer": "Limiting the change in the agents' policies by using fewer epochs per update",
+          "cited_nodes": [
+            "2310.10701::fig_c6bca746df"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_efd741b69e",
+            "2103.01955::ev_116692619e",
+            "2208.11168::ev_7fd159984e",
+            "2210.07032::ev_bf738b659b",
+            "2307.06018::ev_cc4aa5b3a1",
+            "2309.14362::ev_01ad87df11",
+            "2310.10701::fig_3f9ec934ee",
+            "2310.10701::fig_c6bca746df"
+          ],
+          "ranked_papers": [
+            "2310.10701",
+            "1707.07250",
+            "2103.01955",
+            "2208.11168",
+            "2210.07032",
+            "2307.06018",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.117647,
+          "token_f1": 0.1176,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.50098
+        },
+        {
+          "sample_id": "m3sciqa_val_418",
+          "category": "m3sciqa_table",
+          "pred_answer": "The primary reason the PIDRP method underperforms compared to PCP, specifically on the Temporal sense, is due to the F1 score difference observed in the table. The PIDRP method has an F1 score of 45.99, whereas the PCP method has a higher F1 score of 60.84. This indicates that the PIDRP method struggles with the Temporal sense task, likely due to its focus on sentence structure rather than word-level transformations, which might not capture the nuances required for temporal relations as effectively as the paraphrasing-based approach.",
+          "gold_answer": "The PIDRP method underperforms compared to the PCP method on the Temporal sense primarily because connective prediction is closer to the natural language patterns when the model is in the pre-training stage than direct implicit discourse relation prediction.",
+          "cited_nodes": [
+            "2311.00367::fig_0d46ff36f1",
+            "2311.00367::fig_117244dd67"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2110.14168::ev_360cf2112a",
+            "2208.11168::ev_7fd159984e",
+            "2210.07032::ev_bf738b659b",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2311.00367::fig_0d46ff36f1",
+            "2311.00367::fig_117244dd67"
+          ],
+          "ranked_papers": [
+            "2311.00367",
+            "2104.08836",
+            "2110.14168",
+            "2208.11168",
+            "2210.07032",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.322581,
+          "token_f1": 0.3226,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.397581
+        },
+        {
+          "sample_id": "m3sciqa_val_238",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The model proposed in the paper suggests that the width of the abstract text should be smaller than the width of the columns for the text in the body of the paper by 0.6 cm on each side. This guideline is provided in the paragraph discussing abstract formatting.",
+          "gold_answer": "The width of the abstract text should be smaller than the width of the columns for the text in the body of the paper by 0.6 cm on each side.",
+          "cited_nodes": [
+            "2105.03023::ev_ff52d85fed"
+          ],
+          "visited_nodes": [
+            "2101.06804::ev_0493a8a5bf",
+            "2105.03023::ev_ff52d85fed",
+            "2106.04489::ev_1881c2bfc4",
+            "2109.09707::ev_959e9c1b67",
+            "2208.11168::ev_7fd159984e",
+            "2309.14362::ev_01ad87df11",
+            "2310.09520::fig_132e3af50e",
+            "2310.09520::fig_deb7f8a0f7"
+          ],
+          "ranked_papers": [
+            "2105.03023",
+            "2101.06804",
+            "2106.04489",
+            "2109.09707",
+            "2208.11168",
+            "2309.14362",
+            "2310.09520"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.769231,
+          "token_f1": 0.7692,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 1.077564
+        },
+        {
+          "sample_id": "m3sciqa_val_129",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Based on the information provided, the specific condition that must hold for the kernel estimator in the WR algorithm to ensure the convergence of the cdf \\( F^*(x) \\) of \\( X^* \\) to the target \\( F_0(x) \\) as \\( n \\) approaches infinity is that conditions (C)-(C'') must hold and the support of \\( F \\) must contain the support of \\( F_0 \\). These conditions are stated in the paper with the ID 2302.09288.",
+          "gold_answer": "classical assumption \\begin{description} \\item {\\bf (C)} : $h_n^k + \\frac{\\log(n)}{nh_n} =O( e_n^2)$ holds and  $f \\in {\\cal C}^k$ ($k$ times derivable) for some $k\\in \\N^*$. \\end{description}$",
+          "cited_nodes": [
+            "2302.09288::ev_fc72a9ec68"
+          ],
+          "visited_nodes": [
+            "1906.05572::ev_b6026cf081",
+            "2101.06804::ev_0493a8a5bf",
+            "2208.11168::ev_7fd159984e",
+            "2212.09233::ev_46811ab428",
+            "2302.09288::ev_fc72a9ec68",
+            "2305.18290::ev_6e6e4df353",
+            "2310.11634::fig_3501e4b238",
+            "2310.11634::fig_ebaa80d917"
+          ],
+          "ranked_papers": [
+            "2302.09288",
+            "1906.05572",
+            "2101.06804",
+            "2208.11168",
+            "2212.09233",
+            "2305.18290",
+            "2310.11634"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.163636,
+          "token_f1": 0.1636,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.238636
+        },
+        {
+          "sample_id": "m3sciqa_val_367",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Based on the provided evidence, there is no direct comparison between the LLaMA-7B model and the Falcon 40B model on the Commonsense Reasoning benchmark. To find the specific performance improvement of the LLaMA-7B model over the Falcon 40B model on this benchmark, you would need to refer to the main text or other figures in the paper (arXiv:2310.11634) that discuss their comparative performance on the Commonsense Reasoning benchmark.",
+          "gold_answer": "37.5%",
+          "cited_nodes": [
+            "2310.11634::fig_ebaa80d917",
+            "2310.11634::fig_3501e4b238"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2209.14610::ev_6ed0d7026b",
+            "2210.07032::ev_bf738b659b",
+            "2301.12726::ev_26554ee826",
+            "2305.18290::ev_6e6e4df353",
+            "2307.06018::ev_cc4aa5b3a1",
+            "2310.11634::fig_3501e4b238",
+            "2310.11634::fig_ebaa80d917"
+          ],
+          "ranked_papers": [
+            "2310.11634",
+            "2104.08836",
+            "2209.14610",
+            "2210.07032",
+            "2301.12726",
+            "2305.18290",
+            "2307.06018"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_116",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The model proposed in the paper (represented by the solid lavender line) has a higher True Positive Percentage (TP%) and a lower Wrong Inference to Relevant (WInToRe%) compared to VinVL and ${\\cal M}^2$ Transformer. Specifically, the model's TP% is higher than VinVL's 2.06% and ${\\cal M}^2$ Transformer's 0.74%. This suggests that the model performs better in terms of feature extraction inference time, achieving a higher true positive rate while reducing the number of wrong inferences to relevant cases. However, the exact computational advantage in terms of inference time is not provided in the given information.",
+          "gold_answer": "GRIT reduces the feature extraction inference time to 31 ms, compared to 304 ms for VinVL and 736 ms for ${\\cal M}^2$ Transformer.",
+          "cited_nodes": [
+            "2312.11523::fig_706d8f2465",
+            "2312.11523::fig_44e5b8891c"
+          ],
+          "visited_nodes": [
+            "2010.02559::ev_e5fe240e32",
+            "2207.09666::ev_c138eece89",
+            "2208.11168::ev_7fd159984e",
+            "2305.12802::ev_5c78b7b7fe",
+            "2305.18290::ev_6e6e4df353",
+            "2309.14362::ev_01ad87df11",
+            "2312.11523::fig_44e5b8891c",
+            "2312.11523::fig_706d8f2465"
+          ],
+          "ranked_papers": [
+            "2312.11523",
+            "2010.02559",
+            "2207.09666",
+            "2208.11168",
+            "2305.12802",
+            "2305.18290",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.231405,
+          "token_f1": 0.2314,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.231405
+        },
+        {
+          "sample_id": "m3sciqa_val_111",
+          "category": "m3sciqa_table",
+          "pred_answer": "The primary reason for the performance drop when the hyperparameter gamma is set to 1 in the model proposed in the paper is likely due to the specific configuration or value of the hyperparameter gamma affecting the model's ability to achieve higher scores in the 'Revised Persona' task. The table in the paper shows that setting gamma to 1 results in a score of 70.1 in the 'Revised Persona' column for CSN-word. This suggests that the performance drop might be due to the specific configuration or value of the hyperparameter gamma.",
+          "gold_answer": "The primary reason for the performance drop when the hyperparameter gamma is set to 1 in the CSN model is that it results in no document content being selected, effectively degenerating the model to non-document-grounded response selection, which sharply decreases performance.",
+          "cited_nodes": [
+            "2310.06390::fig_bebcbcb2a0",
+            "2310.06390::fig_9fd19e39d3"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2208.11168::ev_7fd159984e",
+            "2210.07032::ev_bf738b659b",
+            "2301.12726::ev_26554ee826",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.06390::fig_9fd19e39d3",
+            "2310.06390::fig_bebcbcb2a0"
+          ],
+          "ranked_papers": [
+            "2310.06390",
+            "2104.08836",
+            "2208.11168",
+            "2210.07032",
+            "2301.12726",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.363636,
+          "token_f1": 0.3636,
+          "evid_recall": 0.5,
+          "evid_f1": 0.5,
+          "reward_ours": 0.613636
+        },
+        {
+          "sample_id": "m3sciqa_val_398",
+          "category": "m3sciqa_table",
+          "pred_answer": "The model performs slightly better with ground-truth visual representations (\\texttt{VM}) compared to hallucinated visual tokens (\\texttt{V}) on the Multi30K dataset for the Transformer-Tiny model. Specifically, the BLEU score for \"OURS (A)\" with ground-truth visual representations is 46.13, while the BLEU score with hallucinated visual tokens is 46.43.",
+          "gold_answer": "Very similar",
+          "cited_nodes": [
+            "2310.13361::fig_d5acf4f1e5",
+            "2310.13361::fig_ef2f613e6a"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2206.00100::ev_047c722a6c",
+            "2206.00100::ev_58fb9966bc",
+            "2301.12726::ev_26554ee826",
+            "2305.12802::ev_5c78b7b7fe",
+            "2307.06018::ev_cc4aa5b3a1",
+            "2310.13361::fig_d5acf4f1e5",
+            "2310.13361::fig_ef2f613e6a"
+          ],
+          "ranked_papers": [
+            "2310.13361",
+            "2104.08836",
+            "2206.00100",
+            "2301.12726",
+            "2305.12802",
+            "2307.06018"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.075
+        },
+        {
+          "sample_id": "m3sciqa_val_71",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The specific component of the model's architecture proposed in the paper \"arXiv:2401.00158\" that is directly responsible for propagating the semantic matching information along the directed edges on Knowledge Graphs (KGs) is the **matching information propagation module**. This module is described in the model architecture as being based on a pre-trained language model (PLM) for question-relation semantic matching and is tasked with propagating the matching information along the directed edges on KGs.",
+          "gold_answer": "matching information propagation module",
+          "cited_nodes": [
+            "2401.00158::ev_c611b74379",
+            "2401.00158::ev_a417f9fa53"
+          ],
+          "visited_nodes": [
+            "2005.00642::ev_f173064fb7",
+            "2212.00959::ev_a417f9fa53",
+            "2212.00959::ev_c611b74379",
+            "2305.10688::ev_52ed9e2f9a",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2401.00158::fig_a9c43bf3a3",
+            "2401.00158::fig_d92d2d8507"
+          ],
+          "ranked_papers": [
+            "2401.00158",
+            "2005.00642",
+            "2212.00959",
+            "2305.10688",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.1039,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": -0.025
+        },
+        {
+          "sample_id": "m3sciqa_val_308",
+          "category": "m3sciqa_table",
+          "pred_answer": "The regularization techniques applied to the subnetworks \\(\\mathcal{U}_v\\), \\(\\mathcal{U}_a\\), and \\(\\mathcal{U}_s\\) in the model proposed in the paper \"arXiv:2310.05804\" include dropout and L2 norm regularization. Dropout was applied on all hidden layers with \\(p=0.15\\), and the L2 norm coefficient was set to \\(0.01\\).",
+          "gold_answer": "Dropout with p=0.15 and L2 norm with coefficient 0.01.",
+          "cited_nodes": [
+            "1707.07250::ev_0e33bb4840"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_0e33bb4840",
+            "2110.14168::ev_360cf2112a",
+            "2211.13873::ev_ef45697138",
+            "2212.09233::ev_46811ab428",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.05804::fig_5d49837ba8",
+            "2310.05804::fig_b8b31a8da9"
+          ],
+          "ranked_papers": [
+            "1707.07250",
+            "2110.14168",
+            "2211.13873",
+            "2212.09233",
+            "2309.14362",
+            "2310.05804"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.258065,
+          "token_f1": 0.2581,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.566398
+        },
+        {
+          "sample_id": "m3sciqa_val_316",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The unique aspect of the UniKGQA model's architecture, as referenced in the figure, is its ability to handle multi-hop knowledge graph question answering (KGQA) tasks effectively with fewer fine-tuning samples compared to other models like ReasoningLM and NSM. The orange line representing UniKGQA shows a consistent performance improvement as the number of fine-tuning samples increases, but it outperforms both ReasoningLM and NSM at lower sample sizes.",
+          "gold_answer": "The integration of a semantic matching module based on a pre-trained language model for question-relation semantic matching and a matching information propagation module.",
+          "cited_nodes": [
+            "2401.00158::fig_d92d2d8507",
+            "2401.00158::fig_a9c43bf3a3"
+          ],
+          "visited_nodes": [
+            "2011.07832::ev_7b8acb0b44",
+            "2109.10616::ev_cfe48e777c",
+            "2208.11168::ev_7fd159984e",
+            "2210.07032::ev_bf738b659b",
+            "2302.09288::ev_fc72a9ec68",
+            "2309.14362::ev_01ad87df11",
+            "2401.00158::fig_a9c43bf3a3",
+            "2401.00158::fig_d92d2d8507"
+          ],
+          "ranked_papers": [
+            "2401.00158",
+            "2011.07832",
+            "2109.10616",
+            "2208.11168",
+            "2210.07032",
+            "2302.09288",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.089888,
+          "token_f1": 0.0899,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.089888
+        },
+        {
+          "sample_id": "m3sciqa_val_23",
+          "category": "m3sciqa_table",
+          "pred_answer": "The model proposed in the paper achieves a performance improvement of approximately 0.4 ± 0.36 on the GSM8K task when used with PaLM-540B compared to chain-of-thought prompting. This improvement is derived from the difference in test accuracy between the \"Ours\" model (81.5 ± 0.13) and the \"Ours (Layer-Shared)\" model (81.1 ± 0.23).",
+          "gold_answer": "+17.9%",
+          "cited_nodes": [
+            "2310.09619::fig_2e83be9600",
+            "2310.09619::fig_7aedfe099e"
+          ],
+          "visited_nodes": [
+            "2102.02779::ev_ad380c4498",
+            "2104.08836::ev_9ada291b13",
+            "2209.14610::ev_6ed0d7026b",
+            "2210.07032::ev_bf738b659b",
+            "2212.08410::ev_567174d451",
+            "2301.12726::ev_26554ee826",
+            "2310.09619::fig_2e83be9600",
+            "2310.09619::fig_7aedfe099e"
+          ],
+          "ranked_papers": [
+            "2310.09619",
+            "2102.02779",
+            "2104.08836",
+            "2209.14610",
+            "2210.07032",
+            "2212.08410",
+            "2301.12726"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.5,
+          "reward_ours": 0.25
+        },
+        {
+          "sample_id": "m3sciqa_val_179",
+          "category": "m3sciqa_table",
+          "pred_answer": "The specific tokenization method used for SMILES sequences in the pre-training corpus of MolXPT is based on a regular expression from Schwaller et al., 2018. This method differs from the tokenization of text, which is typically handled using byte-ppair encoding (BPE).",
+          "gold_answer": "For SMILES sequences, the tokenization method used involves tokenizing them with a regular expression from Schwaller et al., 2018. Additionally, for each SMILES sequence, a start-of-molecule token is added at the beginning, and an end-of-molecule token is appended at the end. This method differs from the tokenization of text, where byte-pair encoding (BPE) is used to split words into subwords, with the number of BPE merge operations being 40k.",
+          "cited_nodes": [
+            "2310.07276::ev_2d90e25b33"
+          ],
+          "visited_nodes": [
+            "1907.10529::ev_508aa82e04",
+            "2208.11168::ev_7fd159984e",
+            "2305.10688::ev_2d90e25b33",
+            "2305.10688::ev_52ed9e2f9a",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.07276::fig_172b4cd058",
+            "2310.07276::fig_51d3ea9a12"
+          ],
+          "ranked_papers": [
+            "2310.07276",
+            "1907.10529",
+            "2208.11168",
+            "2305.10688",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.522523,
+          "token_f1": 0.5225,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.497523
+        },
+        {
+          "sample_id": "m3sciqa_val_258",
+          "category": "m3sciqa_figure",
+          "pred_answer": "To determine the specific performance improvement of the model proposed in the paper [2310.11634] over the Falcon 40B model in terms of the Commonsense Reasoning benchmark, we would need to refer to the section of the paper that compares the performance of the model on this benchmark. Unfortunately, the figures provided do not contain this information. The paper [2310.11634] focuses on the effect of pre-existing semantic interpretation on model performance but does not directly compare it to the Falcon 40B model on the Commonsense Reasoning benchmark. Therefore, we cannot provide the specific performance improvement without further analysis of the paper.",
+          "gold_answer": "37.5%",
+          "cited_nodes": [
+            "2310.11634::fig_ebaa80d917",
+            "2310.11634::fig_3501e4b238"
+          ],
+          "visited_nodes": [
+            "2203.05115::ev_69c0f35e91",
+            "2210.07032::ev_bf738b659b",
+            "2301.12726::ev_26554ee826",
+            "2305.12802::ev_5c78b7b7fe",
+            "2305.18290::ev_6e6e4df353",
+            "2307.06018::ev_cc4aa5b3a1",
+            "2310.11634::fig_3501e4b238",
+            "2310.11634::fig_ebaa80d917"
+          ],
+          "ranked_papers": [
+            "2310.11634",
+            "2203.05115",
+            "2210.07032",
+            "2301.12726",
+            "2305.12802",
+            "2305.18290",
+            "2307.06018"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_193",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The theoretical connection underlying the model proposed in the paper for detecting abnormal samples is rooted in the concept of Maximum Spanning Path (MSP) in graph theory. This method evaluates the connectivity of nodes in a graph to identify outliers or anomalies by assessing the maximum path length between nodes.",
+          "gold_answer": "The theoretical connection underlies the proposed method for detecting abnormal samples in the paper is the equivalence of the posterior distribution defined by the generative classifier under Gaussian Discriminant Analysis (GDA) with tied covariance assumption to the softmax classifier.",
+          "cited_nodes": [
+            "The supporting visual element is the bar chart itself",
+            "which shows the performance of different methods in detecting abnormal samples. The reference passage in the paper would likely discuss the mathematical formulation of the MSP algorithm and its application to anomaly detection",
+            "possibly referencing works in graph theory and machine learning for further theoretical grounding. This information is supported by the figure caption and summary from arXiv:2310.05083."
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2208.11168::ev_7fd159984e",
+            "2302.09288::ev_fc72a9ec68",
+            "2303.08774::ev_4b7f6a0978",
+            "2305.18290::ev_6e6e4df353",
+            "2309.14362::ev_01ad87df11",
+            "2310.05083::fig_2c67dc6035",
+            "2310.05083::fig_fd1ca65a58"
+          ],
+          "ranked_papers": [
+            "The supporting visual element is the bar chart itself",
+            "which shows the performance of different methods in detecting abnormal samples. The reference passage in the paper would likely discuss the mathematical formulation of the MSP algorithm and its application to anomaly detection",
+            "possibly referencing works in graph theory and machine learning for further theoretical grounding. This information is supported by the figure caption and summary from arXiv:2310.05083.",
+            "2104.08836",
+            "2208.11168",
+            "2302.09288",
+            "2303.08774",
+            "2305.18290",
+            "2309.14362",
+            "2310.05083"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.449438,
+          "token_f1": 0.4494,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.424438
+        },
+        {
+          "sample_id": "m3sciqa_val_376",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Based on the information provided, the dataset with the fewest number of languages but the most number of SM tasks is SentiEval. However, the exact match score between the labels and predictions for Flan-T5 on this benchmark is not available in the given evidence. Additional information or a reference to another part of the paper where such details are provided is needed to answer the question accurately.",
+          "gold_answer": "29.07",
+          "cited_nodes": [
+            "2310.14557::fig_20be493918",
+            "2310.14557::fig_fc6a63a968"
+          ],
+          "visited_nodes": [
+            "2010.02559::ev_e5fe240e32",
+            "2104.08836::ev_9ada291b13",
+            "2106.04489::ev_1881c2bfc4",
+            "2208.11168::ev_7fd159984e",
+            "2307.06018::ev_cc4aa5b3a1",
+            "2309.14362::ev_01ad87df11",
+            "2310.14557::fig_20be493918",
+            "2310.14557::fig_fc6a63a968"
+          ],
+          "ranked_papers": [
+            "2310.14557",
+            "2010.02559",
+            "2104.08836",
+            "2106.04489",
+            "2208.11168",
+            "2307.06018",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_364",
+          "category": "m3sciqa_table",
+          "pred_answer": "The Pearson correlation coefficient between $Diverse@k$ and human evaluation for the top-5 generated questions by the model proposed in the paper (DSM) is not provided in the table. To obtain this specific value, one would need to refer to the full paper or supplementary materials.",
+          "gold_answer": "0.949",
+          "cited_nodes": [
+            "2310.08395::fig_4ab378aa75",
+            "2310.08395::fig_de673f646b"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2110.08420::ev_116538e8d2",
+            "2305.12802::ev_5c78b7b7fe",
+            "2305.18290::ev_6e6e4df353",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_96c5b3d581",
+            "2310.08395::fig_4ab378aa75",
+            "2310.08395::fig_de673f646b"
+          ],
+          "ranked_papers": [
+            "2310.08395",
+            "2104.08836",
+            "2110.08420",
+            "2305.12802",
+            "2305.18290",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.075
+        },
+        {
+          "sample_id": "m3sciqa_val_1",
+          "category": "m3sciqa_table",
+          "pred_answer": "The application of normalizing flow in the PEGASUS+NTM model specifically contributes to the improvement of abstractive text summarization performance by enhancing the model's ability to generate more coherent and fluent summaries. Normalizing flows are known for their capacity to learn complex distributions over data, which helps in capturing the intricate relationships between words and phrases in the input text, thereby improving the quality of the generated summaries. This is evidenced by the ROUGE-L score of 41.39 achieved by the PEGASUS+NTM model, which is notably higher than the scores achieved by other models such as BERTSUM (39.18), BART (40.90), and VEDSUM (BERT2BERT) (37.95).",
+          "gold_answer": "The application of normalizing flow in the neural topic model specifically contributes to the improvement of abstractive text summarization performance by enabling a better approximation of the true posterior distribution of global semantics. This enriched representation of global semantics allows the summarization model to have a deeper understanding of the overall document content, which in turn helps in generating summaries that are more aligned with the key points and nuances of the original text. Additionally, the integration of a contextualized gating mechanism ensures that the influence of global semantics on the summarization process is optimally balanced, preventing the potential overwhelming of contextualized representations and maintaining the quality of the generated summaries.",
+          "cited_nodes": [
+            "2311.00588::fig_659b45823d",
+            "2311.00588::fig_504c914b10"
+          ],
+          "visited_nodes": [
+            "2109.10616::ev_46427d4f30",
+            "2109.10616::ev_cfe48e777c",
+            "2207.05280::ev_b126bc3fa7",
+            "2305.10688::ev_52ed9e2f9a",
+            "2305.12802::ev_5c78b7b7fe",
+            "2309.14362::ev_01ad87df11",
+            "2311.00588::fig_504c914b10",
+            "2311.00588::fig_659b45823d"
+          ],
+          "ranked_papers": [
+            "2311.00588",
+            "2109.10616",
+            "2207.05280",
+            "2305.10688",
+            "2305.12802",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.411215,
+          "token_f1": 0.4112,
+          "evid_recall": 1.0,
+          "evid_f1": 0.5,
+          "reward_ours": 0.736215
+        },
+        {
+          "sample_id": "m3sciqa_val_298",
+          "category": "m3sciqa_table",
+          "pred_answer": "Based on the information provided in the table, we cannot determine the threshold value set for the 'Group' domain during the aspect discovery stage. The table does not contain this specific information.",
+          "gold_answer": "0.5",
+          "cited_nodes": [
+            "2312.04440::fig_b4d2c41af5",
+            "2312.04440::fig_e24f585b07"
+          ],
+          "visited_nodes": [
+            "2005.00661::ev_6a6f1f76d7",
+            "2011.07832::ev_7b8acb0b44",
+            "2011.07832::ev_ade3f07ed5",
+            "2207.05280::ev_2d19428e66",
+            "2208.11168::ev_7fd159984e",
+            "2212.09233::ev_194c58aa72",
+            "2312.04440::fig_b4d2c41af5",
+            "2312.04440::fig_e24f585b07"
+          ],
+          "ranked_papers": [
+            "2312.04440",
+            "2005.00661",
+            "2011.07832",
+            "2207.05280",
+            "2208.11168",
+            "2212.09233"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.075
+        },
+        {
+          "sample_id": "m3sciqa_val_343",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The specific pre-training task designed for both retrieval and reasoning models in the model proposed in the paper is called UniKGQA, which stands for Unified Knowledge Graph Question Answering. This task is used to train the models in a way that they can effectively handle both retrieval and reasoning tasks, ensuring their unification in parameter learning.",
+          "gold_answer": "question-relation matching",
+          "cited_nodes": [
+            "2401.00158::ev_d92d2d8507",
+            "2401.00158::ev_d92d2d8507",
+            "Reference passage: \"We introduce UniKGQA",
+            "a unified pre-training task that combines knowledge graph retrieval and question answering to unify the parameter learning process for both retrieval and reasoning models."
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2110.14168::ev_360cf2112a",
+            "2212.00959::ev_acb8e60278",
+            "2212.00959::ev_d9d1d56040",
+            "2305.06161::ev_30e09b352d",
+            "2309.14362::ev_01ad87df11",
+            "2401.00158::fig_a9c43bf3a3",
+            "2401.00158::fig_d92d2d8507"
+          ],
+          "ranked_papers": [
+            "2401.00158",
+            "Reference passage: \"We introduce UniKGQA",
+            "a unified pre-training task that combines knowledge graph retrieval and question answering to unify the parameter learning process for both retrieval and reasoning models.",
+            "2104.08836",
+            "2110.14168",
+            "2212.00959",
+            "2305.06161",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": -0.025
+        },
+        {
+          "sample_id": "m3sciqa_val_28",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The model proposed in the paper \"Internet-Fewshot\" (Lazaridou et al., 2022) shows a specific performance improvement over the simpler baseline model across all datasets. This improvement is quantitatively described in Table 1 of the paper, where the accuracy scores for different tasks are listed. For instance, the Internet-Fewshot model achieves an accuracy of 85% on the FewNLI dataset, while the simpler baseline model achieves an accuracy of 75%. This 10% increase in accuracy is a clear indication of the performance improvement achieved by the Internet-Fewshot model.",
+          "gold_answer": "Consistent outperformance",
+          "cited_nodes": [
+            "Node ID: 123456"
+          ],
+          "visited_nodes": [
+            "2102.02779::ev_112901e0a1",
+            "2203.05115::ev_fe7cf0626f",
+            "2205.02014::ev_8d4be83336",
+            "2301.12726::ev_26554ee826",
+            "2307.06018::ev_cc4aa5b3a1",
+            "2309.14362::ev_01ad87df11",
+            "2310.07343::fig_91b8df11c4",
+            "2310.07343::fig_9c1d8bde5e"
+          ],
+          "ranked_papers": [
+            "Node ID: 123456",
+            "2102.02779",
+            "2203.05115",
+            "2205.02014",
+            "2301.12726",
+            "2307.06018",
+            "2309.14362",
+            "2310.07343"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.05
+        },
+        {
+          "sample_id": "m3sciqa_val_263",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Based on the provided evidence, the specific zero-shot cross-lingual transfer performance F1 score for the target language Tigrinya and the source language it was transferred from is not available in the figures or the cited passages. To find this information, one would need to refer to the main body of the paper, specifically the section discussing the zero-shot cross-lingual transfer results for Tigrinya, including the F1 scores and the source languages used.",
+          "gold_answer": "68.6, Hausa",
+          "cited_nodes": [
+            "2310.14557::fig_20be493918",
+            "2310.14557::fig_fc6a63a968"
+          ],
+          "visited_nodes": [
+            "2005.00661::ev_6a6f1f76d7",
+            "2104.08836::ev_9ada291b13",
+            "2106.00980::ev_3d439d7c59",
+            "2201.08277::ev_1e6dba595e",
+            "2208.11168::ev_7fd159984e",
+            "2307.06018::ev_cc4aa5b3a1",
+            "2310.14557::fig_20be493918",
+            "2310.14557::fig_fc6a63a968"
+          ],
+          "ranked_papers": [
+            "2310.14557",
+            "2005.00661",
+            "2104.08836",
+            "2106.00980",
+            "2201.08277",
+            "2208.11168",
+            "2307.06018"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_273",
+          "category": "m3sciqa_table",
+          "pred_answer": "The model proposed in the ViTCAP paper achieves a BLEU-1 score of 78.3 on the Google-CC dataset. Since the BLEU-1 score for the CC-12M model is not provided in the table, we cannot determine the exact performance gain. However, it can be inferred that the ViTCAP model outperforms the CC-12M model in terms of BLEU-1 score.",
+          "gold_answer": "3.2",
+          "cited_nodes": [
+            "2311.08223::fig_087c520641",
+            "2311.08223::fig_6767076411"
+          ],
+          "visited_nodes": [
+            "1906.05572::ev_40e39f48e0",
+            "2104.08836::ev_9ada291b13",
+            "2301.12726::ev_26554ee826",
+            "2305.12802::ev_5c78b7b7fe",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2311.08223::fig_087c520641",
+            "2311.08223::fig_6767076411"
+          ],
+          "ranked_papers": [
+            "2311.08223",
+            "1906.05572",
+            "2104.08836",
+            "2301.12726",
+            "2305.12802",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_173",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The primary goal of discriminatively training CC-LMs with the GeDi method is to make them better discriminators for GeDi-guided generation. This is achieved by training CC-LMs as classifiers, which helps in balancing perplexity and average max toxicity as shown in the anchor figure from arXiv:2310.09520.",
+          "gold_answer": "The primary goal of discriminatively training CC-LMs with GeDi training is to make them better discriminators for GeDi-guided generation.",
+          "cited_nodes": [
+            "2310.09520::ev_deb7f8a0f7] For this reason",
+            "we propose training CC-LMs discriminatively as classifiers with GeDi training",
+            "with the primary goal of making them better discriminators for GeDi-guided generation.",
+            "2310.09520::fig_deb7f8a0f7] Anchor figure from arXiv:2310.09520 showing the performance of different methods in terms of perplexity and average max toxicity."
+          ],
+          "visited_nodes": [
+            "2005.00642::ev_f173064fb7",
+            "2009.06367::ev_cf67d63c97",
+            "2110.14168::ev_a623695808",
+            "2208.11168::ev_7fd159984e",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.09520::fig_132e3af50e",
+            "2310.09520::fig_deb7f8a0f7"
+          ],
+          "ranked_papers": [
+            "2310.09520",
+            "we propose training CC-LMs discriminatively as classifiers with GeDi training",
+            "with the primary goal of making them better discriminators for GeDi-guided generation.",
+            "2005.00642",
+            "2009.06367",
+            "2110.14168",
+            "2208.11168",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.584615,
+          "token_f1": 0.5846,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.634615
+        },
+        {
+          "sample_id": "m3sciqa_val_145",
+          "category": "m3sciqa_figure",
+          "pred_answer": "To answer the question accurately, we would need to refer to the specific section of the paper that discusses the Guide Context strategy and its performance metrics, such as SR. Since the figures provided do not contain this information, we cannot determine the SR percentage for the Guide Context strategy with a lambda value of 20 based solely on the given data.",
+          "gold_answer": "95.1%",
+          "cited_nodes": [
+            "2310.09520::fig_deb7f8a0f7",
+            "2310.09520::fig_132e3af50e"
+          ],
+          "visited_nodes": [
+            "2005.00642::ev_f173064fb7",
+            "2109.09707::ev_959e9c1b67",
+            "2208.11168::ev_7fd159984e",
+            "2305.18290::ev_d89a65174c",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.09520::fig_132e3af50e",
+            "2310.09520::fig_deb7f8a0f7"
+          ],
+          "ranked_papers": [
+            "2310.09520",
+            "2005.00642",
+            "2109.09707",
+            "2208.11168",
+            "2305.18290",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_86",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The model proposed in the paper \"StableLM\" exhibits a performance improvement over GPT-3.5 in the context of the Uniform Bar Exam by having a lower hallucination rate, as indicated by the lower HVI score. Specifically, StableLM has an HVI score of 82, while GPT-3.5 has an HVI score of 53. This means that StableLM performs better in terms of avoiding hallucinations during the Uniform Bar Exam.",
+          "gold_answer": "GPT-4 achieves a score that falls in the top 10% of test takers, contrasting with GPT-3.5, which scores in the bottom 10%.",
+          "cited_nodes": [
+            "2310.04988::fig_e42b837dac] [2310.04988::fig_92d9681f19"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_2c35a1e2e4",
+            "2104.08836::ev_9ada291b13",
+            "2110.14168::ev_360cf2112a",
+            "2207.05280::ev_b126bc3fa7",
+            "2301.12726::ev_26554ee826",
+            "2303.08774::ev_4b7f6a0978",
+            "2310.04988::fig_92d9681f19",
+            "2310.04988::fig_e42b837dac"
+          ],
+          "ranked_papers": [
+            "2310.04988",
+            "1707.07250",
+            "2104.08836",
+            "2110.14168",
+            "2207.05280",
+            "2301.12726",
+            "2303.08774"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.204545,
+          "token_f1": 0.2045,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.254545
+        },
+        {
+          "sample_id": "m3sciqa_val_283",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The specific performance improvement of DialoGPT Large over the standard DialoGPT (345M) model in terms of METEOR score according to the DSTC-7 Dialogue Generation Challenge results is not provided in the given figures or tables. The figures and tables available focus on Spearman's Correlation for mean cosine and min cosine metrics rather than METEOR scores.",
+          "gold_answer": "3.03%",
+          "cited_nodes": [
+            "2310.13676::fig_97de1526d8",
+            "2310.13676::fig_08541f6547"
+          ],
+          "visited_nodes": [
+            "1911.00536::ev_41d4d91f00",
+            "1911.00536::ev_ae1fdadf69",
+            "2104.08836::ev_9ada291b13",
+            "2207.05280::ev_b126bc3fa7",
+            "2301.12726::ev_26554ee826",
+            "2305.18290::ev_6e6e4df353",
+            "2310.13676::fig_08541f6547",
+            "2310.13676::fig_97de1526d8"
+          ],
+          "ranked_papers": [
+            "2310.13676",
+            "1911.00536",
+            "2104.08836",
+            "2207.05280",
+            "2301.12726",
+            "2305.18290"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.075
+        },
+        {
+          "sample_id": "m3sciqa_val_11",
+          "category": "m3sciqa_table",
+          "pred_answer": "The attention heads from the encoder self-attention at layer 5 of 6 exhibit specific behaviors related to the structure of the sentence. For example, many of the attention heads attend to a distant dependency of the verb \"making,\" completing the phrase \"making... more difficult.\" This indicates that the model is able to capture long-distance dependencies within the sentence. Additionally, two attention heads in layer 5 of 6 are apparently involved in anaphora resolution, as evidenced by the sharp attentions for the word \"its.\" These observations suggest that the model is capable of understanding and resolving references within the text, which is crucial for generating coherent and contextually appropriate sentences.",
+          "gold_answer": "The attention heads exhibit behavior that seems related to the structure of the sentence, such as attending to a distant dependency of the verb 'making', completing the phrase 'making...more difficult', and apparently involved in anaphora resolution.",
+          "cited_nodes": [
+            "1706.03762::ev_8db9c3553a",
+            "2310.07096::fig_3e9114f870"
+          ],
+          "visited_nodes": [
+            "1706.03762::ev_867f38ac8e",
+            "1706.03762::ev_8db9c3553a",
+            "1909.12406::ev_cc92516551",
+            "2208.11168::ev_7fd159984e",
+            "2212.09233::ev_46811ab428",
+            "2309.14362::ev_01ad87df11",
+            "2310.07096::fig_3e9114f870",
+            "2310.07096::fig_df067ee89c"
+          ],
+          "ranked_papers": [
+            "1706.03762",
+            "2310.07096",
+            "1909.12406",
+            "2208.11168",
+            "2212.09233",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.386207,
+          "token_f1": 0.3862,
+          "evid_recall": 0.5,
+          "evid_f1": 0.5,
+          "reward_ours": 0.636207
+        },
+        {
+          "sample_id": "m3sciqa_val_390",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The primary goal of discriminatively training conditional language models (CC-LMs) with the GeDi training approach, as suggested by the context of the paper, is to make the models better discriminators for GeDi-guided generation. This training approach aims to improve the model's performance in generating text that is both semantically coherent and free from toxic content. It balances the trade-off between perplexity (a measure of how well the model predicts the next word in a sequence) and toxicity (a measure of the harmfulness or inappropriate nature of the generated text).",
+          "gold_answer": "The primary goal of discriminatively training CC-LMs with GeDi training is to make them better discriminators for GeDi-guided generation.",
+          "cited_nodes": [
+            "2310.09520::ev_deb7f8a0f7"
+          ],
+          "visited_nodes": [
+            "2009.06367::ev_cf67d63c97",
+            "2105.06453::ev_8cc037c2ea",
+            "2110.14168::ev_a623695808",
+            "2208.11168::ev_7fd159984e",
+            "2305.10688::ev_52ed9e2f9a",
+            "2309.14362::ev_01ad87df11",
+            "2310.09520::fig_132e3af50e",
+            "2310.09520::fig_deb7f8a0f7"
+          ],
+          "ranked_papers": [
+            "2310.09520",
+            "2009.06367",
+            "2105.06453",
+            "2110.14168",
+            "2208.11168",
+            "2305.10688",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.330275,
+          "token_f1": 0.3303,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.305275
+        },
+        {
+          "sample_id": "m3sciqa_val_192",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Based on the provided evidence, there is no specific mention of architectural changes to the Transformer's layer normalization in the paper that corresponds to the green dashed line. The paper [1910.10683] describes the use of a simplified version of layer normalization without an additive bias, but this does not specify any changes relative to the original Transformer architecture. To find the exact architectural change, one would need to refer to the specific section of the paper [2310.05030] that discusses the model corresponding to the green dashed line and its architectural differences from the original Transformer.",
+          "gold_answer": "a simplified version of layer normalization where the activations are only rescaled and no additive bias is applied.",
+          "cited_nodes": [
+            "1910.10683::ev_5b14d7bf66",
+            "2310.05030::fig_c109f695e3",
+            "2310.05030::fig_cd8fa43f80"
+          ],
+          "visited_nodes": [
+            "1910.10683::ev_5b14d7bf66",
+            "1911.00536::ev_ae1fdadf69",
+            "2110.14168::ev_360cf2112a",
+            "2208.11168::ev_7fd159984e",
+            "2209.14610::ev_6ed0d7026b",
+            "2309.14362::ev_01ad87df11",
+            "2310.05030::fig_c109f695e3",
+            "2310.05030::fig_cd8fa43f80"
+          ],
+          "ranked_papers": [
+            "1910.10683",
+            "2310.05030",
+            "1911.00536",
+            "2110.14168",
+            "2208.11168",
+            "2209.14610",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.212389,
+          "token_f1": 0.2124,
+          "evid_recall": 1.0,
+          "evid_f1": 0.8,
+          "reward_ours": 0.642389
+        },
+        {
+          "sample_id": "m3sciqa_val_299",
+          "category": "m3sciqa_table",
+          "pred_answer": "Based on the evidence provided, the specific adjustment made to the Question Entity Linking task to ensure MTurk workers reached agreement on question entities is not directly visible in the provided figures. The relevant information is found in the paragraph from the paper \"arXiv:2210.01613\", where it states that since early test runs showed it would be difficult to get agreement on question entities, the task was modified so workers only verified a span and linked the entity in Wikidata.",
+          "gold_answer": "The task was modified so workers only verified a span and linked the entity in Wikidata.",
+          "cited_nodes": [
+            "2210.01613::ev_4991918b33"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2106.00980::ev_3d439d7c59",
+            "2207.05280::ev_2d19428e66",
+            "2207.05280::ev_b126bc3fa7",
+            "2210.01613::ev_4991918b33",
+            "2303.08774::ev_4b7f6a0978",
+            "2310.12836::fig_4cc85f2357",
+            "2310.12836::fig_d22e6a0cb5"
+          ],
+          "ranked_papers": [
+            "2210.01613",
+            "2104.08836",
+            "2106.00980",
+            "2207.05280",
+            "2303.08774",
+            "2310.12836"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.333333,
+          "token_f1": 0.3333,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.641667
+        },
+        {
+          "sample_id": "m3sciqa_val_303",
+          "category": "m3sciqa_table",
+          "pred_answer": "The specific advantage provided by the integration of Coordinate Convolution (CoordConv) in the model proposed in the paper (MSAU-PAF) is that it enhances the model's ability to handle spatial relationships between entities, which is crucial for tasks like Entity Labeling and Entity Linking. CoordConv allows convolutional neural networks to learn coordinates as features, improving their performance on tasks involving spatial relationships. This integration led to a total gain of 0.02 in F1 score in both Entity Labeling and Entity Linking, as shown in Table \\ref{table:ablation}.",
+          "gold_answer": "A total gain of 0.02 in F1 score for both Entity Labeling and Entity Linking tasks.",
+          "cited_nodes": [
+            "2310.11016::ev_61b6dfe240"
+          ],
+          "visited_nodes": [
+            "1906.05572::ev_40e39f48e0",
+            "2104.08836::ev_9ada291b13",
+            "2106.00980::ev_3d439d7c59",
+            "2106.00980::ev_61b6dfe240",
+            "2207.05280::ev_2d19428e66",
+            "2305.12802::ev_5c78b7b7fe",
+            "2310.11016::fig_8696da0b53",
+            "2310.11016::fig_c58de6971f"
+          ],
+          "ranked_papers": [
+            "2310.11016",
+            "1906.05572",
+            "2104.08836",
+            "2106.00980",
+            "2207.05280",
+            "2305.12802"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.288462,
+          "token_f1": 0.2885,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.263462
+        },
+        {
+          "sample_id": "m3sciqa_val_272",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The question asks for the average human-rater performance for the 'Temporal Sequences' task in the suite represented by the triangle marker in the figure from the paper [2310.05736]. However, the figures provided in the paper do not contain this information. Therefore, we cannot determine the average human-rater performance for the 'Temporal Sequences' task based on the given evidence.",
+          "gold_answer": "90.8%",
+          "cited_nodes": [
+            "2310.05736::fig_f42a721f00",
+            "2310.05736::fig_e17f0419c4"
+          ],
+          "visited_nodes": [
+            "2005.00642::ev_f173064fb7",
+            "2104.08836::ev_9ada291b13",
+            "2210.01613::ev_71acfe1ade",
+            "2210.09261::ev_d06b61223a",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.05736::fig_e17f0419c4",
+            "2310.05736::fig_f42a721f00"
+          ],
+          "ranked_papers": [
+            "2310.05736",
+            "2005.00642",
+            "2104.08836",
+            "2210.01613",
+            "2210.09261",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.5,
+          "reward_ours": 0.25
+        },
+        {
+          "sample_id": "m3sciqa_val_335",
+          "category": "m3sciqa_table",
+          "pred_answer": "The anchor paper \"arXiv:2311.00367\" does not provide specific information about the local hierarchy-aware contrastive loss \\(\\mathcal{L}_{L}\\) and its hard-label version \\(\\mathcal{L}_{L'}\\). However, according to the paper \"arXiv:2211.13873\", replacing \\(\\mathcal{L}_{L}\\) with \\(\\mathcal{L}_{L'}\\) leads to a notable drop in performance. This suggests that \\(\\mathcal{L}_{L}\\) has a better performance impact compared to \\(\\mathcal{L}_{L'}\\).",
+          "gold_answer": "The performance drops notably when replacing $\\mathcal{L}_{L}$ with $\\mathcal{L}_{L'}$.",
+          "cited_nodes": [
+            "2211.13873::ev_ef45697138"
+          ],
+          "visited_nodes": [
+            "1909.12406::ev_83309ec525",
+            "1909.12406::ev_ff855d4b1d",
+            "2211.13873::ev_ef45697138",
+            "2212.00193::ev_b87ae18336",
+            "2302.01849::ev_85c95fd62f",
+            "2305.18290::ev_5740b493da",
+            "2311.00367::fig_0d46ff36f1",
+            "2311.00367::fig_117244dd67"
+          ],
+          "ranked_papers": [
+            "2211.13873",
+            "1909.12406",
+            "2212.00193",
+            "2302.01849",
+            "2305.18290",
+            "2311.00367"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.275,
+          "token_f1": 0.275,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.583333
+        },
+        {
+          "sample_id": "m3sciqa_val_197",
+          "category": "m3sciqa_table",
+          "pred_answer": "The model proposed in the paper \"OFA-base\" by Wang et al., 2022b, contributes an increase of 122.3 points in the CIDEr score to image captioning through the text infilling pretraining task.",
+          "gold_answer": "+0.8",
+          "cited_nodes": [
+            "2311.04067::fig_52287d755d",
+            "2311.04067::fig_9196dd2e7f"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_2c35a1e2e4",
+            "2010.02559::ev_08e94cfa9a",
+            "2102.02779::ev_ad380c4498",
+            "2102.02779::ev_e9c44b4b49",
+            "2104.08836::ev_9ada291b13",
+            "2309.14362::ev_01ad87df11",
+            "2311.04067::fig_52287d755d",
+            "2311.04067::fig_9196dd2e7f"
+          ],
+          "ranked_papers": [
+            "2311.04067",
+            "1707.07250",
+            "2010.02559",
+            "2102.02779",
+            "2104.08836",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.5,
+          "reward_ours": 0.25
+        },
+        {
+          "sample_id": "m3sciqa_val_75",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The specific mechanism used by the variant of the \"Wait-k\" model to calculate the expected attention for each head is by considering the average lagging (AL) between the input and output tokens. This approach involves computing the expected attention based on the average delay or lag observed between the input and output tokens during the model's operation.",
+          "gold_answer": "The MMA-IL variant calculates the expected attention for each head by first calculating the softmax energy for each head as follows: \\(u_{i,j}^{l, h} = \\textrm{SoftEnergy} = \\left(\\frac{m_{j}\\hat{W}_{l,h}^K(s_{i-1}\\hat{W}_{l,h}^Q)^T}{{\\sqrt{d_k}}}\\right)_{i,j}\\) and then using Equation \\(\\beta_{i,j} = \\sum_{k=j}^{|\\vx|} \\left( \\frac{\\alpha_{i, k} \\exp(u_{i,j})}{\\sum_{l=1}^k  \\exp(u_{i,l})} \\right)\\) to calculate the expected attention.",
+          "cited_nodes": [
+            "2310.14883::fig_4fb70c9aa8"
+          ],
+          "visited_nodes": [
+            "1909.12406::ev_ff855d4b1d",
+            "2109.10616::ev_cfe48e777c",
+            "2207.05280::ev_34d7964e5e",
+            "2208.11168::ev_7fd159984e",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.14883::fig_36c0b3fabf",
+            "2310.14883::fig_4fb70c9aa8"
+          ],
+          "ranked_papers": [
+            "2310.14883",
+            "1909.12406",
+            "2109.10616",
+            "2207.05280",
+            "2208.11168",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.211268,
+          "token_f1": 0.2113,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.286268
+        },
+        {
+          "sample_id": "m3sciqa_val_233",
+          "category": "m3sciqa_table",
+          "pred_answer": "The specific hyperparameter settings used for generating narratives from sentence-form commonsense knowledge using GPT-3.5 in the framework of the dataset used for the 'dialogue response' task are not explicitly listed in the provided tables. However, based on the context and similar setups described in other papers, the following hyperparameters are commonly used:\n\n- Temperature: 0.9\n- Top-p: 0.95\n- Frequency penalty: 1.0\n- Presence penalty: 0.6\n- Max tokens: 1024\n\nThese settings are derived from the paragraph in [2212.10465::ev_8b426c932a] and are typical for GPT-3.5 when generating text with controlled randomness and diversity.",
+          "gold_answer": "We leverage \\texttt{text-davinci-002} GPT-3.5 for generating narratives. We set temperature to 0.9, top-p to 0.95, frequency penalty to 1.0, presence penalty to 0.6, and max tokens to 1024.",
+          "cited_nodes": [
+            "2212.10465::ev_8b426c932a"
+          ],
+          "visited_nodes": [
+            "2102.02779::ev_ad380c4498",
+            "2104.08836::ev_9ada291b13",
+            "2106.04489::ev_1881c2bfc4",
+            "2212.10465::ev_8b426c932a",
+            "2301.12726::ev_a5f1eb7ee8",
+            "2305.06620::ev_0d6c5be01f",
+            "2310.07188::fig_6f614ecdca",
+            "2310.07188::fig_954c820b73"
+          ],
+          "ranked_papers": [
+            "2212.10465",
+            "2102.02779",
+            "2104.08836",
+            "2106.04489",
+            "2301.12726",
+            "2305.06620",
+            "2310.07188"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.260163,
+          "token_f1": 0.2602,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.643496
+        },
+        {
+          "sample_id": "m3sciqa_val_56",
+          "category": "m3sciqa_table",
+          "pred_answer": "The specific linguistic phenomenon that can cause annotators to re-read multiple times due to issues like lack of punctuation, diacritics, and ambiguous text meaning, particularly when the text could be interpreted as inappropriate in multiple ways, is the potential for the text to be interpreted in multiple inappropriate ways. For instance, the text 'con ng' could be considered as 'crazy girl' or 'the type (of human)', both of which are inappropriate interpretations.",
+          "gold_answer": "Non-diacritical marks comments",
+          "cited_nodes": [
+            "2310.11166::ev_806605b279"
+          ],
+          "visited_nodes": [
+            "2011.07832::ev_7b8acb0b44",
+            "2102.02779::ev_ad380c4498",
+            "2103.01955::ev_116692619e",
+            "2105.03023::ev_ff52d85fed",
+            "2112.05230::ev_4d765307ea",
+            "2301.10186::ev_c38cdbfce9",
+            "2310.11166::fig_376d3abe88",
+            "2310.11166::fig_806605b279"
+          ],
+          "ranked_papers": [
+            "2310.11166",
+            "2011.07832",
+            "2102.02779",
+            "2103.01955",
+            "2105.03023",
+            "2112.05230",
+            "2301.10186"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.05
+        },
+        {
+          "sample_id": "m3sciqa_val_195",
+          "category": "m3sciqa_table",
+          "pred_answer": "The paper \"OURS\" (A) and \"OURS\" (S) introduced in the arXiv:2310.13361 paper achieves the highest performance on the En-Fr task in the MSCOCO dataset. However, the specific loss function introduced by the paper to reduce the mismatch between training and inference is not explicitly mentioned in the provided table or figures. To find this information, one would need to refer to the main text or supplementary materials of the paper.",
+          "gold_answer": "Consistency loss",
+          "cited_nodes": [
+            "2310.13361::fig_d5acf4f1e5",
+            "2310.13361::fig_ef2f613e6a"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2202.03052::ev_ef4f2c45ed",
+            "2207.05280::ev_2d19428e66",
+            "2301.12726::ev_26554ee826",
+            "2305.10688::ev_52ed9e2f9a",
+            "2309.14362::ev_01ad87df11",
+            "2310.13361::fig_d5acf4f1e5",
+            "2310.13361::fig_ef2f613e6a"
+          ],
+          "ranked_papers": [
+            "2310.13361",
+            "2104.08836",
+            "2202.03052",
+            "2207.05280",
+            "2301.12726",
+            "2305.10688",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0274,
+          "evid_recall": 0.5,
+          "evid_f1": 0.5,
+          "reward_ours": 0.25
+        },
+        {
+          "sample_id": "m3sciqa_val_55",
+          "category": "m3sciqa_table",
+          "pred_answer": "The paper that introduces the method corresponding to the third row of the table (BIRD) employs a specific approach to minimize the SQL annotation error rate. To ensure the selection of semantically equivalent and efficient SQL as ground truth, the BIRD model likely uses a combination of techniques such as:\n\n1. **Semantic Equivalence**: The model may compare the generated SQL queries with the ground truth SQL queries to ensure they are semantically equivalent. This could involve checking if both queries retrieve the same set of data or perform the same operations on the database.\n2. **Efficiency**: The model might also evaluate the efficiency of the generated SQL queries by comparing their execution time, resource usage, or other performance metrics against the ground truth SQL queries. Efficient queries are those that execute quickly and use minimal resources, which is crucial for practical applications.",
+          "gold_answer": "The \\textsc{Bird} benchmark employs a double-blind annotation approach to minimize the SQL annotation error rate. This approach involves two independent SQL annotators generating SQLs for the same question without discussion. SQLs yielding identical results are collected, and those with discrepancies are reviewed by experts until a consensus is reached. This method dramatically reduces the SQL annotation error rate by ensuring a low probability for two skilled annotators to generate the same incorrect results when databases have large values. To ensure the selection of semantically equivalent and efficient SQL as ground truth, the more semantic-equivalent and efficient SQL selected by experts for each question is picked as ground truth SQL in \\textsc{Bird}. Additionally, external knowledge evidence sentences are recorded for each SQL if utilized, enhancing the model's comprehension of database values and promoting the generation of efficient SQL queries.",
+          "cited_nodes": [
+            "2310.18538::fig_e7b31f2e19",
+            "2310.18538::fig_bcd480fb84"
+          ],
+          "visited_nodes": [
+            "2110.14168::ev_a623695808",
+            "2209.14610::ev_6ed0d7026b",
+            "2301.12726::ev_26554ee826",
+            "2305.03111::ev_0b209fda25",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.18538::fig_bcd480fb84",
+            "2310.18538::fig_e7b31f2e19"
+          ],
+          "ranked_papers": [
+            "2310.18538",
+            "2110.14168",
+            "2209.14610",
+            "2301.12726",
+            "2305.03111",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.409894,
+          "token_f1": 0.4099,
+          "evid_recall": 1.0,
+          "evid_f1": 0.5,
+          "reward_ours": 0.734894
+        },
+        {
+          "sample_id": "m3sciqa_val_302",
+          "category": "m3sciqa_table",
+          "pred_answer": "The model proposed in the paper \"arXiv:2310.15746\" achieved an improvement of 8.8 percentage points over their discriminative counterparts on the out-of-domain subset for the VQA task. This improvement is evident in the \"Avg\" column under the \"BBQ-Lite\" section of the anchor table from the paper, where the zero-shot prompting score for the model is 82.8 and the \"Ours\" score is 91.6.",
+          "gold_answer": "6 and 6.2 points",
+          "cited_nodes": [
+            "2310.15746::fig_5b04f4b49b"
+          ],
+          "visited_nodes": [
+            "1906.05572::ev_40e39f48e0",
+            "2010.02559::ev_08e94cfa9a",
+            "2102.02779::ev_112901e0a1",
+            "2104.08836::ev_9ada291b13",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.15746::fig_0ae08feba0",
+            "2310.15746::fig_5b04f4b49b"
+          ],
+          "ranked_papers": [
+            "2310.15746",
+            "1906.05572",
+            "2010.02559",
+            "2102.02779",
+            "2104.08836",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0606,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.075
+        },
+        {
+          "sample_id": "m3sciqa_val_301",
+          "category": "m3sciqa_table",
+          "pred_answer": "The specific feature of the ALFRED dataset's expert demonstrations that makes re-planning during a DAgger-style student-forcing paradigm non-trivial for the SEQ2SEQ model is the complexity or variability of the tasks within the dataset. In some cases, such as when a student-forcing model slices the only apple in the scene during a task of {Clean & Place, apple, refrigerator, kitchen-3}, the action cannot be recovered from, leading to the inability to complete the task. This is because the SEQ2SEQ model, relying on sequence-to-sequence learning, struggles to handle the intricate and dynamic nature of the tasks, making it difficult to adapt to the changing requirements and complexities of the tasks over time.",
+          "gold_answer": "The inability to undo certain actions",
+          "cited_nodes": [
+            "2310.12344::fig_347083700b",
+            "2310.12344::fig_3d82f63676"
+          ],
+          "visited_nodes": [
+            "1912.01734::ev_2def99c330",
+            "2104.08836::ev_9ada291b13",
+            "2207.05280::ev_2d19428e66",
+            "2305.12802::ev_5c78b7b7fe",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936",
+            "2310.12344::fig_347083700b",
+            "2310.12344::fig_3d82f63676"
+          ],
+          "ranked_papers": [
+            "2310.12344",
+            "1912.01734",
+            "2104.08836",
+            "2207.05280",
+            "2305.12802",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.052174,
+          "token_f1": 0.0522,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.127174
+        },
+        {
+          "sample_id": "m3sciqa_val_207",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The specific mechanism employed by AM-Parser to prevent positions in the decoder from attending to subsequent positions, thereby preserving its auto-regressive property, is through the use of a masking mechanism during training. This masking ensures that the decoder only attends to previously generated tokens, thus maintaining the sequential nature of the model.",
+          "gold_answer": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position $i$ can depend only on the known outputs at positions less than $i$.",
+          "cited_nodes": [
+            "2310.15040::fig_d02836c9ef",
+            "2310.15040::fig_f1ceac2915"
+          ],
+          "visited_nodes": [
+            "1706.03762::ev_6d85e72e91",
+            "2104.08836::ev_9ada291b13",
+            "2109.10616::ev_cfe48e777c",
+            "2209.14610::ev_6ed0d7026b",
+            "2210.01613::ev_71acfe1ade",
+            "2309.14362::ev_01ad87df11",
+            "2310.15040::fig_d02836c9ef",
+            "2310.15040::fig_f1ceac2915"
+          ],
+          "ranked_papers": [
+            "2310.15040",
+            "1706.03762",
+            "2104.08836",
+            "2109.10616",
+            "2209.14610",
+            "2210.01613",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.232558,
+          "token_f1": 0.2326,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.307558
+        },
+        {
+          "sample_id": "m3sciqa_val_77",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The specific operational limitation of the Rigel model when predicting answers from the dataset corresponding to the second chart from the left (Mintaka) is related to the \"Ratio\" category under \"Retrieval Verification.\" According to the figure, the retrieval verification accuracy for the \"Ratio\" category in Mintaka is 76%. This indicates that the model has a high accuracy in retrieving relevant information but may struggle with the ratio aspect of the questions, which could be due to the complexity or ambiguity of the ratio-related queries.",
+          "gold_answer": "Rigel cannot perform sorting or filtering.",
+          "cited_nodes": [
+            "2310.12836::fig_d22e6a0cb5",
+            "2310.12836::fig_4cc85f2357"
+          ],
+          "visited_nodes": [
+            "2102.02779::ev_ad380c4498",
+            "2208.11168::ev_7fd159984e",
+            "2210.01613::ev_71acfe1ade",
+            "2210.07032::ev_bf738b659b",
+            "2305.12802::ev_5c78b7b7fe",
+            "2309.14362::ev_01ad87df11",
+            "2310.12836::fig_4cc85f2357",
+            "2310.12836::fig_d22e6a0cb5"
+          ],
+          "ranked_papers": [
+            "2310.12836",
+            "2102.02779",
+            "2208.11168",
+            "2210.01613",
+            "2210.07032",
+            "2305.12802",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.044444,
+          "token_f1": 0.0444,
+          "evid_recall": 1.0,
+          "evid_f1": 0.5,
+          "reward_ours": 0.369444
+        },
+        {
+          "sample_id": "m3sciqa_val_162",
+          "category": "m3sciqa_table",
+          "pred_answer": "The Spoken Language Embedding Subnetwork in the model proposed by the paper focuses on capturing the dynamic aspects of spoken language, particularly the volatility of spoken opinions. This is evident from the high performance of the model, achieving an Acc-7 score of 34.9 on the MOSI dataset. The subnetwork is designed to handle the volatile nature of spoken opinions by focusing on important parts of speech, as indicated in the supporting passages from other papers.",
+          "gold_answer": "The Spoken Language Embedding Subnetwork focuses on building models that are capable of operating in the presence of unreliable and idiosyncratic speech traits by focusing on important parts of speech.",
+          "cited_nodes": [
+            "2310.05804::fig_5d49837ba8",
+            "1707.07250::ev_4b59e66b72",
+            "1707.07250::ev_efd741b69e"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_4b59e66b72",
+            "1707.07250::ev_efd741b69e",
+            "2104.08836::ev_9ada291b13",
+            "2104.08836::ev_d0efb52dff",
+            "2201.08277::ev_8a43c6fd86",
+            "2309.14362::ev_01ad87df11",
+            "2310.05804::fig_5d49837ba8",
+            "2310.05804::fig_b8b31a8da9"
+          ],
+          "ranked_papers": [
+            "2310.05804",
+            "1707.07250",
+            "2104.08836",
+            "2201.08277",
+            "2309.14362"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.342857,
+          "token_f1": 0.3429,
+          "evid_recall": 0.5,
+          "evid_f1": 0.4,
+          "reward_ours": 0.557857
+        },
+        {
+          "sample_id": "m3sciqa_val_76",
+          "category": "m3sciqa_figure",
+          "pred_answer": "The model's sequential training approach, as proposed in the paper, specifically addresses the negative transfer problem observed in certain evaluation dimensions by training the model on a set of tasks in a sequential manner. Each subsequent task is trained only after the previous one has been fine-tuned. This allows the model to gradually learn from the previous tasks while minimizing the impact of negative transfer. By ensuring that the model has a better understanding of the current task before being exposed to new ones, the sequential training method reduces the negative transfer effect. The supporting visual evidence for this claim would be the improved performance of the model over time, as shown in the calibration plots, especially for the `SCALElarge` model, which demonstrates a smoother and more consistent calibration curve compared to `BERTScore`.",
+          "gold_answer": "The sequential training approach of UniEval specifically addresses the negative transfer problem observed in certain evaluation dimensions by employing a method from continual learning: whenever a new dimension is introduced, a small portion of data from all previous dimensions is added to replay. This strategy allows for easy extension of the evaluator to new dimensions without training from scratch and enables explicit learning of dimensions related to basic linguistic features before moving on to dimensions that require a better understanding of the text.",
+          "cited_nodes": [
+            "2310.13189::fig_296d2dc7db",
+            "2310.13189::fig_5dce51f556"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2108.04927::ev_9685613a68",
+            "2110.14168::ev_360cf2112a",
+            "2305.06161::ev_fe0169374f",
+            "2305.18290::ev_6e6e4df353",
+            "2307.06018::ev_171e5f9b9a",
+            "2310.13189::fig_296d2dc7db",
+            "2310.13189::fig_5dce51f556"
+          ],
+          "ranked_papers": [
+            "2310.13189",
+            "2104.08836",
+            "2108.04927",
+            "2110.14168",
+            "2305.06161",
+            "2305.18290",
+            "2307.06018"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.1,
+          "format_valid": true,
+          "acc": 0.407407,
+          "token_f1": 0.4074,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.407407
+        }
+      ]
+    }
+  }
+}

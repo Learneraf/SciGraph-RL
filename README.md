@@ -28,12 +28,18 @@ PYTHONPATH=/home/metax/agent/src python3 /home/metax/agent/scripts/run_demo.py
 
 ## MetaX GPU Container Setup
 
-Existing containers (`qwen-vllm-metax` on GPU 0, `router-experiments` on GPU 4) are left completely untouched. Launch isolated VLM & veRL containers on idle GPUs `1` and `2,3,5,6`:
+Existing containers (`router-experiments` on GPU 4) are left completely untouched. Launch VLM (`GPU 0`) & veRL (`GPUs 2,3,5,6`) containers cleanly, and run single-GPU MetaX GRPO/eval on `GPU 2`:
 
 ```bash
-bash docker/start_vllm_vlm.sh     # GPU 1 -> Qwen2.5-VL-7B-Instruct on :24530
+bash docker/start_vllm_vlm.sh     # GPU 0 -> Qwen2.5-VL-7B-Instruct on :24530
 bash docker/start_verl_train.sh   # GPUs 2,3,5,6 -> scigraph-rl-train (veRL 0.8.0)
 ```
+
+## Phase 2 Experiment Snapshot (`exp/phase2-sft-grpo`)
+
+- Full implementation notes, reproduction commands, diagnostics, and Phase 3 roadmap: see [README_PHASE2.md](README_PHASE2.md).
+- Benchmark comparison & ablation tables (`SciRoute-MMBench` held-out N=69, `M3SciQA` N=50, `PaperScope` N=40): see [results/eval_summary.md](results/eval_summary.md) and [results/pareto_frontier.png](results/pareto_frontier.png).
+- End-to-end verified multimodal survey demo over unseen papers: [results/demo_survey.md](results/demo_survey.md) + [results/demo_survey.bib](results/demo_survey.bib).
 
 ## Graph Building & Benchmark Inspection
 

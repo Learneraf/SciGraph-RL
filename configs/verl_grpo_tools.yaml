@@ -1,0 +1,26 @@
+tools:
+  - class_name: "scigraph_rl.rl.verl_tools.SearchNodesTool"
+    config:
+      type: native
+      graph_path: "/workspace/data/processed/scigraph.json"
+      env_config_path: "/workspace/configs/env_config.yaml"
+  - class_name: "scigraph_rl.rl.verl_tools.JumpRefTool"
+    config:
+      type: native
+      graph_path: "/workspace/data/processed/scigraph.json"
+      env_config_path: "/workspace/configs/env_config.yaml"
+  - class_name: "scigraph_rl.rl.verl_tools.ExpandGraphTool"
+    config:
+      type: native
+      graph_path: "/workspace/data/processed/scigraph.json"
+      env_config_path: "/workspace/configs/env_config.yaml"
+  - class_name: "scigraph_rl.rl.verl_tools.QueryTablePythonTool"
+    config:
+      type: native
+      graph_path: "/workspace/data/processed/scigraph.json"
+      env_config_path: "/workspace/configs/env_config.yaml"
+  - class_name: "scigraph_rl.rl.verl_tools.InspectFigureVLMTool"
+    config:
+      type: native
+      graph_path: "/workspace/data/processed/scigraph.json"
+      env_config_path: "/workspace/configs/env_config.yaml"

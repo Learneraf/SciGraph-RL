@@ -1,0 +1,38 @@
+chunking:
+  min_chars: 250
+  max_chars: 1400
+
+citation_linking:
+  title_similarity_threshold: 0.90
+
+benchmark_hubs:
+  RouterBench:
+    - "RouterBench"
+    - "routerbench"
+    - "router bench"
+  MT-Bench:
+    - "MT-Bench"
+    - "MTBench"
+    - "mt-bench"
+  MMLU:
+    - "MMLU"
+  GSM8K:
+    - "GSM8K"
+  BRIGHT:
+    - "BRIGHT"
+  BEIR:
+    - "BEIR"
+  MTEB:
+    - "MTEB"
+  SWE-bench:
+    - "SWE-bench"
+    - "SWE-Bench"
+    - "SWEbench"
+  M3SciQA:
+    - "M3SciQA"
+  PaperScope:
+    - "PaperScope"
+
+output:
+  graph_json_path: "data/processed/scigraph.json"
+  index_dir: "data/processed/index"

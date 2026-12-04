@@ -1,0 +1,17 @@
+# Core runtime (already available on host / containers)
+networkx
+pandas
+numpy
+requests
+pyyaml
+pillow
+datasets
+
+# Optional extras for full PDF / retrieval / vLLM / dev support
+# pymupdf
+# pylatexenc
+# rank-bm25
+# faiss-cpu
+# rapidfuzz
+# openai
+# pytest
