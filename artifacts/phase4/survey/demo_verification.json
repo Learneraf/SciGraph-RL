@@ -1,0 +1,731 @@
+{
+  "stage1": {
+    "mode": "offline_tools",
+    "passed": true,
+    "target_papers": [
+      "2304.12244",
+      "2402.07314",
+      "2402.18571",
+      "2410.12096",
+      "2503.09516",
+      "2504.20595",
+      "2506.09033",
+      "2608.14575",
+      "2608.25992"
+    ],
+    "covered_papers": [
+      "2304.12244",
+      "2402.07314",
+      "2402.18571",
+      "2410.12096",
+      "2503.09516",
+      "2504.20595",
+      "2506.09033",
+      "2608.14575",
+      "2608.25992"
+    ],
+    "missing_papers": []
+  },
+  "stage2": {
+    "mode": "deterministic_local",
+    "base_url": "http://127.0.0.1:24535/v1",
+    "model": "policy",
+    "error": null,
+    "prompt_token_upper_bound": null,
+    "max_tokens": 4096
+  },
+  "claim_verification": {
+    "passed": true,
+    "status": "passed",
+    "verification_mode": "deterministic_lexical_numeric",
+    "checked_claims": 47,
+    "substantive_claims": 47,
+    "heading_lines": [
+      {
+        "line": 1,
+        "text": "# Grounded Multimodal Literature Survey",
+        "citations": []
+      },
+      {
+        "line": 3,
+        "text": "## Evidence comparison",
+        "citations": []
+      },
+      {
+        "line": 55,
+        "text": "## Paper findings",
+        "citations": []
+      }
+    ],
+    "heading_count": 3,
+    "quantitative_claims": 30,
+    "failed_claims": 0,
+    "cited_node_ids": [
+      "2304.12244::paper",
+      "2304.12244::tab:ablatio",
+      "2304.12244::tab:ablatio_ckpt",
+      "2304.12244::tab:all_models",
+      "2304.12244::tab:diff_lablers",
+      "2402.07314::full",
+      "2402.07314::paper",
+      "2402.07314::tab:ipo_search",
+      "2402.07314::tab:notation",
+      "2402.07314::tab:pref_and_bt",
+      "2402.18571::fig:DPA_procedure",
+      "2402.18571::fig:preference-conflict",
+      "2402.18571::fig:prompt-template",
+      "2402.18571::paper",
+      "2402.18571::tab:comp",
+      "2410.12096::aptab:paraGSL",
+      "2410.12096::paper",
+      "2410.12096::tab:TAGs",
+      "2410.12096::tab:backbone",
+      "2410.12096::tab:gslWOStr",
+      "2410.12096::tab:gslWStr",
+      "2503.09516::apx:tab:largerllm",
+      "2503.09516::paper",
+      "2503.09516::tab:instruction",
+      "2503.09516::tab:loss-mask",
+      "2503.09516::tab:main",
+      "2503.09516::tab:ppo-grpo",
+      "2504.20595::paper",
+      "2504.20595::tab:abl_data",
+      "2504.20595::tab:decompose",
+      "2504.20595::tab:main_bright",
+      "2504.20595::tab:main_nlp",
+      "2506.09033::paper",
+      "2506.09033::tab:app_cost",
+      "2506.09033::tab:app_main",
+      "2506.09033::tab:exp_gen",
+      "2506.09033::tab:exp_main",
+      "2608.14575::paper",
+      "2608.14575::tab:features",
+      "2608.14575::tab:gpu-layout",
+      "2608.14575::tab:gpu-load-skew",
+      "2608.14575::tab:related_work",
+      "2608.25992::paper",
+      "2608.25992::tab:ablation_predictor",
+      "2608.25992::tab:ablation_routing",
+      "2608.25992::tab:notations",
+      "2608.25992::tab:results_all"
+    ],
+    "substantive_cited_node_ids": [
+      "2304.12244::paper",
+      "2304.12244::tab:ablatio",
+      "2304.12244::tab:ablatio_ckpt",
+      "2304.12244::tab:all_models",
+      "2304.12244::tab:diff_lablers",
+      "2402.07314::full",
+      "2402.07314::paper",
+      "2402.07314::tab:ipo_search",
+      "2402.07314::tab:notation",
+      "2402.07314::tab:pref_and_bt",
+      "2402.18571::fig:DPA_procedure",
+      "2402.18571::fig:preference-conflict",
+      "2402.18571::fig:prompt-template",
+      "2402.18571::paper",
+      "2402.18571::tab:comp",
+      "2410.12096::aptab:paraGSL",
+      "2410.12096::paper",
+      "2410.12096::tab:TAGs",
+      "2410.12096::tab:backbone",
+      "2410.12096::tab:gslWOStr",
+      "2410.12096::tab:gslWStr",
+      "2503.09516::apx:tab:largerllm",
+      "2503.09516::paper",
+      "2503.09516::tab:instruction",
+      "2503.09516::tab:loss-mask",
+      "2503.09516::tab:main",
+      "2503.09516::tab:ppo-grpo",
+      "2504.20595::paper",
+      "2504.20595::tab:abl_data",
+      "2504.20595::tab:decompose",
+      "2504.20595::tab:main_bright",
+      "2504.20595::tab:main_nlp",
+      "2506.09033::paper",
+      "2506.09033::tab:app_cost",
+      "2506.09033::tab:app_main",
+      "2506.09033::tab:exp_gen",
+      "2506.09033::tab:exp_main",
+      "2608.14575::paper",
+      "2608.14575::tab:features",
+      "2608.14575::tab:gpu-layout",
+      "2608.14575::tab:gpu-load-skew",
+      "2608.14575::tab:related_work",
+      "2608.25992::paper",
+      "2608.25992::tab:ablation_predictor",
+      "2608.25992::tab:ablation_routing",
+      "2608.25992::tab:notations",
+      "2608.25992::tab:results_all"
+    ],
+    "unknown_citations": [],
+    "diagnostics": [
+      {
+        "line": 7,
+        "claim": "Training large language models (LLMs) with open-domain instruction following data brings colossal success; However, manually creating such instruction data is very time-consuming and labor-intensive; Moreover, humans may struggle to produce high-complexity instructions; In this paper, we show an avenue for creating large amounts of instruction data with varying levels of complexity using LLM inste",
+        "citations": [
+          "2304.12244::paper"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 8,
+        "claim": "Model: ChatGPT-3.5; Avg.: 76.15; MMLU: 70.0; ARC: 85.2; HellaSwag: 85.5; TruthfulQA: 47.0; HumanEval: 48.1; GSM8k: 80.8; AlpacaEval: 89.37; MT-Bench: 7.94; WizardEval: 100.0",
+        "citations": [
+          "2304.12244::tab:all_models"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 9,
+        "claim": "Model: WizardLM-13b; Avg.: 58.96; MMLU: 52.92; ARC: 57.25; HellaSwag: 80.88; TruthfulQA: 50.55; HumanEval: 24.0; GSM8k: 37.15; AlpacaEval: 75.31; MT-Bench: 6.35; WizardEval: 89.1",
+        "citations": [
+          "2304.12244::tab:ablatio"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 10,
+        "claim": ": GPT-3.5; ShareGPT: 4.63; Alpaca: 3.00; C1: 5.48; C2: 6.35; C3: 6.84; C4: 7.08",
+        "citations": [
+          "2304.12244::tab:diff_lablers"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 11,
+        "claim": "Model: WizardLM-13b; Epoch: 2.50; Avg.: 57.92; MMLU: 52.50; ARC: 56.83; HellaSwag: 78.63; TruthfulQA: 49.72; HumanEval: 22.8; GSM8k: 35.81; AlpacaEval: 74.09; MT-Bench: 6.27; WizardEval: 88.2",
+        "citations": [
+          "2304.12244::tab:ablatio_ckpt"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 12,
+        "claim": "We investigate Reinforcement Learning from Human Feedback (RLHF) in the context of a general preference oracle; In particular, we do not assume the existence of a reward function and an oracle preference signal drawn from the Bradley-Terry model as most of the prior works do; We consider a standard mathematical formulation, the reverse-KL regularized minimax game between two LLMs for RLHF under ge",
+        "citations": [
+          "2402.07314::paper"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 13,
+        "claim": "Base Model: Gemma-2B-it; Method: BT; Chat: 95.0; Chat Hard: 40.8; Safety: 81.2; Reasoning: 74.2",
+        "citations": [
+          "2402.07314::tab:pref_and_bt"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 14,
+        "claim": "Models: SFT; v.s; SFT: $0.5$; v.s; $\\eta=0.1$: 0.121; v.s; $\\eta=0.5$: 0.205; v.s; $\\eta=1.0$: 0.231; AlpacaEval2: 4.63",
+        "citations": [
+          "2402.07314::tab:ipo_search"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 15,
+        "claim": "Models: SFT; Settings: -; Gold WR v.s; IPO: 0.121; AlpacaEval2 WR: 4.63",
+        "citations": [
+          "2402.07314::full"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 16,
+        "claim": "Notation: $\\left\\langle z_1,z_2\\right\\rangle$; Description: The inner product of two vectors $z_1^\\top z_2$",
+        "citations": [
+          "2402.07314::tab:notation"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 17,
+        "claim": "Fine-grained control over large language models (LLMs) remains a significant challenge, hindering their adaptability to diverse user needs; While Reinforcement Learning from Human Feedback (RLHF) shows promise in aligning LLMs, its reliance on scalar rewards often limits its ability to capture diverse user preferences in real-world applications; To address this limitation, we introduce the Directi",
+        "citations": [
+          "2402.18571::paper"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 18,
+        "claim": "Alignment Methods: PPO \\citep{schulman2017proximal}; Multi-objective Rewards: \\ding{55}; Preference Arithmetic: \\ding{55}; Single Model: \\ding{51}; Feasibility Guarantee: \\ding{51}",
+        "citations": [
+          "2402.18571::tab:comp"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 19,
+        "claim": "For example, a generative model aligned by RLHF for helpfulness tends to produce verbose responses as shown in Figure \\ref{fig:prompt-template} (Left) \\citep{singhal2023long}, even though many users prefer answers that are both helpful and concise",
+        "citations": [
+          "2402.18571::fig:prompt-template"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 20,
+        "claim": "\\ref{fig:preference-conflict} (Left)",
+        "citations": [
+          "2402.18571::fig:preference-conflict"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 21,
+        "claim": "\\end{enumerate} The whole procedure of our methods is summarized in Figure \\ref{fig:DPA_procedure}",
+        "citations": [
+          "2402.18571::fig:DPA_procedure"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 22,
+        "claim": "Graph representation learning, involving both node features and graph structures, is crucial for real-world applications but often encounters pervasive noise; State-of-the-art methods typically address noise by focusing separately on node features with large language models (LLMs) and on graph structures with graph structure learning models (GSLMs); In this paper, we introduce LangGSL, a robust fr",
+        "citations": [
+          "2410.12096::paper"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 23,
+        "claim": ": Edge Hom.; Cora: 0.81; Instagram: 0.10; Pubmed: 0.80; ogbn-arxiv: 0.65",
+        "citations": [
+          "2410.12096::tab:gslWStr"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 24,
+        "claim": ": MLP; Pubmed: $73.00 \\pm 0.30$; ogbn-arxiv: $55.21 \\pm 0.11$; Instagram: $63.41 \\pm 0.40$",
+        "citations": [
+          "2410.12096::tab:gslWOStr"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 25,
+        "claim": ": GCN; {Instagram}: 63.79; {Pubmed}: 78.98; {ogbn-arxiv}: 71.82",
+        "citations": [
+          "2410.12096::tab:TAGs"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 26,
+        "claim": "Backbone: ; : ; Instagram: Acc; : F1",
+        "citations": [
+          "2410.12096::tab:backbone"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 27,
+        "claim": "Algorithm: General Settings; Hyper-parameter: learning rate; Search Space: 1e-2, 1e-3, 1e-4",
+        "citations": [
+          "2410.12096::aptab:paraGSL"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 28,
+        "claim": "Efficiently acquiring external knowledge and up-to-date information is essential for effective reasoning and text generation in large language models (LLMs); Prompting advanced LLMs with reasoning capabilities to use search engines during inference is often suboptimal, as the LLM might not fully possess the capability on how to interact optimally with the search engine; This paper introduces Searc",
+        "citations": [
+          "2503.09516::paper"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 29,
+        "claim": "As shown in Table \\ref{tab:instruction}, this template structures the model’s output into three parts in an iterative fashion: first, a reasoning process, then a search engine calling function, and finally, the answer",
+        "citations": [
+          "2503.09516::tab:instruction"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 30,
+        "claim": "Methods: Direct Inference; NQ$^\\dagger$: 0.134; TriviaQA$^\\star$: 0.408; PopQA$^\\star$: 0.140; HotpotQA$^\\dagger$: 0.183; 2wiki$^\\star$: 0.250; Musique$^\\star$: 0.031; Bamboogle$^\\star$: 0.120; Avg.: 0.181",
+        "citations": [
+          "2503.09516::tab:main"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 31,
+        "claim": "Method: Search-R1-base (GRPO); NQ: 0.395; TriviaQA: 0.560; PopQA: 0.388; HotpotQA: 0.326; 2wiki: 0.297; Musique: 0.125; Bamboogle: 0.360; Avg.: 0.350",
+        "citations": [
+          "2503.09516::tab:ppo-grpo"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 32,
+        "claim": "Method: Search-R1 w; mask; NQ: 0.480; TriviaQA: 0.638; PopQA: 0.457; HotpotQA: 0.433; 2wiki: 0.382; Musique: 0.196; Bamboogle: 0.432; Avg.: 0.431",
+        "citations": [
+          "2503.09516::tab:loss-mask"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 33,
+        "claim": "Methods: Direct Inference; NQ$^\\dagger$: 0.198; TriviaQA$^\\star$: 0.531; PopQA$^\\star$: 0.184; HotpotQA$^\\dagger$: 0.217; 2wiki$^\\star$: 0.253; Musique$^\\star$: 0.045; Bamboogle$^\\star$: 0.160; Avg.: 0.227",
+        "citations": [
+          "2503.09516::apx:tab:largerllm"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 34,
+        "claim": "We present ReasonIR-8B, the first retriever specifically trained for general reasoning tasks; Existing retrievers have shown limited gains on reasoning tasks, in part because existing training datasets focus on short factual queries tied to documents that straightforwardly answer them; We develop a synthetic data generation pipeline that, for each document, our pipeline creates a challenging and r",
+        "citations": [
+          "2504.20595::paper"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 35,
+        "claim": "} As shown in Figure \\ref{fig:fig1} and Table \\ref{tab:main_bright}, \\modelname outperforms existing retrievers and expensive LLM rerankers on both original queries and \\reasonq, achieving nDCG@10 scores of 24",
+        "citations": [
+          "2504.20595::tab:main_bright"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 36,
+        "claim": "Retriever: Closed-book; Query Type: -; MMLU: 71.1; GPQA: 31.3",
+        "citations": [
+          "2504.20595::tab:main_nlp"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 37,
+        "claim": "Method: Llama3.1-8B; Query Type: original query; Bio.: 12.5; Earth.: 6.5; Econ.: 7.7; Psy.: 7.7; Rob.: 3.9; Stack.: 7.5; Sus.: 8.6; Leet.: 22.0; Pony: 17.1; AoPS: 10.5; TheoQ.: 7.4; TheoT.: 2.0; Avg.: 9.5",
+        "citations": [
+          "2504.20595::tab:abl_data"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 38,
+        "claim": "Query Type: Original Query; Queries: 1; Nomic-v1.5: 0.121; GRIT-7B: 0.204",
+        "citations": [
+          "2504.20595::tab:decompose"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 39,
+        "claim": "The rapid emergence of diverse large language models (LLMs) has spurred the development of LLM routers that assign user queries to the most suitable model; However, existing LLM routers typically perform a single-round, one-to-one mapping (i.e., assigning each query to a single model in isolation), which limits their capability to tackle complex tasks that demand the complementary strengt",
+        "citations": [
+          "2506.09033::paper"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 40,
+        "claim": "\\rowcolor{white} Methods: Direct; General QA: 0.092; : 0.260; : 0.122; Multi-Hop QA: 0.140; : 0.266; : 0.026; : 0.040; : 0.135",
+        "citations": [
+          "2506.09033::tab:exp_main"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 41,
+        "claim": "\\rowcolor{white}Methods: Prompt LLM; NQ$^\\dagger$: 0.300; : 0.437; TriviaQA: 0.580; : 0.694; PopQA: 0.340; : 0.409; HpQA$^\\dagger$: 0.268; : 0.407; Avg.: 0.372; : 0.487",
+        "citations": [
+          "2506.09033::tab:exp_gen"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 42,
+        "claim": "\\rowcolor{white} Methods: Direct; General QA: 0.162; : 0.341; : 0.154; Multi-Hop QA: 0.215; : 0.304; : 0.081; : 0.112; : 0.196",
+        "citations": [
+          "2506.09033::tab:app_main"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 43,
+        "claim": "\\rowcolor{white} Methods: Prompt LLM; NQ$^\\dagger$: 0.300; : 20.0; PopQA: 0.340; : 17.6; HpQA$^\\dagger$: 0.268; : 20.1; 2wiki: 0.262; : 20.2",
+        "citations": [
+          "2506.09033::tab:app_cost"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 44,
+        "claim": "Modern large language model (LLM) serving platforms deploy multiple models across different GPUs, requiring routers to direct incoming queries to appropriate LLMs; However, existing routing approaches primarily rely on static model attributes such as size or FLOPs to estimate serving costs; This static cost modeling fails to capture the dynamic behavior of real deployments, where the same model ca",
+        "citations": [
+          "2608.14575::paper"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 45,
+        "claim": "\\makecell(l){Methods}: Modeling}; \\makecell(c){Quality: \\makecell(c){Cost; : ; : ; : ; :",
+        "citations": [
+          "2608.14575::tab:related_work"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 46,
+        "claim": "Metric: \\texttt{running_req_count}; Description: Active requests being processed",
+        "citations": [
+          "2608.14575::tab:features"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 47,
+        "claim": "GPU: H100--0; Models: Phi-3-mini \\cite{abdin2024phi3technicalreporthighly}, Qwen2.5-14B \\cite{yang2025qwen3}",
+        "citations": [
+          "2608.14575::tab:gpu-layout"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 48,
+        "claim": "Arrival: 15; Router: CARROT; Average: 6.451; Load: 12.903; Running: 5.946; Waiting: 6.957",
+        "citations": [
+          "2608.14575::tab:gpu-load-skew"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 49,
+        "claim": "Multi-agent large language model (LLM) workflows have emerged as a powerful paradigm for solving complex, open-ended tasks through collaborative reasoning among specialized LLM agents, but they incur substantial operating costs due to repeated LLM invocations and long-horizon context accumulation; Existing cascade routing methods make one-shot, query-level decisions and cannot adapt to the dynamic",
+        "citations": [
+          "2608.25992::paper"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 50,
+        "claim": "Table \\ref{tab:results_all} reports the main benchmark results on HumanEval Plus, MBPP, MATH-500, and ASQA, including task pass/precision rate, energy consumption, workflow execution time, and the LLM routing distribution for each method",
+        "citations": [
+          "2608.25992::tab:results_all"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 51,
+        "claim": "\\label{app:key_notations} Table \\ref{tab:notations} summarizes the key notations used throughout this paper",
+        "citations": [
+          "2608.25992::tab:notations"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 52,
+        "claim": "Predictor Variant: Structured path only; MAE: 0.0967; $\\Delta$ MAE: +0.0247",
+        "citations": [
+          "2608.25992::tab:ablation_predictor"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 53,
+        "claim": "Configuration: Full ProgRouter; Pass (%): 93.0; Energy (J): 4,796",
+        "citations": [
+          "2608.25992::tab:ablation_routing"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      }
+    ],
+    "limitations": "Lexical and numeric grounding only; no semantic entailment or derived arithmetic is certified.",
+    "missing_papers": []
+  }
+}

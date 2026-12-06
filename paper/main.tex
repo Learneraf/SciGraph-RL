@@ -1,0 +1,70 @@
+%%%%%%%% ICML 2025 COURSE PAPER -- SciGraph-RL %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use [accepted] so course author/affiliation metadata renders cleanly
+% instead of "Anonymous Authors".
+\usepackage[accepted]{icml2025}
+
+\icmltitlerunning{SciGraph-RL: Cost-Asymmetric Multi-Turn Graph RL for Multimodal Scientific QA and Literature Review}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{SciGraph-RL: Cost-Asymmetric Multi-Turn Reinforcement Learning over Scientific Multimodal Heterogeneous Graphs}
+
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{Course Project Author}{course}
+\end{icmlauthorlist}
+
+\icmlaffiliation{course}{Course Project: Multimodal Scientific Literature Review Agent (SciGraph-RL)}
+
+\icmlcorrespondingauthor{Course Project Author}{author@university.edu}
+
+\icmlkeywords{Multimodal Scientific QA, Heterogeneous Scientific Graphs, Tool-Use Reinforcement Learning, GRPO, Cost-Asymmetric Routing, Literature Review Agent}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Scientific question answering and literature review require multi-hop reasoning across text, equations, tables, figures, and citations, where querying a vision-language model (VLM) on figures is far costlier than graph traversal or table execution. We present \textbf{SciGraph-RL}, an open-weights multi-turn agent over a deterministically parsed scientific heterogeneous graph (\textbf{SciHeteroGraph}) with cost-tiered tools for graph navigation, sandboxed table computation, and VLM inspection. Starting from a lightweight supervised warm-start, we optimize 7B policies via multi-turn Group Relative Policy Optimization (GRPO) with a gated, cost-asymmetric reward over authenticated tool traces, unlocking efficiency bonuses only after answer accuracy and verified evidence recall clear strict thresholds. On an audited multimodal benchmark suite featuring pixel-mandatory controls and leak-free out-of-domain retrieval, GRPO cuts real inference latency by $24.2\%$--$35.1\%$ and tokens by $24.8\%$--$31.1\%$ over supervised fine-tuning. Across two seeds under exploratory initialization, cost-asymmetric GRPO reduces VLM calls by $55.9\%$ and latency by $11.1\%$ over a matched uniform-cost RL baseline at comparable accuracy, while retaining $100\%$ VLM invocation on pixel-only queries and confirming the utility of explicit graph edges ($+7.25$ accuracy points).
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_setup}
+\input{sections/05_results}
+\input{sections/06_discussion}
+
+\bibliography{references}
+\bibliographystyle{icml2025}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/07_appendix}
+
+\end{document}

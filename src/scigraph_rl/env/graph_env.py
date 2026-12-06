@@ -39,11 +39,23 @@ class TrajectoryRecord:
     cited_nodes: list[str] = field(default_factory=list)
     format_valid: bool = True
 
+    # Appended to preserve positional compatibility of the v1 dataclass.
+    visited_nodes_ordered: list[str] = field(default_factory=list)
+    latency_sec: float = 0.0
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    total_tokens: int | None = None
+    vlm_latency_sec: float = 0.0
+    token_usage_complete: bool = True
+
     def record_step(self, step: StepRecord) -> None:
         self.steps.append(step)
         self.total_cost = round(self.total_cost + step.cost, 6)
         if step.ok:
-            self.visited_nodes.update(step.accessed_nodes)
+            for node_id in step.accessed_nodes:
+                if node_id not in self.visited_nodes:
+                    self.visited_nodes_ordered.append(node_id)
+                self.visited_nodes.add(node_id)
             self.consecutive_invalid_calls = 0
         else:
             self.invalid_calls += 1

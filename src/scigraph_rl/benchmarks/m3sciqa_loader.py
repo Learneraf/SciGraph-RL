@@ -78,13 +78,17 @@ def evaluate_m3sciqa_retrieval(
     samples: list[BenchmarkSample],
     ks: tuple[int, ...] = (1, 3, 5),
 ) -> dict[str, float]:
-    """Compute MRR and Recall@k on M3SciQA supporting reference papers."""
+    """Preserve legacy metrics and separate reference-only and joint retrieval."""
     if not samples:
-        return {"mrr": 0.0, **{f"recall@{k}": 0.0 for k in ks}}
+        return {"mrr": 0.0, "reference_only_mrr": 0.0, "joint_paper_recall": 0.0,
+                **{f"recall@{k}": 0.0 for k in ks}}
 
     mrr_sum = 0.0
     recall_sums = {k: 0.0 for k in ks}
     evaluated = 0
+    reference_rr_sum = 0.0
+    joint_sum = 0.0
+    joint_at_k = {k: 0.0 for k in ks}
     for ranked, sample in zip(ranked_papers_per_sample, samples):
         gold = set(sample.gold_papers)
         if not gold:
@@ -96,12 +100,22 @@ def evaluate_m3sciqa_retrieval(
                 rr = 1.0 / rank_idx
                 break
         mrr_sum += rr
+        references = gold - {sample.anchor_paper}
+        reference_rr_sum += next((1.0 / i for i, pid in enumerate(ranked, 1) if pid in references), 0.0)
+        # Joint recall is all-or-nothing: anchor AND every supporting paper.
+        required = references | ({sample.anchor_paper} if sample.anchor_paper else set())
+        joint_sum += float(bool(references) and required <= set(ranked))
+        for k in ks:
+            joint_at_k[k] += float(bool(references) and required <= set(ranked[:k]))
         for k in ks:
             hits = len(set(ranked[:k]) & gold)
             recall_sums[k] += hits / len(gold)
 
     denom = max(evaluated, 1)
-    metrics = {"mrr": round(mrr_sum / denom, 4)}
+    metrics = {"mrr": round(mrr_sum / denom, 4),
+               "reference_only_mrr": round(reference_rr_sum / denom, 4),
+               "joint_paper_recall": round(joint_sum / denom, 4),
+               **{f"joint_paper_recall@{k}": round(joint_at_k[k] / denom, 4) for k in ks}}
     for k in ks:
         metrics[f"recall@{k}"] = round(recall_sums[k] / denom, 4)
     metrics["evaluated_samples"] = float(evaluated)

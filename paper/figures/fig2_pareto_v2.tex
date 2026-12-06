@@ -1,0 +1,90 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=ax1,
+  width=0.47\textwidth,
+  height=4.8cm,
+  xlabel={Measured Wall-Clock Latency (s / question)},
+  ylabel={SciRoute v2 Accuracy (\%)},
+  title={(a) Accuracy vs.\ Measured Latency},
+  xmin=0.4, xmax=9.1, ymin=0, ymax=82,
+  grid=major, grid style={dotted, gray!50},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries, yshift=-3pt},
+]
+  \addplot[only marks, mark=x, mark size=2.8pt, color=gray!80!black, line width=0.9pt] coordinates {(1.100,2.90)};
+  \addplot[only marks, mark=diamond*, mark size=2.6pt, color=black!75] coordinates {(1.154,23.19)};
+  \addplot[only marks, mark=triangle*, mark size=2.8pt, color=orange!85!black] coordinates {(8.277,26.09)};
+  \addplot[only marks, mark=square*, mark size=2.4pt, color=blue!45] coordinates {(6.558,66.67)};
+  \addplot[only marks, mark=*, mark size=2.4pt, color=blue!75] coordinates {(4.735,60.87)};
+  \addplot[only marks, mark=star, mark size=3.8pt, color=blue!90!black, line width=0.9pt] coordinates {(4.970,65.22)};
+  \addplot[only marks, mark=triangle*, mark options={rotate=180}, mark size=2.4pt, color=cyan!75!black] coordinates {(4.689,57.97)};
+  \addplot[only marks, mark=square*, mark size=2.4pt, color=red!40] coordinates {(6.360,65.22)};
+  \addplot[only marks, mark=*, mark size=2.4pt, color=red!75] coordinates {(4.680,63.77)};
+  \addplot[only marks, mark=o, mark size=2.7pt, color=red!75, line width=0.9pt] coordinates {(4.755,63.77)};
+  \addplot[only marks, mark=star, mark size=3.8pt, color=red!80!black, line width=0.9pt] coordinates {(4.129,62.32)};
+  \addplot[only marks, mark=pentagon, mark size=3.0pt, color=red!80!black, line width=0.9pt] coordinates {(4.261,63.77)};
+  \addplot[only marks, mark=+, mark size=3.2pt, color=purple!80!black, line width=1.1pt] coordinates {(3.819,62.32)};
+
+  \draw[-{Stealth[length=1.8mm]}, dashed, blue!70, line width=0.7pt] (axis cs:6.558,66.67) -- (axis cs:4.970,65.22);
+  \draw[-{Stealth[length=1.8mm]}, dashed, red!75!black, line width=0.7pt] (axis cs:6.360,65.22) -- (axis cs:4.129,62.32);
+
+  \node[font=\tiny, anchor=west] at (axis cs:1.25,22.5) {\texttt{B1\_fulltext}};
+  \node[font=\tiny, anchor=west, text=gray!80!black] at (axis cs:1.25,4.2) {\texttt{B1}};
+  \node[font=\tiny, anchor=east, text=orange!80!black] at (axis cs:8.15,28.5) {\texttt{B3}};
+  \node[font=\tiny, anchor=west, text=blue!70] at (axis cs:6.68,69.5) {\texttt{B5} clean};
+  \node[font=\tiny, anchor=south, text=blue!90!black] at (axis cs:5.05,69.5) {\textbf{\texttt{Ours} clean}};
+  \node[font=\tiny, anchor=north, text=cyan!75!black] at (axis cs:4.75,54.8) {w/o edges};
+  \node[font=\tiny, anchor=east, text=purple!80!black] at (axis cs:3.65,62.3) {\textbf{\texttt{Ours} ($\gamma=1.5$)}};
+  \node[font=\tiny, anchor=west, text=red!60] at (axis cs:6.48,60.5) {\texttt{B5} expl.};
+\end{axis}
+
+\begin{axis}[
+  name=ax2,
+  at={($(ax1.east)+(1.05cm,0)$)},
+  anchor=west,
+  width=0.47\textwidth,
+  height=4.8cm,
+  xlabel={Average VLM Calls / Question},
+  title={(b) Accuracy vs.\ VLM Invocation Rate},
+  xmin=-0.05, xmax=0.95, ymin=0, ymax=82,
+  yticklabels={},
+  grid=major, grid style={dotted, gray!50},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries, yshift=-3pt},
+]
+  \addplot[only marks, mark=x, mark size=2.8pt, color=gray!80!black, line width=0.9pt] coordinates {(0.000,2.90)};
+  \addplot[only marks, mark=diamond*, mark size=2.6pt, color=black!75] coordinates {(0.000,23.19)};
+  \addplot[only marks, mark=triangle*, mark size=2.8pt, color=orange!85!black] coordinates {(0.362,26.09)};
+  \addplot[only marks, mark=square*, mark size=2.4pt, color=blue!45] coordinates {(0.565,66.67)};
+  \addplot[only marks, mark=*, mark size=2.4pt, color=blue!75] coordinates {(0.174,60.87)};
+  \addplot[only marks, mark=star, mark size=3.8pt, color=blue!90!black, line width=0.9pt] coordinates {(0.232,65.22)};
+  \addplot[only marks, mark=triangle*, mark options={rotate=180}, mark size=2.4pt, color=cyan!75!black] coordinates {(0.319,57.97)};
+  \addplot[only marks, mark=square*, mark size=2.4pt, color=red!40] coordinates {(0.826,65.22)};
+  \addplot[only marks, mark=*, mark size=2.4pt, color=red!75] coordinates {(0.246,63.77)};
+  \addplot[only marks, mark=o, mark size=2.7pt, color=red!75, line width=0.9pt] coordinates {(0.246,63.77)};
+  \addplot[only marks, mark=star, mark size=3.8pt, color=red!80!black, line width=0.9pt] coordinates {(0.116,62.32)};
+  \addplot[only marks, mark=pentagon, mark size=3.0pt, color=red!80!black, line width=0.9pt] coordinates {(0.101,63.77)};
+  \addplot[only marks, mark=+, mark size=3.2pt, color=purple!80!black, line width=1.1pt] coordinates {(0.043,62.32)};
+
+  \draw[-{Stealth[length=1.8mm]}, dashed, blue!70, line width=0.7pt] (axis cs:0.565,66.67) -- (axis cs:0.232,65.22);
+  \draw[-{Stealth[length=1.8mm]}, dashed, red!75!black, line width=0.7pt] (axis cs:0.826,65.22) -- (axis cs:0.116,62.32);
+  \draw[-{Stealth[length=1.8mm]}, dotted, red!70, line width=0.7pt] (axis cs:0.826,65.22) -- (axis cs:0.246,63.77);
+
+  \node[font=\tiny, anchor=south, text=red!60] at (axis cs:0.82,69.2) {\texttt{B5} expl.};
+  \node[font=\tiny, anchor=south, text=blue!70] at (axis cs:0.56,70.5) {\texttt{B5} clean};
+  \node[font=\tiny, anchor=south, text=red!75] at (axis cs:0.32,68.2) {\texttt{B4} expl.\ (s42/101)};
+  \node[font=\tiny, anchor=north, text=red!80!black] at (axis cs:0.15,56.5) {\textbf{\texttt{Ours} expl.} (s42/101)};
+  \node[font=\tiny, anchor=south, text=purple!80!black] at (axis cs:0.06,69.5) {\textbf{$\gamma=1.5$}};
+  \node[font=\tiny, anchor=west, text=orange!80!black] at (axis cs:0.39,26.1) {\texttt{B3}};
+  \node[font=\tiny, anchor=west, text=black!75] at (axis cs:0.03,23.2) {\texttt{B1\_fulltext}};
+\end{axis}
+\end{tikzpicture}
+\vskip -0.08in
+\caption{Efficiency--accuracy trade-off on \textbf{SciRoute-MMBench v2} ($N=69$). Dashed arrows show SFT$\to$GRPO transitions. Hollow red circle/pentagon indicate independent seed $s=101$ for \texttt{B4\_matched} and \texttt{Ours} (\texttt{exploratory}), closely reproducing $s=42$. Under \texttt{exploratory} initialization, cost-asymmetric GRPO shifts left of uniform-cost \texttt{B4\_matched} in both measured latency and VLM calls.}
+\label{fig:pareto_v2}
+\vskip -0.1in
+\end{figure*}

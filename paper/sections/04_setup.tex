@@ -1,0 +1,29 @@
+\section{Benchmarks, Audit Corrections, and Protocol}
+\label{sec:setup}
+
+\subsection{Benchmark Audit and SciRoute-MMBench v2}
+\label{subsec:v2_audit}
+
+Auditing our initial frozen split (\texttt{v1}) uncovered four systematic artifacts. Preserving the original split untouched, we construct an audited \textbf{v2} benchmark suite with full errata logging:
+\begin{enumerate}
+  \item \textbf{Macro Expansion \& Composite Row Keys (\texttt{SciRoute v2}, $N=69$):} In held-out paper \texttt{2504.20595} \citep{shao2025reasonir}, LaTeX macros define \verb|\modelname| (\texttt{ReasonIR-8B}) and \verb|\reasonq| (\texttt{Reason-query}). Naive backslash filtering in v1 dropped \texttt{ReasonIR-8B} and truncated repeated retriever names across \texttt{Query Type} conditions, mislabeling two argmax answers as \texttt{GRIT-7B}/\texttt{Contriever} instead of \texttt{ReasonIR} and missing \texttt{GRIT-7B}'s higher MMLU ($74.7$ vs.\ $74.1$). We parse per-paper LaTeX macros, expand tables in memory for v2, preserve composite \texttt{(method, condition)} rows, and reject cross-metric subtractions (\texttt{ARC}/\texttt{Avg.} minus \texttt{MMLU}), correcting $7$ SciRoute gold answers (Appendix Table~\ref{tab:errata}).
+  \item \textbf{Disambiguated Dual-Visual Suite (\texttt{Dual-Visual v2}, $N=19$):} From the paired table/figure experiment in \texttt{2504.20595}, we remove $3$ items where the plotted chart disagreed with or omitted table entries and specify exact \texttt{Query Type} conditions on all $19$ consistent items.
+  \item \textbf{Pixel-Verified Vision-Mandatory Controls (\texttt{Vision-Mandatory v2}, $N=17$):} Since Dual-Visual items are table-solvable and figure-grounding items mainly ask for node IDs, we construct $17$ pixel-only encoding questions (marker shapes and bar/curve legend colors) across $3$ held-out papers (\texttt{2402.18571}, \texttt{2503.09516}, \texttt{2504.20595}), verified by bounding-box pixel probes and lexically screened across all $7{,}873$ graph text blocks for zero text leakage.
+  \item \textbf{Leak-Free OOD Graph \& Metric Fixes (\texttt{PaperScope v2}, $N=40$; \texttt{M3SciQA}, $N=50$):} Because the legacy PaperScope graph used test answer-document links to build concept hubs (evaluation-side leakage), we rebuild \textbf{PaperScope v2} strictly from the $500$ corpus paper titles alone ($573$ unsupervised title-term hubs, $2{,}795$ edges; zero reads of QA annotations). On \textbf{M3SciQA} (framed as a restricted annotated-evidence retrieval setting over $172$ papers, $913$ nodes), we separate the $20$ Exact Match items from the $30$ open-ended Token-F1 items and replace alphabetical node sorting with true chronological citation + observation order.
+\end{enumerate}
+
+\subsection{Baselines and Evaluation Protocol}
+\label{subsec:baselines}
+
+All methods share the same 7B backbone (\texttt{Qwen2.5-7B-Instruct}) and dedicated 7B VLM (\texttt{Qwen2.5-VL-7B-Instruct}):
+\begin{itemize}
+  \item \textbf{\texttt{B1} (Paragraph-Only RAG):} Single-pass top-6 retrieval over \texttt{PARAGRAPH} and \texttt{PAPER} nodes only.
+  \item \textbf{\texttt{B1\_fulltext} (Fair No-Edge Full-Text RAG):} Single-pass retrieval over \emph{all} six text-bearing node types (including tables, equations, and figure captions) with no graph traversal.
+  \item \textbf{\texttt{B3} (Zero-Shot ReAct):} Unfine-tuned 7B model operating all five tools ($\le 7$ turns).
+  \item \textbf{\texttt{B5\_clean} / \texttt{B5\_exploratory} (SFT-Only):} 1-epoch SFT policies serving as supervised baselines and RL starting points.
+  \item \textbf{\texttt{B4\_matched} (Uniform-Cost GRPO):} Identical initialization, data, steps, reward weights, and gates as \texttt{Ours}, differing \emph{only} in setting all five tool costs to a uniform constant $0.25$.
+  \item \textbf{\texttt{Ours} ($\gamma=0.5$ / $1.5$) \& \texttt{Ours w/o Structural Edges}:} Cost-asymmetric GRPO ($0.05/0.10/1.00$), cost-sensitivity sweep, and inference-time edge ablation stripping \texttt{REFERS\_TO}, \texttt{CITES}, and \texttt{EVALUATES\_ON}.
+\end{itemize}
+
+\paragraph{Resource Metering and Statistical Testing.}
+Evaluations run deterministically (temperature $0.0$, max $7$ turns, $4$ concurrent workers, fresh per-method VLM cache). We record actual per-item wall-clock latency and server-reported prompt + completion tokens across policy and live VLM calls. On \textbf{SciRoute v2}, we compute 9-paper cluster bootstrap 95\% CIs ($10{,}000$ draws) and replicate the primary \texttt{exploratory} RL comparison (\texttt{Ours} vs.\ \texttt{B4\_matched}) across two independent seeds ($s=42, 101$) with periodic validation on $20$ held-in validation items at steps $0, 12, 24, 36$.

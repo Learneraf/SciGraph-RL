@@ -90,10 +90,12 @@ class HybridNodeRetriever:
         graph: SciHeteroGraph,
         embed_fn: Callable[[list[str]], np.ndarray] | None = None,
         rrf_k: int = 60,
+        index_node_types: Iterable[NodeType] | None = None,
     ) -> None:
         self.graph = graph
         self.embed_fn = embed_fn
         self.rrf_k = rrf_k
+        self.index_node_types = tuple(index_node_types) if index_node_types is not None else self.DEFAULT_SEARCH_TYPES
         self._nodes: list[GraphNode] = []
         self._doc_texts: list[str] = []
         self._bm25: _PurePythonBM25 | None = None
@@ -102,7 +104,7 @@ class HybridNodeRetriever:
 
     def rebuild_index(self) -> None:
         """Build BM25 and optional normalized dense embedding index over graph nodes."""
-        self._nodes = self.graph.iter_nodes(self.DEFAULT_SEARCH_TYPES)
+        self._nodes = self.graph.iter_nodes(self.index_node_types)
         self._doc_texts = [_node_search_text(n) for n in self._nodes]
         tokenized = [_tokenize(t) for t in self._doc_texts]
         self._bm25 = _PurePythonBM25(tokenized)

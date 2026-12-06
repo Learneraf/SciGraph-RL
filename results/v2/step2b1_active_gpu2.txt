@@ -1,0 +1,39 @@
+mx-smi  version: 2.3.1
+
+=================== MetaX System Management Interface Log ===================
+Timestamp                                         : Sun Dec  6 13:59:35 2026
+
+Attached GPUs                                     : 8
++---------------------------------------------------------------------------------+
+| MX-SMI 2.3.1                       Kernel Mode Driver Version: 3.8.1            |
+| MACA Version: 3.7.1.5              BIOS Version: 1.29.1.0                       |
+|------------------+-----------------+---------------------+----------------------|
+| Board       Name | GPU   Persist-M | Bus-id              | GPU-Util      sGPU-M |
+| Pwr:Usage/Cap    | Temp       Perf | Memory-Usage        | GPU-State            |
+|==================+=================+=====================+======================|
+| 2     MetaX C550 | 2           Off | 0000:4d:00.0        | 67%         Disabled |
+| 362W / 450W      | 57C          P9 | 26599/65536 MiB     | Available            |
++------------------+-----------------+---------------------+----------------------+
+
++---------------------------------------------------------------------------------+
+| Process:                                                                        |
+|  GPU                    PID         Process Name                 GPU Memory     |
+|                                                                  Usage(MiB)     |
+|=================================================================================|
+|  2                   899984         ray::WorkerDict              25116          |
+|  2                   902799         VLLM::Worker                 566            |
++---------------------------------------------------------------------------------+
+
+End of Log
+PID=888669
+CUDA_VISIBLE_DEVICES=2
+TP_SIZE=1
+N_GPUS=1
+PID=898949
+CUDA_VISIBLE_DEVICES=2
+TP_SIZE=1
+N_GPUS=1
+PID=900963
+CUDA_VISIBLE_DEVICES=2
+TP_SIZE=1
+N_GPUS=1

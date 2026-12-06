@@ -1,0 +1,10 @@
+mode: ours
+w_ans: 1.0
+w_evid: 0.5
+w_cost: 0.4
+gamma: 1.5
+fmt_penalty: -0.2
+unvisited_citation_penalty: 0.2
+ans_gate_threshold: 0.8
+recall_gate_threshold: 0.5
+uniform_step_penalty: 0.02

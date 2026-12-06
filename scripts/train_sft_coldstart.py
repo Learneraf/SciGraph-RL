@@ -6,12 +6,10 @@ import argparse
 import json
 import math
 import random
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
-import torch
-from peft import LoraConfig, get_peft_model
-from transformers import AutoModelForCausalLM, AutoTokenizer, get_cosine_schedule_with_warmup
 
 
 def _encode_with_assistant_mask(
@@ -20,6 +18,8 @@ def _encode_with_assistant_mask(
     tools: list[dict[str, Any]],
     max_length: int,
 ) -> dict[str, torch.Tensor] | None:
+    import torch
+
     text = tokenizer.apply_chat_template(
         messages,
         tools=tools,
@@ -66,16 +66,29 @@ def _encode_with_assistant_mask(
     }
 
 
+def normalize_accumulated_gradients(parameters: Any, accum_count: int) -> None:
+    """Average this window's per-sample gradients, including a partial tail."""
+    if accum_count <= 0:
+        raise ValueError("accum_count must be positive")
+    for parameter in parameters:
+        if parameter.grad is not None:
+            parameter.grad.div_(accum_count)
+
+
 def main() -> None:
+    import torch
+    from peft import LoraConfig, get_peft_model
+    from transformers import AutoModelForCausalLM, AutoTokenizer, get_cosine_schedule_with_warmup
+
     parser = argparse.ArgumentParser(description="LoRA SFT cold-start for SciGraph-RL (B5).")
     parser.add_argument("--model-path", type=Path, default=Path("/workspace/.cache/modelscope/qwen2.5-7b-instruct"))
     parser.add_argument("--sft-jsonl", type=Path, default=Path("/workspace/data/processed/sciroute_sft_train.jsonl"))
     parser.add_argument("--output-dir", type=Path, default=Path("/workspace/checkpoints/qwen2.5-7b-sft-merged"))
     parser.add_argument("--log-path", type=Path, default=Path("/workspace/results/sft_train_log.json"))
-    parser.add_argument("--epochs", type=int, default=2)
-    parser.add_argument("--lr", type=float, default=1.5e-4)
+    parser.add_argument("--epochs", type=int, default=1)
+    parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--grad-accum", type=int, default=4)
-    parser.add_argument("--max-length", type=int, default=3072)
+    parser.add_argument("--max-length", type=int, default=4096)
     parser.add_argument("--lora-r", type=int, default=16)
     parser.add_argument("--lora-alpha", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
@@ -91,13 +104,25 @@ def main() -> None:
     raw_rows = [json.loads(line) for line in args.sft_jsonl.read_text(encoding="utf-8").splitlines() if line.strip()]
     samples: list[dict[str, torch.Tensor]] = []
     skipped_len = 0
+    category_total: Counter[str] = Counter()
+    category_kept: Counter[str] = Counter()
     for r in raw_rows:
+        category = str(r.get("category", "unknown"))
+        category_total[category] += 1
         encoded = _encode_with_assistant_mask(tokenizer, r["messages"], r["tools"], max_length=args.max_length)
         if encoded is None:
             skipped_len += 1
         else:
             samples.append(encoded)
+            category_kept[category] += 1
 
+    retention = {cat: {"total": n, "kept": category_kept[cat], "retention": category_kept[cat] / n}
+                 for cat, n in sorted(category_total.items())}
+    print("Category length retention:", json.dumps(retention, ensure_ascii=False))
+    if any(stats["retention"] <= 0.98 for stats in retention.values()):
+        raise ValueError("SFT category retention must exceed 98%; increase --max-length or shorten trajectories before training")
+    if args.grad_accum < 1:
+        raise ValueError("--grad-accum must be positive")
     assert len(samples) >= 80, f"Too few encoded SFT samples: {len(samples)}"
     max_seq_len = max(int(s["input_ids"].shape[0]) for s in samples)
     unmasked_preview = [int(x) for x, y in zip(samples[0]["input_ids"].tolist(), samples[0]["labels"].tolist()) if y != -100]
@@ -149,14 +174,16 @@ def main() -> None:
         for pos, idx in enumerate(indices, start=1):
             batch = {k: v.unsqueeze(0).to(device) for k, v in samples[idx].items()}
             outputs = model(**batch)
-            loss = outputs.loss / args.grad_accum
-            loss.backward()
+            outputs.loss.backward()
             raw_loss = float(outputs.loss.detach().cpu())
             epoch_losses.append(raw_loss)
             accum_loss += raw_loss
             accum_count += 1
 
             if pos % args.grad_accum == 0 or pos == len(indices):
+                # Normalize by the actual number of samples in this accumulation
+                # window, including the final partial batch, before clipping.
+                normalize_accumulated_gradients(model.parameters(), accum_count)
                 grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0).cpu())
                 optimizer.step()
                 scheduler.step()
@@ -192,6 +219,7 @@ def main() -> None:
             {
                 "num_samples": len(samples),
                 "skipped_overlen": skipped_len,
+                "category_retention": retention,
                 "epochs": args.epochs,
                 "lr": args.lr,
                 "steps": step_logs,

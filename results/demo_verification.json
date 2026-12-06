@@ -1,0 +1,275 @@
+{
+  "stage1": {
+    "mode": "ours_policy",
+    "passed": true,
+    "target_papers": [
+      "2304.12244",
+      "2402.07314",
+      "2402.18571",
+      "2410.12096",
+      "2503.09516",
+      "2504.20595",
+      "2506.09033",
+      "2608.14575",
+      "2608.25992"
+    ],
+    "covered_papers": [
+      "2304.12244",
+      "2402.07314",
+      "2402.18571",
+      "2410.12096",
+      "2503.09516",
+      "2504.20595",
+      "2506.09033",
+      "2608.14575",
+      "2608.25992"
+    ],
+    "missing_papers": []
+  },
+  "stage2": {
+    "mode": "deterministic_local",
+    "base_url": "http://127.0.0.1:24535/v1",
+    "model": "policy",
+    "error": null
+  },
+  "claim_verification": {
+    "passed": true,
+    "status": "passed",
+    "verification_mode": "deterministic_lexical_numeric",
+    "checked_claims": 18,
+    "quantitative_claims": 7,
+    "failed_claims": 0,
+    "cited_node_ids": [
+      "2304.12244::tab:ablatio_ckpt",
+      "2402.07314::tab:ipo_search",
+      "2402.18571::tab:comp",
+      "2410.12096::tab:TAGs",
+      "2503.09516::tab:loss-mask",
+      "2504.20595::tab:abl_data",
+      "2506.09033::tab:exp_more_exp",
+      "2608.14575::tab:related_work",
+      "2608.25992::tab:ablation_predictor"
+    ],
+    "unknown_citations": [],
+    "diagnostics": [
+      {
+        "line": 7,
+        "claim": "Model: WizardLM-13b; Epoch: 2.50; Avg.: 57.92; MMLU: 52.50; ARC: 56.83; HellaSwag: 78.63; TruthfulQA: 49.72; HumanEval: 22.8; GSM8k: 35.81; AlpacaEval: 74.09; MT-Bench: 6.27; WizardEval: 88.2",
+        "citations": [
+          "2304.12244::tab:ablatio_ckpt"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 8,
+        "claim": "Models: SFT; v.s; SFT: $0.5$; v.s; $\\eta=0.1$: 0.121; v.s; $\\eta=0.5$: 0.205; v.s; $\\eta=1.0$: 0.231; AlpacaEval2: 4.63",
+        "citations": [
+          "2402.07314::tab:ipo_search"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 9,
+        "claim": "Alignment Methods: PPO \\citep{schulman2017proximal}; Multi-objective Rewards: \\ding{55}; Preference Arithmetic: \\ding{55}; Single Model: \\ding{51}; Feasibility Guarantee: \\ding{51}",
+        "citations": [
+          "2402.18571::tab:comp"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 10,
+        "claim": ": GCN; {Instagram}: 63.79; {Pubmed}: 78.98; {ogbn-arxiv}: 71.82",
+        "citations": [
+          "2410.12096::tab:TAGs"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 11,
+        "claim": "Method: \\Ours w; mask; NQ: 0.480; TriviaQA: 0.638; PopQA: 0.457; HotpotQA: 0.433; 2wiki: 0.382; Musique: 0.196; Bamboogle: 0.432; Avg.: 0.431",
+        "citations": [
+          "2503.09516::tab:loss-mask"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 12,
+        "claim": ": ; StackExchange: Bio.; : Earth.; : Econ.; : Psy.; : Rob.; : Stack.; : Sus.; Coding: Leet.; : Pony; Theorem-based: AoPS; : TheoQ.; : TheoT.; Avg.:",
+        "citations": [
+          "2504.20595::tab:abl_data"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 13,
+        "claim": "\\rowcolor{white} Methods: \\rowcolor{white}; General QA: NQ$^\\dagger$; : TriviaQA; : PopQA; Multi-Hop QA: HpQA$^\\dagger$; : 2wiki; : Musique; : Bamb; : \\makecell(c){Avg.}",
+        "citations": [
+          "2506.09033::tab:exp_more_exp"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 14,
+        "claim": "\\makecell(l){Methods}: Modeling}; \\makecell(c){Quality: \\makecell(c){Cost; : ; : ; : ; :",
+        "citations": [
+          "2608.14575::tab:related_work"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 15,
+        "claim": "Predictor Variant: Structured path only; MAE: 0.0967; $\\Delta$ MAE: +0.0247",
+        "citations": [
+          "2608.25992::tab:ablation_predictor"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 19,
+        "claim": "Table (tab:ablatio_ckpt)",
+        "citations": [
+          "2304.12244::tab:ablatio_ckpt"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 21,
+        "claim": "Table (tab:ipo_search)",
+        "citations": [
+          "2402.07314::tab:ipo_search"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 23,
+        "claim": "Table (tab:comp)",
+        "citations": [
+          "2402.18571::tab:comp"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 25,
+        "claim": "Table (tab:TAGs)",
+        "citations": [
+          "2410.12096::tab:TAGs"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 27,
+        "claim": "Table (tab:loss-mask)",
+        "citations": [
+          "2503.09516::tab:loss-mask"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 29,
+        "claim": "Table (tab:abl_data)",
+        "citations": [
+          "2504.20595::tab:abl_data"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 31,
+        "claim": "Table (tab:exp_more_exp)",
+        "citations": [
+          "2506.09033::tab:exp_more_exp"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 33,
+        "claim": "Table (tab:related_work)",
+        "citations": [
+          "2608.14575::tab:related_work"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 35,
+        "claim": "Table (tab:ablation_predictor)",
+        "citations": [
+          "2608.25992::tab:ablation_predictor"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      }
+    ],
+    "limitations": "Lexical and numeric grounding only; no semantic entailment or derived arithmetic is certified.",
+    "missing_papers": []
+  }
+}

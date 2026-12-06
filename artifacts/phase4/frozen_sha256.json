@@ -1,0 +1,10 @@
+{
+  "多模态科研文献综述Agent.pdf": "392929daa6e5a61fc68c7e019ed44cb19dbddee179e255417bfaba531e8cde55",
+  "configs/reward_b4_uniform.yaml": "ea23676c87180a5cb65aac61483c172838d795eb763e21dcd83625fc6c8cc0b0",
+  "data/processed/sciroute_test.jsonl": "6bf27715e0740e20e4f04d560cd5258ea1eaca355e14b133226faa63d63bbd46",
+  "data/processed/sciroute_graph.json": "3e6e6a7ced9b4ca73ad3464ca146192e0aceea6b58bce09d8cd6b640791a6764",
+  "data/processed/ood_m3sciqa_test.jsonl": "f3f0c1edd5af3fbfdff8da0acb02d6e23f60b0d5a390f8accb2fcca2a3399b69",
+  "data/processed/ood_m3sciqa_graph.json": "c2101ab019a0997b21fc1b9c99b8d1208e29f8cad5903149e35e80982989cac6",
+  "data/processed/ood_paperscope_test.jsonl": "e9fec8fe6421958bb7d126a9ca4bb783c660e10ef8eeddce4aad750ad8ccca60",
+  "data/processed/ood_paperscope_graph.json": "47527cd9652d495aba37a72345ac295f0d371fb42053b255851f46cfe7ffbe89"
+}

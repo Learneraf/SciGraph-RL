@@ -1,0 +1,5811 @@
+{
+  "method": "b5_clean",
+  "model": "policy",
+  "datasets": {
+    "sciroute": {
+      "summary": {
+        "num_samples": 69,
+        "elapsed_sec": 103.46,
+        "accuracy": 0.7391,
+        "token_f1": 0.7203,
+        "evid_recall": 0.9783,
+        "evid_f1": 0.942,
+        "format_valid_rate": 0.7971,
+        "avg_steps": 2.8986,
+        "avg_graph_calls": 1.6667,
+        "avg_table_calls": 0.6667,
+        "avg_vlm_calls": 0.5652,
+        "avg_cost": 0.7152,
+        "avg_reward_ours": 1.3944,
+        "by_category": {
+          "L1_equation_lookup": {
+            "count": 11,
+            "accuracy": 1.0,
+            "token_f1": 1.0,
+            "evid_f1": 1.0,
+            "avg_vlm_calls": 0.0909,
+            "avg_cost": 0.2
+          },
+          "L1_figure_grounding": {
+            "count": 24,
+            "accuracy": 0.9167,
+            "token_f1": 0.9249,
+            "evid_f1": 0.875,
+            "avg_vlm_calls": 1.0833,
+            "avg_cost": 1.1854
+          },
+          "L1_table_argmax": {
+            "count": 14,
+            "accuracy": 0.2857,
+            "token_f1": 0.3571,
+            "evid_f1": 1.0,
+            "avg_vlm_calls": 0.5,
+            "avg_cost": 0.6929
+          },
+          "L1_table_diff": {
+            "count": 14,
+            "accuracy": 0.9286,
+            "token_f1": 0.7143,
+            "evid_f1": 1.0,
+            "avg_vlm_calls": 0.0714,
+            "avg_cost": 0.2286
+          },
+          "L2_citation_hop": {
+            "count": 3,
+            "accuracy": 0.3333,
+            "token_f1": 0.5,
+            "evid_f1": 0.7778,
+            "avg_vlm_calls": 0.3333,
+            "avg_cost": 0.5833
+          },
+          "L2_cross_paper_table": {
+            "count": 3,
+            "accuracy": 0.0,
+            "token_f1": 0.0,
+            "evid_f1": 0.8889,
+            "avg_vlm_calls": 1.0,
+            "avg_cost": 1.35
+          }
+        }
+      },
+      "predictions": [
+        {
+          "sample_id": "test_fig_21",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2410.12096::fig:advan",
+          "gold_answer": "2410.12096::fig:advan",
+          "cited_nodes": [
+            "2410.12096::fig:advan"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:advan",
+            "2410.12096::p:13",
+            "2410.12096::p:14",
+            "2410.12096::p:15",
+            "2410.12096::p:16",
+            "2410.12096::p:47",
+            "2410.12096::p:53",
+            "2410.12096::p:58"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_eq_42",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2504.20595::eq:objective",
+          "gold_answer": "2504.20595::eq:objective",
+          "cited_nodes": [
+            "2504.20595::eq:objective"
+          ],
+          "visited_nodes": [
+            "2502.18418::p:52",
+            "2502.18418::p:8",
+            "2504.20595::eq:objective",
+            "2504.20595::p:19",
+            "2504.20595::p:52",
+            "2504.20595::p:7",
+            "2504.20595::p:8",
+            "2504.20595::p:9"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2502.18418"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_tab_max_55",
+          "category": "L1_table_argmax",
+          "pred_answer": "Full ProgRouter",
+          "gold_answer": "Full ProgRouter",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:all_models",
+            "2604.16915::tab:ablation",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:results_all"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2304.12244",
+            "2604.16915"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": false,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.525082
+        },
+        {
+          "sample_id": "test_eq_13",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.07314::eqn:target",
+          "gold_answer": "2402.07314::eqn:target",
+          "cited_nodes": [
+            "2402.07314::eqn:target"
+          ],
+          "visited_nodes": [
+            "2402.07314::eqn:target",
+            "2402.07314::p:11",
+            "2402.07314::p:12",
+            "2402.07314::p:13",
+            "2402.07314::p:34",
+            "2402.07314::p:68",
+            "2402.07314::p:72",
+            "2402.07314::p:77"
+          ],
+          "ranked_papers": [
+            "2402.07314"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_fig_33",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2503.09516::fig:apx:loss-mask",
+          "gold_answer": "2503.09516::fig:apx:loss-mask",
+          "cited_nodes": [
+            "2503.09516::fig:apx:loss-mask"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:loss-mask",
+            "2503.09516::p:14",
+            "2503.09516::p:16",
+            "2503.09516::p:38",
+            "2503.09516::p:39",
+            "2503.09516::p:40",
+            "2503.09516::p:59",
+            "2503.09516::tab:loss-mask"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_max_0",
+          "category": "L1_table_argmax",
+          "pred_answer": "WizardLM-13b",
+          "gold_answer": "ChatGPT-3.5",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2506.20670::tab:general-vqa",
+            "2604.16915::tab:cross_domain"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2506.20670",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_eq_52",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2608.14575::eq:cost",
+          "gold_answer": "2608.14575::eq:cost",
+          "cited_nodes": [
+            "2608.14575::eq:cost"
+          ],
+          "visited_nodes": [
+            "2608.14575::eq:cost",
+            "2608.14575::p:13",
+            "2608.14575::p:17",
+            "2608.14575::p:22",
+            "2608.14575::p:23",
+            "2608.14575::p:24",
+            "2608.14575::p:41"
+          ],
+          "ranked_papers": [
+            "2608.14575"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_eq_22",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2410.12096::eq:ELBO",
+          "gold_answer": "2410.12096::eq:ELBO",
+          "cited_nodes": [
+            "2410.12096::eq:ELBO"
+          ],
+          "visited_nodes": [
+            "2410.12096::eq:ELBO",
+            "2410.12096::fig:framework",
+            "2410.12096::p:14",
+            "2410.12096::p:146",
+            "2410.12096::p:28",
+            "2410.12096::p:29",
+            "2410.12096::p:30",
+            "2410.12096::p:34",
+            "2506.09033::p:1"
+          ],
+          "ranked_papers": [
+            "2410.12096",
+            "2506.09033"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_fig_45",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2506.09033::model_figure",
+          "gold_answer": "2506.09033::model_figure",
+          "cited_nodes": [
+            "2506.09033::model_figure"
+          ],
+          "visited_nodes": [
+            "2506.09033::model_figure",
+            "2506.09033::p:39",
+            "2506.09033::p:4",
+            "2506.09033::p:42",
+            "2506.09033::p:7",
+            "2506.09033::p:8",
+            "2506.09033::p:9",
+            "2506.09033::p:94"
+          ],
+          "ranked_papers": [
+            "2506.09033"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_diff_54",
+          "category": "L1_table_diff",
+          "pred_answer": "0.0247",
+          "gold_answer": "0.0247",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_predictor"
+          ],
+          "visited_nodes": [
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:notations",
+            "2608.25992::tab:results_all"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_eq_15",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.07314::eq:log-likelihood",
+          "gold_answer": "2402.07314::eq:log-likelihood",
+          "cited_nodes": [
+            "2402.07314::eq:log-likelihood"
+          ],
+          "visited_nodes": [
+            "2402.07314::eq:log-likelihood",
+            "2402.07314::p:25",
+            "2402.07314::p:27",
+            "2402.07314::p:28",
+            "2402.07314::p:29",
+            "2402.07314::p:70",
+            "2402.07314::p:71",
+            "2409.02392::p:48"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2409.02392"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_fig_49",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.14575::fig:router_overview",
+          "gold_answer": "2608.14575::fig:router_overview",
+          "cited_nodes": [
+            "2608.14575::fig:router_overview"
+          ],
+          "visited_nodes": [
+            "2608.14575::fig:router_overview",
+            "2608.14575::p:11",
+            "2608.14575::p:13",
+            "2608.14575::p:17",
+            "2608.14575::p:26",
+            "2608.14575::p:3",
+            "2608.14575::p:4",
+            "2608.14575::p:5"
+          ],
+          "ranked_papers": [
+            "2608.14575"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_34",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2503.09516::fig:apx:base-instruct",
+          "gold_answer": "2503.09516::fig:apx:base-instruct",
+          "cited_nodes": [
+            "2503.09516::fig:apx:base-instruct"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:base-instruct",
+            "2503.09516::p:37",
+            "2503.09516::p:59",
+            "2503.09516::p:60",
+            "2503.09516::p:61",
+            "2503.09516::p:63",
+            "2503.09516::p:66"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_41",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2504.20595::fig:fig1",
+          "gold_answer": "2504.20595::fig:fig1",
+          "cited_nodes": [
+            "2504.20595::fig:fig1"
+          ],
+          "visited_nodes": [
+            "2504.20595::fig:fig1",
+            "2504.20595::p:22",
+            "2504.20595::p:26",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:3",
+            "2504.20595::p:37"
+          ],
+          "ranked_papers": [
+            "2504.20595"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_l2tab_63",
+          "category": "L2_cross_paper_table",
+          "pred_answer": "2.425",
+          "gold_answer": "2.05",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2304.12244::tab:diff_lablers",
+            "2504.20595::tab:estimated-stats",
+            "2504.20595::tab:example-biology-1",
+            "2504.20595::tab:overlap",
+            "2504.20595::tab:reranker_comparison",
+            "2504.20595::tab:tie_breaking"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2504.20595"
+          ],
+          "steps": 7,
+          "graph_calls": 3,
+          "table_calls": 3,
+          "vlm_calls": 1,
+          "total_cost": 1.45,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.108333
+        },
+        {
+          "sample_id": "test_eq_14",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.07314::eqn:data_collect",
+          "gold_answer": "2402.07314::eqn:data_collect",
+          "cited_nodes": [
+            "2402.07314::eqn:data_collect"
+          ],
+          "visited_nodes": [
+            "2402.07314::eqn:data_collect",
+            "2402.07314::p:21",
+            "2402.07314::p:22",
+            "2402.07314::p:23",
+            "2402.07314::p:30",
+            "2402.07314::p:50",
+            "2402.07314::p:8",
+            "2409.02392::p:4"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2409.02392"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_fig_20",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2410.12096::fig:framework",
+          "gold_answer": "2410.12096::fig:framework",
+          "cited_nodes": [
+            "2410.12096::fig:framework"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::p:13",
+            "2410.12096::p:138",
+            "2410.12096::p:14",
+            "2410.12096::p:143",
+            "2410.12096::p:15",
+            "2410.12096::p:26",
+            "2410.12096::p:27"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_50",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.14575::fig:motivation",
+          "gold_answer": "2608.14575::fig:motivation",
+          "cited_nodes": [
+            "2608.14575::fig:motivation"
+          ],
+          "visited_nodes": [
+            "2608.14575::fig:motivation",
+            "2608.14575::p:38",
+            "2608.14575::p:39",
+            "2608.14575::p:4",
+            "2608.14575::p:44",
+            "2608.14575::p:45",
+            "2608.14575::p:5",
+            "2608.14575::p:6"
+          ],
+          "ranked_papers": [
+            "2608.14575"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_max_30",
+          "category": "L1_table_argmax",
+          "pred_answer": "topk=1",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_max_53",
+          "category": "L1_table_argmax",
+          "pred_answer": "Structured path only",
+          "gold_answer": "Structured path only",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_predictor"
+          ],
+          "visited_nodes": [
+            "2402.07314::full",
+            "2409.11136::tab:std_devs",
+            "2505.20977::tab:time",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2402.07314",
+            "2409.11136",
+            "2505.20977"
+          ],
+          "steps": 7,
+          "graph_calls": 1,
+          "table_calls": 6,
+          "vlm_calls": 0,
+          "total_cost": 0.65,
+          "format_valid": false,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.589011
+        },
+        {
+          "sample_id": "test_eq_19",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.18571::eq:total-obj",
+          "gold_answer": "2402.18571::eq:total-obj",
+          "cited_nodes": [
+            "2402.18571::eq:total-obj"
+          ],
+          "visited_nodes": [
+            "2001.08941::p:21",
+            "2402.18571::eq:total-obj",
+            "2402.18571::fig:DPA_procedure",
+            "2402.18571::p:18",
+            "2402.18571::p:19",
+            "2402.18571::p:20",
+            "2611.26643::p:52",
+            "2611.26643::p:87"
+          ],
+          "ranked_papers": [
+            "2402.18571",
+            "2001.08941",
+            "2611.26643"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_fig_16",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2402.18571::fig:prompt-template",
+          "gold_answer": "2402.18571::fig:prompt-template",
+          "cited_nodes": [
+            "2402.18571::fig:prompt-template"
+          ],
+          "visited_nodes": [
+            "2402.18571::fig:preference-conflict",
+            "2402.18571::fig:prompt-template",
+            "2402.18571::p:22",
+            "2402.18571::p:29",
+            "2402.18571::p:4",
+            "2402.18571::p:41",
+            "2402.18571::p:5",
+            "2402.18571::p:6",
+            "2402.18571::p:7"
+          ],
+          "ranked_papers": [
+            "2402.18571"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_max_2",
+          "category": "L1_table_argmax",
+          "pred_answer": "WizardLM-13b",
+          "gold_answer": "ChatGPT-3.5",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2506.20670::tab:general-vqa",
+            "2604.16915::tab:cross_domain"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2506.20670",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_l2tab_65",
+          "category": "L2_cross_paper_table",
+          "pred_answer": "0.0",
+          "gold_answer": "11.1",
+          "cited_nodes": [
+            "2304.12244::tab:all_models",
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2304.12244::tab:diff_lablers",
+            "2504.20595::tab:decompose",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:recall_bright",
+            "2504.20595::tab:reranker-additional"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2504.20595"
+          ],
+          "steps": 6,
+          "graph_calls": 2,
+          "table_calls": 2,
+          "vlm_calls": 2,
+          "total_cost": 2.3,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_fig_43",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2504.20595::fig:reasoning-query-example",
+          "gold_answer": "2504.20595::fig:reasoning-query-example",
+          "cited_nodes": [
+            "2504.20595::fig:reasoning-query-example"
+          ],
+          "visited_nodes": [
+            "2409.11136::p:10",
+            "2504.20595::fig:reasoning-query-example",
+            "2504.20595::p:10",
+            "2504.20595::p:11",
+            "2504.20595::p:73",
+            "2504.20595::p:74",
+            "2504.20595::p:76",
+            "2504.20595::p:9"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2409.11136"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_max_28",
+          "category": "L1_table_argmax",
+          "pred_answer": "topk=3",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_max_26",
+          "category": "L1_table_argmax",
+          "pred_answer": "topk=1",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_fig_62",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.25992::fig:pareto",
+          "gold_answer": "2608.25992::fig:pareto",
+          "cited_nodes": [
+            "2608.25992::fig:pareto"
+          ],
+          "visited_nodes": [
+            "2608.25992::eq:score",
+            "2608.25992::fig:pareto",
+            "2608.25992::p:3",
+            "2608.25992::p:40",
+            "2608.25992::p:41",
+            "2608.25992::p:42",
+            "2608.25992::p:45",
+            "2608.25992::p:59"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_diff_5",
+          "category": "L1_table_diff",
+          "pred_answer": "34.0",
+          "gold_answer": "34",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2506.20670::tab:general-vqa",
+            "2604.16915::tab:cross_domain"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2506.20670",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_diff_58",
+          "category": "L1_table_diff",
+          "pred_answer": "3545.0",
+          "gold_answer": "3545",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:notations",
+            "2608.25992::tab:results_all"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 2,
+          "vlm_calls": 0,
+          "total_cost": 0.25,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.852999
+        },
+        {
+          "sample_id": "test_l2cite_66",
+          "category": "L2_citation_hop",
+          "pred_answer": "Offline-IPO-$\\eta=0.1$",
+          "gold_answer": "Online-ELHF-IPO",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2401.07324::tab:res_toolbench_realtime",
+            "2402.07314::full",
+            "2402.07314::p:59",
+            "2402.07314::paper",
+            "2402.07314::tab:ipo_search",
+            "2402.18571::p:11",
+            "2402.18571::p:12",
+            "2402.18571::p:41",
+            "2402.18571::p:6",
+            "2404.14618::tab:error_tolerance_cost_saving",
+            "2504.20595::tab:overlap"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2401.07324",
+            "2402.18571",
+            "2404.14618",
+            "2504.20595"
+          ],
+          "steps": 5,
+          "graph_calls": 3,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.25,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.183333
+        },
+        {
+          "sample_id": "test_l2tab_64",
+          "category": "L2_cross_paper_table",
+          "pred_answer": "2.1",
+          "gold_answer": "4.1",
+          "cited_nodes": [
+            "2304.12244::tab:all_models",
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2304.12244::tab:diff_lablers",
+            "2504.20595::tab:decompose",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:recall_bright",
+            "2504.20595::tab:reranker-additional"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2504.20595"
+          ],
+          "steps": 4,
+          "graph_calls": 2,
+          "table_calls": 2,
+          "vlm_calls": 0,
+          "total_cost": 0.3,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_l2cite_68",
+          "category": "L2_citation_hop",
+          "pred_answer": "topk=1",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2506.09033::p:7",
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::paper",
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo",
+            "2506.09033::p:1",
+            "2506.09033::p:43",
+            "2506.09033::p:7",
+            "2506.09033::p:78",
+            "2506.09033::p:93"
+          ],
+          "ranked_papers": [
+            "2506.09033",
+            "2503.09516"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.25,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_max_37",
+          "category": "L1_table_argmax",
+          "pred_answer": "Contriever",
+          "gold_answer": "Contriever",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2504.20595::tab:example-vl-full",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:recall_bright",
+            "2504.20595::tab:reranker-additional"
+          ],
+          "ranked_papers": [
+            "2504.20595"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": false,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.525082
+        },
+        {
+          "sample_id": "test_fig_51",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.14575::fig:overview",
+          "gold_answer": "2608.14575::fig:overview",
+          "cited_nodes": [
+            "2608.14575::fig:overview"
+          ],
+          "visited_nodes": [
+            "2608.14575::fig:overview",
+            "2608.14575::p:14",
+            "2608.14575::p:5",
+            "2608.14575::p:7",
+            "2608.14575::p:8",
+            "2608.14575::p:9",
+            "2611.10193::p:4",
+            "2611.10193::p:9"
+          ],
+          "ranked_papers": [
+            "2608.14575",
+            "2611.10193"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_17",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2402.18571::fig:prompt-template",
+          "gold_answer": "2402.18571::fig:preference-conflict",
+          "cited_nodes": [
+            "2402.18571::fig:prompt-template"
+          ],
+          "visited_nodes": [
+            "2402.18571::fig:preference-conflict",
+            "2402.18571::fig:prompt-template",
+            "2402.18571::p:13",
+            "2402.18571::p:37",
+            "2402.18571::p:5",
+            "2402.18571::p:6",
+            "2402.18571::p:7",
+            "2402.18571::p:8"
+          ],
+          "ranked_papers": [
+            "2402.18571"
+          ],
+          "steps": 5,
+          "graph_calls": 3,
+          "table_calls": 0,
+          "vlm_calls": 2,
+          "total_cost": 2.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.6667,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.15
+        },
+        {
+          "sample_id": "test_tab_diff_40",
+          "category": "L1_table_diff",
+          "pred_answer": "16.9",
+          "gold_answer": "16.9",
+          "cited_nodes": [
+            "2504.20595::tab:recall_bright"
+          ],
+          "visited_nodes": [
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:oracle_bright",
+            "2504.20595::tab:recall_bright",
+            "2504.20595::tab:reranker-additional"
+          ],
+          "ranked_papers": [
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_fig_44",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2504.20595::fig:flowchart",
+          "gold_answer": "2504.20595::fig:flowchart",
+          "cited_nodes": [
+            "2504.20595::fig:flowchart"
+          ],
+          "visited_nodes": [
+            "2404.14618::p:56",
+            "2504.20595::fig:flowchart",
+            "2504.20595::p:12",
+            "2504.20595::p:13",
+            "2504.20595::p:14",
+            "2505.20977::p:20",
+            "2505.20977::p:24",
+            "2606.05868::p:20"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2404.14618",
+            "2505.20977",
+            "2606.05868"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_8",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2304.12244::fig:overview",
+          "gold_answer": "2304.12244::fig:overview",
+          "cited_nodes": [
+            "2304.12244::fig:overview"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:overview",
+            "2304.12244::p:10",
+            "2304.12244::p:11",
+            "2304.12244::p:12",
+            "2304.12244::p:13",
+            "2304.12244::p:14",
+            "2304.12244::p:25",
+            "2304.12244::p:9"
+          ],
+          "ranked_papers": [
+            "2304.12244"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_60",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.25992::fig:framework",
+          "gold_answer": "2608.25992::fig:framework",
+          "cited_nodes": [
+            "2608.25992::fig:framework"
+          ],
+          "visited_nodes": [
+            "2503.00223::p:8",
+            "2608.25992::fig:framework",
+            "2608.25992::p:10",
+            "2608.25992::p:11",
+            "2608.25992::p:26",
+            "2608.25992::p:33",
+            "2608.25992::p:77",
+            "2608.25992::p:9"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_max_57",
+          "category": "L1_table_argmax",
+          "pred_answer": "Full ProgRouter",
+          "gold_answer": "Naive task progress/cost",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:all_models",
+            "2604.16915::tab:ablation",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:results_all"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2304.12244",
+            "2604.16915"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_tab_diff_10",
+          "category": "L1_table_diff",
+          "pred_answer": "0.659",
+          "gold_answer": "0.659",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2402.07314::full",
+            "2402.07314::tab:hyper_exp_aux",
+            "2402.07314::tab:ipo_search",
+            "2402.07314::tab:notation",
+            "2402.07314::tab:pref_and_bt"
+          ],
+          "ranked_papers": [
+            "2402.07314"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_eq_46",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2506.09033::formula:overall_reward",
+          "gold_answer": "2506.09033::formula:overall_reward",
+          "cited_nodes": [
+            "2506.09033::formula:overall_reward"
+          ],
+          "visited_nodes": [
+            "2303.00957::p:41",
+            "2503.09516::p:17",
+            "2506.09033::formula:overall_reward",
+            "2506.09033::p:16",
+            "2506.09033::p:17",
+            "2506.09033::p:18",
+            "2506.09033::p:54"
+          ],
+          "ranked_papers": [
+            "2506.09033",
+            "2303.00957",
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_tab_max_9",
+          "category": "L1_table_argmax",
+          "pred_answer": "Offline DPO",
+          "gold_answer": "Online-ELHF-IPO",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2402.07314::full",
+            "2402.07314::tab:hyper_exp_aux",
+            "2402.07314::tab:ipo_search",
+            "2402.07314::tab:notation",
+            "2402.07314::tab:pref_and_bt"
+          ],
+          "ranked_papers": [
+            "2402.07314"
+          ],
+          "steps": 4,
+          "graph_calls": 1,
+          "table_calls": 2,
+          "vlm_calls": 1,
+          "total_cost": 1.25,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_fig_24",
+          "category": "L1_figure_grounding",
+          "pred_answer": "<tool_call>\n{\"name\": \"search_nodes\", \"arguments\": {\"query\": \"demonstrated Appendix LLM \\mname enhances performance effectively cleaning\", \"top_k\": 5, \"node_types\": [\"PARAGRAPH\"], \"paper_id\": \"2410.12096\"}}\n</tool_call>",
+          "gold_answer": "2410.12096::fig:rawclean_study",
+          "cited_nodes": [],
+          "visited_nodes": [],
+          "ranked_papers": [],
+          "steps": 0,
+          "graph_calls": 0,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.0,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0667,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.2
+        },
+        {
+          "sample_id": "test_fig_7",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2304.12244::fig:intro_case",
+          "gold_answer": "2304.12244::fig:intro_case",
+          "cited_nodes": [
+            "2304.12244::fig:intro_case"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:intro_case",
+            "2304.12244::p:20",
+            "2304.12244::p:4",
+            "2304.12244::p:40",
+            "2304.12244::p:42",
+            "2304.12244::p:5",
+            "2304.12244::p:6",
+            "2304.12244::p:73"
+          ],
+          "ranked_papers": [
+            "2304.12244"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_6",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2304.12244::fig:difficulty_std",
+          "gold_answer": "2304.12244::fig:difficulty",
+          "cited_nodes": [
+            "2304.12244::fig:difficulty"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:difficulty",
+            "2304.12244::p:13",
+            "2304.12244::p:3",
+            "2304.12244::p:4",
+            "2304.12244::p:5",
+            "2304.12244::p:73",
+            "2304.12244::p:74",
+            "2304.12244::p:9"
+          ],
+          "ranked_papers": [
+            "2304.12244"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.8571,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_diff_3",
+          "category": "L1_table_diff",
+          "pred_answer": "23.37",
+          "gold_answer": "23.37",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2304.12244::tab:diff_lablers"
+          ],
+          "ranked_papers": [
+            "2304.12244"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_max_11",
+          "category": "L1_table_argmax",
+          "pred_answer": "Alpaca-2",
+          "gold_answer": "Online-ELHF-IPO",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2402.07314::full",
+            "2402.07314::tab:hyper_exp_aux",
+            "2402.07314::tab:ipo_search",
+            "2402.07314::tab:notation",
+            "2402.07314::tab:pref_and_bt"
+          ],
+          "ranked_papers": [
+            "2402.07314"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_eq_25",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2410.12096::eq:ELBO_LM",
+          "gold_answer": "2410.12096::eq:ELBO_LM",
+          "cited_nodes": [
+            "2410.12096::eq:ELBO_LM"
+          ],
+          "visited_nodes": [
+            "2410.12096::eq:ELBO",
+            "2410.12096::eq:ELBO_LM",
+            "2410.12096::eq:gSLM_objective2",
+            "2410.12096::fig:framework",
+            "2410.12096::p:14",
+            "2410.12096::p:145",
+            "2410.12096::p:146",
+            "2410.12096::p:147",
+            "2410.12096::p:29",
+            "2410.12096::p:34",
+            "2410.12096::p:44"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 4,
+          "graph_calls": 2,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.2,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.719525
+        },
+        {
+          "sample_id": "test_tab_diff_56",
+          "category": "L1_table_diff",
+          "pred_answer": "3.9",
+          "gold_answer": "75.3",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:notations",
+            "2608.25992::tab:results_all"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_fig_48",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2506.09033::fig:cost_pareto",
+          "gold_answer": "2506.09033::fig:cost_pareto",
+          "cited_nodes": [
+            "2506.09033::fig:cost_pareto"
+          ],
+          "visited_nodes": [
+            "2506.09033::fig:cost_pareto",
+            "2506.09033::p:36",
+            "2506.09033::p:37",
+            "2506.09033::p:57",
+            "2506.09033::p:58",
+            "2506.09033::p:59",
+            "2506.09033::p:6",
+            "2506.09033::tab:app_cost"
+          ],
+          "ranked_papers": [
+            "2506.09033"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_max_35",
+          "category": "L1_table_argmax",
+          "pred_answer": "Contriever",
+          "gold_answer": "GRIT-7B",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:all_models",
+            "2502.17282::tab:compared_results",
+            "2504.20595::tab:main_nlp",
+            "2506.20670::tab:training-prompt",
+            "2509.16679::tab:Performance"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2304.12244",
+            "2502.17282",
+            "2506.20670",
+            "2509.16679"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_tab_max_39",
+          "category": "L1_table_argmax",
+          "pred_answer": "col_0",
+          "gold_answer": "+ Hybrid (BM25)",
+          "cited_nodes": [
+            "2504.20595::tab:recall_bright"
+          ],
+          "visited_nodes": [
+            "2502.18418::tab:bright",
+            "2503.00223::tab:results_liter_evi",
+            "2503.00223::tab:task_metric_reward",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:recall_bright"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2502.18418",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_eq_23",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2410.12096::eq:Sim()",
+          "gold_answer": "2410.12096::eq:Sim()",
+          "cited_nodes": [
+            "2410.12096::eq:Sim()"
+          ],
+          "visited_nodes": [
+            "2410.12096::eq:Sim()",
+            "2410.12096::p:14",
+            "2410.12096::p:31",
+            "2410.12096::p:38",
+            "2410.12096::p:39",
+            "2410.12096::p:40",
+            "2410.12096::p:54",
+            "2410.12096::p:56"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_l2cite_67",
+          "category": "L2_citation_hop",
+          "pred_answer": "topk=3",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::paper",
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo",
+            "2504.20595::p:12",
+            "2504.20595::p:32",
+            "2504.20595::p:35",
+            "2504.20595::p:69",
+            "2504.20595::p:70"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "2504.20595"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.25,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 1.736332
+        },
+        {
+          "sample_id": "test_tab_diff_27",
+          "category": "L1_table_diff",
+          "pred_answer": "0.054",
+          "gold_answer": "0.054",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_fig_32",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2503.09516::fig:joint-study(a)",
+          "gold_answer": "2503.09516::fig:joint-study",
+          "cited_nodes": [
+            "2503.09516::fig:joint-study"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:joint-study",
+            "2503.09516::p:33",
+            "2503.09516::p:34",
+            "2503.09516::p:35",
+            "2503.09516::p:36",
+            "2503.09516::p:60",
+            "2503.09516::p:61",
+            "2503.09516::p:69",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.8571,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_diff_1",
+          "category": "L1_table_diff",
+          "pred_answer": "32.71",
+          "gold_answer": "32.71",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2304.12244::tab:diff_lablers"
+          ],
+          "ranked_papers": [
+            "2304.12244"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_eq_61",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2608.25992::eq:score",
+          "gold_answer": "2608.25992::eq:score",
+          "cited_nodes": [
+            "2608.25992::eq:score"
+          ],
+          "visited_nodes": [
+            "2608.25992::eq:score",
+            "2608.25992::p:20",
+            "2608.25992::p:21",
+            "2608.25992::p:25",
+            "2608.25992::p:32",
+            "2608.25992::p:33",
+            "2608.25992::p:34",
+            "2608.25992::p:68"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.880492
+        },
+        {
+          "sample_id": "test_tab_diff_31",
+          "category": "L1_table_diff",
+          "pred_answer": "0.035",
+          "gold_answer": "0.035",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_diff_38",
+          "category": "L1_table_diff",
+          "pred_answer": "5.1",
+          "gold_answer": "5.1",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2504.20595::tab:example-economics-1",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:oracle_bright",
+            "2504.20595::tab:recall_bright"
+          ],
+          "ranked_papers": [
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_diff_29",
+          "category": "L1_table_diff",
+          "pred_answer": "0.024",
+          "gold_answer": "0.024",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:case",
+            "2503.09516::tab:loss-mask"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_diff_12",
+          "category": "L1_table_diff",
+          "pred_answer": "13.04",
+          "gold_answer": "13.04",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2402.07314::full",
+            "2402.07314::tab:hyper_exp_aux",
+            "2402.07314::tab:ipo_search",
+            "2402.07314::tab:notation",
+            "2402.07314::tab:pref_and_bt"
+          ],
+          "ranked_papers": [
+            "2402.07314"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_fig_47",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2506.09033::fig:dis_api_call",
+          "gold_answer": "2506.09033::fig:dis",
+          "cited_nodes": [
+            "2506.09033::p:41"
+          ],
+          "visited_nodes": [
+            "2506.09033::fig:dis",
+            "2506.09033::p:33",
+            "2506.09033::p:36",
+            "2506.09033::p:38",
+            "2506.09033::p:40",
+            "2506.09033::p:41",
+            "2506.09033::p:42",
+            "2506.09033::p:66"
+          ],
+          "ranked_papers": [
+            "2506.09033"
+          ],
+          "steps": 7,
+          "graph_calls": 4,
+          "table_calls": 0,
+          "vlm_calls": 3,
+          "total_cost": 3.2,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.75,
+          "evid_recall": 1.0,
+          "evid_f1": 0.0,
+          "reward_ours": 1.15
+        },
+        {
+          "sample_id": "test_fig_59",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.25992::fig:system-model",
+          "gold_answer": "2608.25992::fig:system-model",
+          "cited_nodes": [
+            "2608.25992::fig:system-model"
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:system-model",
+            "2608.25992::p:10",
+            "2608.25992::p:11",
+            "2608.25992::p:13",
+            "2608.25992::p:28",
+            "2608.25992::p:4",
+            "2608.25992::p:5",
+            "2608.25992::p:6"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_18",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2402.18571::fig:DPA_procedure",
+          "gold_answer": "2402.18571::fig:DPA_procedure",
+          "cited_nodes": [
+            "2402.18571::fig:DPA_procedure"
+          ],
+          "visited_nodes": [
+            "1411.4413::p:57",
+            "2304.12244::p:45",
+            "2402.18571::eq:total-obj",
+            "2402.18571::fig:DPA_procedure",
+            "2402.18571::p:18",
+            "2402.18571::p:19",
+            "2402.18571::p:20",
+            "2505.20977::p:51",
+            "2506.20670::p:6"
+          ],
+          "ranked_papers": [
+            "2402.18571",
+            "1411.4413",
+            "2304.12244",
+            "2505.20977",
+            "2506.20670"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_diff_36",
+          "category": "L1_table_diff",
+          "pred_answer": "3.0",
+          "gold_answer": "3",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2504.20595::tab:example-economics-1",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:oracle_bright",
+            "2504.20595::tab:recall_bright"
+          ],
+          "ranked_papers": [
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_max_4",
+          "category": "L1_table_argmax",
+          "pred_answer": "WizardLM-13b",
+          "gold_answer": "ChatGPT-3.5",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2506.20670::tab:general-vqa",
+            "2604.16915::tab:cross_domain"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2506.20670",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        }
+      ]
+    },
+    "sciroute_dual_visual": {
+      "summary": {
+        "num_samples": 22,
+        "elapsed_sec": 39.77,
+        "accuracy": 0.1364,
+        "token_f1": 0.1364,
+        "evid_recall": 0.2273,
+        "evid_f1": 0.2273,
+        "format_valid_rate": 0.1364,
+        "avg_steps": 6.4091,
+        "avg_graph_calls": 6.0455,
+        "avg_table_calls": 0.1364,
+        "avg_vlm_calls": 0.2273,
+        "avg_cost": 0.5432,
+        "avg_reward_ours": 0.0486,
+        "by_category": {
+          "L1_dual_modal": {
+            "count": 22,
+            "accuracy": 0.1364,
+            "token_f1": 0.1364,
+            "evid_f1": 0.2273,
+            "avg_vlm_calls": 0.2273,
+            "avg_cost": 0.5432
+          }
+        }
+      },
+      "predictions": [
+        {
+          "sample_id": "test_dual_2",
+          "category": "L1_dual_modal",
+          "pred_answer": "Insufficient data to determine absolute difference.",
+          "gold_answer": "2.1",
+          "cited_nodes": [
+            "2306.14890"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14890"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_10",
+          "category": "L1_dual_modal",
+          "pred_answer": "36.4",
+          "gold_answer": "36.4",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2410.02223::p:41",
+            "2503.00223::p:22",
+            "2503.00223::p:25",
+            "2504.20595::p:55",
+            "2504.20595::tab:main_nlp"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2410.02223",
+            "2503.00223"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.635783
+        },
+        {
+          "sample_id": "test_dual_13",
+          "category": "L1_dual_modal",
+          "pred_answer": "0.0",
+          "gold_answer": "5.1",
+          "cited_nodes": [
+            "2306.14897"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14897"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_19",
+          "category": "L1_dual_modal",
+          "pred_answer": "Insufficient information",
+          "gold_answer": "31.3",
+          "cited_nodes": [
+            "2403.16987"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2403.16987"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_17",
+          "category": "L1_dual_modal",
+          "pred_answer": "32.3",
+          "gold_answer": "32.3",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2409.11136::fig:teaser",
+            "2504.20595::fig:flowchart",
+            "2504.20595::tab:decompose",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:reranker-additional"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2409.11136"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.2,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.861935
+        },
+        {
+          "sample_id": "test_dual_21",
+          "category": "L1_dual_modal",
+          "pred_answer": "NaN",
+          "gold_answer": "1.1629",
+          "cited_nodes": [
+            "2306.14897"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14897"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_16",
+          "category": "L1_dual_modal",
+          "pred_answer": "0.0",
+          "gold_answer": "2.5",
+          "cited_nodes": [
+            "2403.16987__2"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2403.16987__2"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_12",
+          "category": "L1_dual_modal",
+          "pred_answer": "0.000000",
+          "gold_answer": "4.1",
+          "cited_nodes": [
+            "2306.14891"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14891"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_5",
+          "category": "L1_dual_modal",
+          "pred_answer": "0.0",
+          "gold_answer": "0.9",
+          "cited_nodes": [
+            "PAPER_2306.14897"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "PAPER_2306.14897"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_6",
+          "category": "L1_dual_modal",
+          "pred_answer": "Insufficient information to determine MMLU value for 'Closed-book'",
+          "gold_answer": "71.1",
+          "cited_nodes": [
+            "2306.14897__2"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14897__2"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_8",
+          "category": "L1_dual_modal",
+          "pred_answer": "0.83",
+          "gold_answer": "1.0422",
+          "cited_nodes": [
+            "TABLE_2306.14890_1"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "TABLE_2306.14890_1"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_0",
+          "category": "L1_dual_modal",
+          "pred_answer": "Contriever",
+          "gold_answer": "GRIT-7B",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2504.20595::tab:example-economics-1",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:oracle_bright",
+            "2504.20595::tab:recall_bright"
+          ],
+          "ranked_papers": [
+            "2504.20595"
+          ],
+          "steps": 3,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_dual_15",
+          "category": "L1_dual_modal",
+          "pred_answer": "5.1",
+          "gold_answer": "1.5",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:29",
+            "2504.20595::p:37",
+            "2504.20595::tab:main_nlp"
+          ],
+          "ranked_papers": [
+            "2504.20595"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_dual_7",
+          "category": "L1_dual_modal",
+          "pred_answer": "NaN",
+          "gold_answer": "72.6",
+          "cited_nodes": [
+            "2306.14890"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14890"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_20",
+          "category": "L1_dual_modal",
+          "pred_answer": "None",
+          "gold_answer": "33.85",
+          "cited_nodes": [
+            "2306.14897"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14897"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_18",
+          "category": "L1_dual_modal",
+          "pred_answer": "Insufficient data",
+          "gold_answer": "1",
+          "cited_nodes": [
+            "2306.14891"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14891"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_3",
+          "category": "L1_dual_modal",
+          "pred_answer": "0.0",
+          "gold_answer": "3",
+          "cited_nodes": [
+            "PAPER_2306.14890"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "PAPER_2306.14890"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_11",
+          "category": "L1_dual_modal",
+          "pred_answer": "0.0",
+          "gold_answer": "2.6",
+          "cited_nodes": [
+            "TABLE_2306.14879_1"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "TABLE_2306.14879_1"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_14",
+          "category": "L1_dual_modal",
+          "pred_answer": "?",
+          "gold_answer": "33.8",
+          "cited_nodes": [
+            "2403.16987__2"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2403.16987__2"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_4",
+          "category": "L1_dual_modal",
+          "pred_answer": "Insufficient information to determine.",
+          "gold_answer": "72",
+          "cited_nodes": [
+            "2306.14897__2"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14897__2"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.3
+        },
+        {
+          "sample_id": "test_dual_9",
+          "category": "L1_dual_modal",
+          "pred_answer": "Contriever",
+          "gold_answer": "Contriever",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2504.20595::tab:example-economics-1",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:oracle_bright",
+            "2504.20595::tab:recall_bright"
+          ],
+          "ranked_papers": [
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_dual_1",
+          "category": "L1_dual_modal",
+          "pred_answer": "Insufficient data to determine MMLU value for GRIT-7B.",
+          "gold_answer": "74.1",
+          "cited_nodes": [
+            "2306.14890"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2306.14890"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        }
+      ]
+    },
+    "m3sciqa": {
+      "summary": {
+        "num_samples": 50,
+        "elapsed_sec": 105.07,
+        "accuracy": 0.2159,
+        "token_f1": 0.2226,
+        "evid_recall": 0.27,
+        "evid_f1": 0.29,
+        "format_valid_rate": 0.84,
+        "avg_steps": 6.52,
+        "avg_graph_calls": 5.92,
+        "avg_table_calls": 0.18,
+        "avg_vlm_calls": 0.42,
+        "avg_cost": 0.734,
+        "avg_reward_ours": 0.3184,
+        "by_category": {
+          "m3sciqa_figure": {
+            "count": 25,
+            "accuracy": 0.1886,
+            "token_f1": 0.1977,
+            "evid_f1": 0.2067,
+            "avg_vlm_calls": 0.4,
+            "avg_cost": 0.728
+          },
+          "m3sciqa_table": {
+            "count": 25,
+            "accuracy": 0.2431,
+            "token_f1": 0.2476,
+            "evid_f1": 0.3733,
+            "avg_vlm_calls": 0.44,
+            "avg_cost": 0.74
+          }
+        },
+        "mrr": 0.734,
+        "reference_only_mrr": 0.574,
+        "joint_paper_recall": 0.02,
+        "joint_paper_recall@1": 0.0,
+        "joint_paper_recall@3": 0.0,
+        "joint_paper_recall@5": 0.02,
+        "recall@1": 0.35,
+        "recall@3": 0.37,
+        "recall@5": 0.41,
+        "evaluated_samples": 50.0
+      },
+      "predictions": [
+        {
+          "sample_id": "m3sciqa_val_414",
+          "category": "m3sciqa_table",
+          "pred_answer": "Unable to determine the specific method used by the model proposed in the paper to generate high-quality synthetic data for few-shot entity linking based on the given criteria.",
+          "gold_answer": "MetaBLINK uses a two-stage architecture for generating high-quality synthetic data for few-shot entity linking. Initially, it employs a heuristic method to generate mention-entity pairs. Then, it adopts a weak supervision strategy based on these mention-entity pairs to generate synthetic data. This process leverages a natural language generation model (NLG), specifically the T5 model, to rewrite mentions for generating more effective synthetic samples in the target domain. Additionally, MetaBLINK incorporates a meta-learning mechanism to automatically assign different weights to each synthetic data instance, improving the quality of the synthetic data used for model training.",
+          "cited_nodes": [
+            "2310.12444"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2310.12444"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.31405,
+          "token_f1": 0.314,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.21405
+        },
+        {
+          "sample_id": "m3sciqa_val_128",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Using dropout as a regularizer improves solution-level verifiers' performance by 0.0000 compared to token-level verifiers.",
+          "gold_answer": "Similar level of performance as token-level verifiers",
+          "cited_nodes": [
+            "2110.14168::ev_d32bd29813"
+          ],
+          "visited_nodes": [
+            "2002.01808::ev_d021bfb2c3",
+            "2004.02557::ev_18bbfbfae1",
+            "2104.08836::ev_9ada291b13",
+            "2110.14168::ev_d32bd29813",
+            "2111.12293::ev_7f124dfd8b"
+          ],
+          "ranked_papers": [
+            "2110.14168",
+            "2002.01808",
+            "2004.02557",
+            "2104.08836",
+            "2111.12293"
+          ],
+          "steps": 6,
+          "graph_calls": 4,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 0.363636,
+          "token_f1": 0.3636,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.67197
+        },
+        {
+          "sample_id": "m3sciqa_val_220",
+          "category": "m3sciqa_table",
+          "pred_answer": "2110.07904::ev_c64b03aa88",
+          "gold_answer": "Task embeddings capture task relationships more sensitively to the type of task than to domain similarity.",
+          "cited_nodes": [
+            "2110.07904::ev_c64b03aa88"
+          ],
+          "visited_nodes": [
+            "1810.04805::ev_29ecb07858",
+            "1906.05572::ev_40e39f48e0",
+            "2104.08836::ev_9ada291b13",
+            "2110.07904::ev_c64b03aa88",
+            "2110.09915::ev_e73c6c6e50"
+          ],
+          "ranked_papers": [
+            "2110.07904",
+            "1810.04805",
+            "1906.05572",
+            "2104.08836",
+            "2110.09915"
+          ],
+          "steps": 5,
+          "graph_calls": 4,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.2,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.308333
+        },
+        {
+          "sample_id": "m3sciqa_val_154",
+          "category": "m3sciqa_figure",
+          "pred_answer": "0.600",
+          "gold_answer": "0.600",
+          "cited_nodes": [
+            "2201.08277::ev_d076c8ce32"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_7715dd49bb",
+            "2104.08836::ev_9ada291b13",
+            "2201.08277::ev_d076c8ce32",
+            "2210.10105::ev_f02ac61d44",
+            "2212.09233::ev_34c3a30d09"
+          ],
+          "ranked_papers": [
+            "2201.08277",
+            "1707.07250",
+            "2104.08836",
+            "2210.10105",
+            "2212.09233"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 1.517152
+        },
+        {
+          "sample_id": "m3sciqa_val_423",
+          "category": "m3sciqa_table",
+          "pred_answer": "Thus, we use 15 epochs for easy tasks, and 10 or 5 epochs for difficult tasks.",
+          "gold_answer": "Limiting the change in the agents' policies by using fewer epochs per update",
+          "cited_nodes": [
+            "2103.01955::ev_116692619e"
+          ],
+          "visited_nodes": [
+            "2103.01955::ev_116692619e",
+            "2210.07197::ev_71896534f0",
+            "2212.00959::ev_acb8e60278",
+            "2305.10688::ev_181e67049b",
+            "2307.06018::ev_cc4aa5b3a1"
+          ],
+          "ranked_papers": [
+            "2103.01955",
+            "2210.07197",
+            "2212.00959",
+            "2305.10688",
+            "2307.06018"
+          ],
+          "steps": 6,
+          "graph_calls": 4,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.068966,
+          "token_f1": 0.069,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.177299
+        },
+        {
+          "sample_id": "m3sciqa_val_418",
+          "category": "m3sciqa_table",
+          "pred_answer": "Based on the supporting paragraph in \"On Detecting Out-of-Distribution Samples with Uncertainty Estimation\" by Li et al., the PIDRP method underperforms compared to PCP specifically on the Temporal sense due to differences in how they handle temporal sequences. The paragraph states: \"Our method improves the TNR, i.e., the fraction of detected LSUN samples, compared to ODIN: $41.2\\\\%\\\\rightarrow 91.4\\\\%$ using DenseNet, when 95\\\\% of CIFAR-100 samples are correctly detected.\" This suggests that while improvements are noted overall, specific aspects like Temporal sense might require further optimization.",
+          "gold_answer": "The PIDRP method underperforms compared to the PCP method on the Temporal sense primarily because connective prediction is closer to the natural language patterns when the model is in the pre-training stage than direct implicit discourse relation prediction.",
+          "cited_nodes": [
+            "1807.03888::ev_4dbdd41a82"
+          ],
+          "visited_nodes": [
+            "1807.03888::ev_4dbdd41a82",
+            "2106.04489::ev_1881c2bfc4",
+            "2210.09261::ev_3d53290000",
+            "2301.10186::ev_a2827158ab",
+            "2309.14362::ev_0f0aa00936",
+            "2310.08395::fig_8d68f9e8a0",
+            "2310.12344::fig_347083700b",
+            "2310.14793::fig_f50716fcf5",
+            "2311.00588::fig_504c914b10",
+            "2312.04440::fig_485301fc09"
+          ],
+          "ranked_papers": [
+            "1807.03888",
+            "2106.04489",
+            "2210.09261",
+            "2301.10186",
+            "2309.14362",
+            "2310.08395",
+            "2310.12344",
+            "2310.14793",
+            "2311.00588",
+            "2312.04440"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.299213,
+          "token_f1": 0.2992,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.299213
+        },
+        {
+          "sample_id": "m3sciqa_val_238",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Unable to determine the specific formatting guideline regarding the width of the abstract text compared to the columns for the text in the body of the paper based on the given information.",
+          "gold_answer": "The width of the abstract text should be smaller than the width of the columns for the text in the body of the paper by 0.6 cm on each side.",
+          "cited_nodes": [
+            "2310.09520"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2310.09520"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.612903,
+          "token_f1": 0.6129,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.512903
+        },
+        {
+          "sample_id": "m3sciqa_val_129",
+          "category": "m3sciqa_figure",
+          "pred_answer": "For the kernel estimator in the WR algorithm to ensure the convergence of the cdf \\( F^*(x) \\) of \\( X^* \\) to the target \\( F_0(x) \\) as \\( n \\) approaches infinity, the following conditions must hold: {\\bf (C)-(C'')} must hold and the support of \\( F \\) must contain the support of \\( F_0 \\).",
+          "gold_answer": "classical assumption \\begin{description} \\item {\\bf (C)} : $h_n^k + \\frac{\\log(n)}{nh_n} =O( e_n^2)$ holds and  $f \\in {\\cal C}^k$ ($k$ times derivable) for some $k\\in \\N^*$. \\end{description}$",
+          "cited_nodes": [
+            "2302.09288::ev_fc72a9ec68"
+          ],
+          "visited_nodes": [
+            "2002.01808::ev_d021bfb2c3",
+            "2110.09915::ev_837c71ebf3",
+            "2203.08304::ev_6c50f616bf",
+            "2301.12726::ev_b132a676a5",
+            "2302.09288::ev_fc72a9ec68"
+          ],
+          "ranked_papers": [
+            "2302.09288",
+            "2002.01808",
+            "2110.09915",
+            "2203.08304",
+            "2301.12726"
+          ],
+          "steps": 6,
+          "graph_calls": 4,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.197802,
+          "token_f1": 0.1978,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.002198
+        },
+        {
+          "sample_id": "m3sciqa_val_367",
+          "category": "m3sciqa_figure",
+          "pred_answer": "28.4",
+          "gold_answer": "37.5%",
+          "cited_nodes": [
+            "2309.03118::ev_8baca6fa3b"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2209.14610::ev_6ed0d7026b",
+            "2210.07032::ev_bf738b659b",
+            "2210.09261::ev_d06b61223a",
+            "2309.03118::ev_8baca6fa3b",
+            "2310.08395::fig_8d68f9e8a0",
+            "2310.12344::fig_347083700b",
+            "2310.14793::fig_f50716fcf5",
+            "2311.00588::fig_504c914b10",
+            "2312.04440::fig_485301fc09"
+          ],
+          "ranked_papers": [
+            "2309.03118",
+            "2104.08836",
+            "2209.14610",
+            "2210.07032",
+            "2210.09261",
+            "2310.08395",
+            "2310.12344",
+            "2310.14793",
+            "2311.00588",
+            "2312.04440"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_116",
+          "category": "m3sciqa_figure",
+          "pred_answer": "According to the paper introducing AfriBERTa, the main advantage of AfriBERTa is its smaller model size, which makes it easier to deploy especially on the African continent where most research labs cannot afford powerful GPUs.",
+          "gold_answer": "GRIT reduces the feature extraction inference time to 31 ms, compared to 304 ms for VinVL and 736 ms for ${\\cal M}^2$ Transformer.",
+          "cited_nodes": [
+            "2201.08277::ev_ab6eb9e48d"
+          ],
+          "visited_nodes": [
+            "1906.05572::ev_40e39f48e0",
+            "2201.08277::ev_ab6eb9e48d",
+            "2212.08410::ev_567174d451",
+            "2305.12802::ev_5c78b7b7fe",
+            "2307.06018::ev_171e5f9b9a",
+            "2309.14362::ev_0f0aa00936"
+          ],
+          "ranked_papers": [
+            "2201.08277",
+            "1906.05572",
+            "2212.08410",
+            "2305.12802",
+            "2307.06018",
+            "2309.14362"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.101695,
+          "token_f1": 0.1017,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.101695
+        },
+        {
+          "sample_id": "m3sciqa_val_111",
+          "category": "m3sciqa_table",
+          "pred_answer": "When $\\gamma=1$, meaning no document content is selected, the model degenerates to non-document-grounded response selection, leading to a sharp performance drop.",
+          "gold_answer": "The primary reason for the performance drop when the hyperparameter gamma is set to 1 in the CSN model is that it results in no document content being selected, effectively degenerating the model to non-document-grounded response selection, which sharply decreases performance.",
+          "cited_nodes": [
+            "2101.08426::ev_6e1e811d4b"
+          ],
+          "visited_nodes": [
+            "2011.07832::ev_ade3f07ed5",
+            "2101.08426::ev_6e1e811d4b",
+            "2109.09707::ev_da30c228f1",
+            "2111.12293::ev_7f124dfd8b",
+            "2211.11031::ev_0eb1e3efb1",
+            "2301.12726::ev_26554ee826",
+            "2303.02861::ev_1f4ab12ed7",
+            "2303.08774::ev_4b7f6a0978",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936"
+          ],
+          "ranked_papers": [
+            "2101.08426",
+            "2011.07832",
+            "2109.09707",
+            "2111.12293",
+            "2211.11031",
+            "2301.12726",
+            "2303.02861",
+            "2303.08774",
+            "2309.14362"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 0.507937,
+          "token_f1": 0.5079,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.81627
+        },
+        {
+          "sample_id": "m3sciqa_val_398",
+          "category": "m3sciqa_table",
+          "pred_answer": "According to the supporting passage, the Transformer-Tiny model with hallucinated visual tokens (\\texttt{V}) achieves similar performance to using ground-truth visual representations (\\texttt{VM}) on the Multi30K dataset, indicating comparable BLEU scores.",
+          "gold_answer": "Very similar",
+          "cited_nodes": [
+            "2206.00100::ev_58fb9966bc"
+          ],
+          "visited_nodes": [
+            "2111.12085::ev_a964b196e7",
+            "2203.14187::ev_582aa0e72a",
+            "2206.00100::ev_047c722a6c",
+            "2206.00100::ev_58fb9966bc",
+            "2206.00100::ev_ed2c13f1de"
+          ],
+          "ranked_papers": [
+            "2206.00100",
+            "2111.12085",
+            "2203.14187"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0588,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.075
+        },
+        {
+          "sample_id": "m3sciqa_val_71",
+          "category": "m3sciqa_figure",
+          "pred_answer": "<tool_call>\n{\"name\": \"query_table_python\", \"arguments\": {\"table_node_id\": \"2212.00959::ev_9555555555\", \"python_code\": \"print(df.loc[df['text'].str.strip().str.contains('specific component model\\'s architecture proposed propagating semantic matching information along directed edges', na=False), 'text'].dropna().iloc[0])\"}}\n</tool_call>",
+          "gold_answer": "matching information propagation module",
+          "cited_nodes": [],
+          "visited_nodes": [
+            "1906.05572::ev_40e39f48e0",
+            "2010.02559::ev_8c4f53dc85",
+            "2108.04927::ev_9685613a68",
+            "2212.00959::ev_a417f9fa53",
+            "2212.00959::ev_acb8e60278",
+            "2212.00959::ev_c611b74379",
+            "2212.00959::ev_d9d1d56040"
+          ],
+          "ranked_papers": [
+            "1906.05572",
+            "2010.02559",
+            "2108.04927",
+            "2212.00959"
+          ],
+          "steps": 6,
+          "graph_calls": 5,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.25,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.087,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": -0.125
+        },
+        {
+          "sample_id": "m3sciqa_val_308",
+          "category": "m3sciqa_table",
+          "pred_answer": "<tool_call>\n{\"name\": \"search_nodes\", \"arguments\": {\"query\": \"regularization techniques applied $\\mathcal{U}_v$ $\\mathcal{U}_a$ $\\mathcal{U}_s$\", \"top_k\": 5, \"node_types\": [\"TABLE\"], \"paper_id\": \"2310.05804\"}}\n</tool_call>",
+          "gold_answer": "Dropout with p=0.15 and L2 norm with coefficient 0.01.",
+          "cited_nodes": [],
+          "visited_nodes": [],
+          "ranked_papers": [],
+          "steps": 0,
+          "graph_calls": 0,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.0,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.2
+        },
+        {
+          "sample_id": "m3sciqa_val_316",
+          "category": "m3sciqa_figure",
+          "pred_answer": "UniKGQA differentiates itself from previous works in multi-hop KGQA tasks through its unified approach that combines retrieval and reasoning within both the model architecture and parameter learning process.",
+          "gold_answer": "The integration of a semantic matching module based on a pre-trained language model for question-relation semantic matching and a matching information propagation module.",
+          "cited_nodes": [
+            "2212.00959::ev_acb8e60278",
+            "2212.00959::ev_c611b74379"
+          ],
+          "visited_nodes": [
+            "2010.02559::ev_8c4f53dc85",
+            "2108.04927::ev_9685613a68",
+            "2212.00959::ev_acb8e60278",
+            "2212.00959::ev_c611b74379",
+            "2212.09233::ev_46811ab428",
+            "2305.14795::ev_d802fcf1d2"
+          ],
+          "ranked_papers": [
+            "2212.00959",
+            "2010.02559",
+            "2108.04927",
+            "2212.09233",
+            "2305.14795"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.117647,
+          "token_f1": 0.1176,
+          "evid_recall": 0.5,
+          "evid_f1": 0.5,
+          "reward_ours": 0.367647
+        },
+        {
+          "sample_id": "m3sciqa_val_23",
+          "category": "m3sciqa_table",
+          "pred_answer": "Insufficient data to determine specific performance improvement.",
+          "gold_answer": "+17.9%",
+          "cited_nodes": [
+            "2310.09619"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2310.09619"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "m3sciqa_val_179",
+          "category": "m3sciqa_table",
+          "pred_answer": "MolXPT uses a tokenization method called \"MolXPT\" for SMILES sequences in its pre-training corpus. This method differs from the tokenization of text in that it specifically caters to the unique structure and syntax of SMILES strings, which represent chemical compounds. Unlike general text tokenization methods that might treat each character or word independently, MolXPT likely employs a specialized approach to handle the sequential nature and specific characters used in SMILES notation.",
+          "gold_answer": "For SMILES sequences, the tokenization method used involves tokenizing them with a regular expression from Schwaller et al., 2018. Additionally, for each SMILES sequence, a start-of-molecule token is added at the beginning, and an end-of-molecule token is appended at the end. This method differs from the tokenization of text, where byte-pair encoding (BPE) is used to split words into subwords, with the number of BPE merge operations being 40k.",
+          "cited_nodes": [
+            "2310.07276::fig_172b4cd058"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_7715dd49bb",
+            "1909.12406::ev_cc92516551",
+            "2210.07197::ev_71896534f0",
+            "2212.00193::ev_73017809c9",
+            "2301.12726::ev_26554ee826",
+            "2310.07276::fig_172b4cd058",
+            "2310.12344::fig_347083700b",
+            "2310.14793::fig_f50716fcf5",
+            "2311.00367::fig_0d46ff36f1",
+            "2311.00588::fig_659b45823d"
+          ],
+          "ranked_papers": [
+            "2310.07276",
+            "1707.07250",
+            "1909.12406",
+            "2210.07197",
+            "2212.00193",
+            "2301.12726",
+            "2310.12344",
+            "2310.14793",
+            "2311.00367",
+            "2311.00588"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 0.328571,
+          "token_f1": 0.3286,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.328571
+        },
+        {
+          "sample_id": "m3sciqa_val_258",
+          "category": "m3sciqa_figure",
+          "pred_answer": "15%-30%",
+          "gold_answer": "37.5%",
+          "cited_nodes": [
+            "2203.05115::ev_69c0f35e91"
+          ],
+          "visited_nodes": [
+            "2004.05150::ev_1d725c6fef",
+            "2103.01955::ev_5c97be0b39",
+            "2203.05115::ev_69c0f35e91",
+            "2207.05280::ev_2d19428e66",
+            "2210.09261::ev_d06b61223a",
+            "2212.08410::ev_567174d451",
+            "2302.01849::ev_19c2354647"
+          ],
+          "ranked_papers": [
+            "2203.05115",
+            "2004.05150",
+            "2103.01955",
+            "2207.05280",
+            "2210.09261",
+            "2212.08410",
+            "2302.01849"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_193",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Our method improves the TNR, i.e., the fraction of detected LSUN samples, compared to ODIN: $41.2\\\\%\\\\rightarrow 91.4\\\\%$ using DenseNet, when 95\\\\% of CIFAR-100 samples are correctly detected.",
+          "gold_answer": "The theoretical connection underlies the proposed method for detecting abnormal samples in the paper is the equivalence of the posterior distribution defined by the generative classifier under Gaussian Discriminant Analysis (GDA) with tied covariance assumption to the softmax classifier.",
+          "cited_nodes": [
+            "1807.03888::ev_4dbdd41a82"
+          ],
+          "visited_nodes": [
+            "1807.03888::ev_4dbdd41a82",
+            "1906.05572::ev_40e39f48e0",
+            "2110.14168::ev_a623695808",
+            "2207.05280::ev_b126bc3fa7",
+            "2303.08774::ev_4b7f6a0978",
+            "2310.05030::fig_5b2e3368c1",
+            "2310.09520::fig_810d8f5226",
+            "2310.15040::fig_f1ceac2915",
+            "2310.15797::fig_29eafd53b8",
+            "2310.15797::fig_da0475f8a9"
+          ],
+          "ranked_papers": [
+            "1807.03888",
+            "1906.05572",
+            "2110.14168",
+            "2207.05280",
+            "2303.08774",
+            "2310.05030",
+            "2310.09520",
+            "2310.15040",
+            "2310.15797"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 0.171429,
+          "token_f1": 0.1714,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.171429
+        },
+        {
+          "sample_id": "m3sciqa_val_376",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Insufficient information provided.",
+          "gold_answer": "29.07",
+          "cited_nodes": [
+            "2307.06018::ev_cc4aa5b3a1"
+          ],
+          "visited_nodes": [
+            "2010.02559::ev_e5fe240e32",
+            "2106.04489::ev_1881c2bfc4",
+            "2208.11168::ev_7fd159984e",
+            "2303.02861::ev_86618d5728",
+            "2307.06018::ev_cc4aa5b3a1"
+          ],
+          "ranked_papers": [
+            "2307.06018",
+            "2010.02559",
+            "2106.04489",
+            "2208.11168",
+            "2303.02861"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_364",
+          "category": "m3sciqa_table",
+          "pred_answer": "0.92",
+          "gold_answer": "0.949",
+          "cited_nodes": [
+            "2309.14362::ev_96c5b3d581"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2110.07904::ev_c64b03aa88",
+            "2110.08420::ev_116538e8d2",
+            "2111.07408::ev_fa73987cc5",
+            "2309.14362::ev_96c5b3d581"
+          ],
+          "ranked_papers": [
+            "2309.14362",
+            "2104.08836",
+            "2110.07904",
+            "2110.08420",
+            "2111.07408"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.308333
+        },
+        {
+          "sample_id": "m3sciqa_val_1",
+          "category": "m3sciqa_table",
+          "pred_answer": "Normalizing flow is applied in the model proposed in this paper to improve the flexibility and expressiveness of the learned probability distribution over sequences of words. This allows the model to better capture the complex dependencies between words in the source text, leading to more coherent and relevant summaries. Specifically, the normalizing flow transformation is used to learn a more expressive latent space representation, which is then used to generate the summary. This results in improved ROUGE scores compared to models without such transformations.",
+          "gold_answer": "The application of normalizing flow in the neural topic model specifically contributes to the improvement of abstractive text summarization performance by enabling a better approximation of the true posterior distribution of global semantics. This enriched representation of global semantics allows the summarization model to have a deeper understanding of the overall document content, which in turn helps in generating summaries that are more aligned with the key points and nuances of the original text. Additionally, the integration of a contextualized gating mechanism ensures that the influence of global semantics on the summarization process is optimally balanced, preventing the potential overwhelming of contextualized representations and maintaining the quality of the generated summaries.",
+          "cited_nodes": [
+            "2311.00588: 6"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2311.00588: 6"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.338462,
+          "token_f1": 0.3385,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.238462
+        },
+        {
+          "sample_id": "m3sciqa_val_298",
+          "category": "m3sciqa_table",
+          "pred_answer": "0.5",
+          "gold_answer": "0.5",
+          "cited_nodes": [
+            "2011.07832::ev_ade3f07ed5"
+          ],
+          "visited_nodes": [
+            "2011.07832::ev_ade3f07ed5",
+            "2106.04489::ev_1881c2bfc4",
+            "2207.05280::ev_2d19428e66",
+            "2212.09233::ev_194c58aa72",
+            "2212.09233::ev_a90eec71d7"
+          ],
+          "ranked_papers": [
+            "2011.07832",
+            "2106.04489",
+            "2207.05280",
+            "2212.09233"
+          ],
+          "steps": 5,
+          "graph_calls": 4,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.2,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 1.527858
+        },
+        {
+          "sample_id": "m3sciqa_val_343",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Based on the supporting passage from the paper 2212.00959, the specific pre-training task designed for both retrieval and reasoning models in the model proposed in the paper to ensure their unification in parameter learning is a shared pre-training task based on question-relation matching.",
+          "gold_answer": "question-relation matching",
+          "cited_nodes": [
+            "2212.00959::ev_d9d1d56040"
+          ],
+          "visited_nodes": [
+            "2102.02779::ev_e5503ad1c0",
+            "2110.07904::ev_c64b03aa88",
+            "2212.00959::ev_acb8e60278",
+            "2212.00959::ev_d9d1d56040",
+            "2305.06161::ev_30e09b352d",
+            "2401.00158::fig_1cf1068167",
+            "2401.00158::fig_a9c43bf3a3",
+            "2401.00158::fig_b9aa22d050",
+            "2401.00158::fig_d92d2d8507",
+            "2401.00158::fig_fd4644755e"
+          ],
+          "ranked_papers": [
+            "2212.00959",
+            "2102.02779",
+            "2110.07904",
+            "2305.06161",
+            "2401.00158"
+          ],
+          "steps": 7,
+          "graph_calls": 5,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0444,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.308333
+        },
+        {
+          "sample_id": "m3sciqa_val_28",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Across all datasets, the model proposed in the paper shows consistent improvements over the simpler model, enabling simpler deployment.",
+          "gold_answer": "Consistent outperformance",
+          "cited_nodes": [
+            "2105.14913::ev_7880e52eb8"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_7715dd49bb",
+            "2004.05150::ev_16010a7af1",
+            "2105.14913::ev_7880e52eb8",
+            "2203.05115::ev_fe7cf0626f",
+            "2212.09233::ev_46811ab428"
+          ],
+          "ranked_papers": [
+            "2105.14913",
+            "1707.07250",
+            "2004.05150",
+            "2203.05115",
+            "2212.09233"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0952,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.075
+        },
+        {
+          "sample_id": "m3sciqa_val_263",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Not found in this paper.",
+          "gold_answer": "68.6, Hausa",
+          "cited_nodes": [
+            "2310.14557"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2310.14557"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "m3sciqa_val_273",
+          "category": "m3sciqa_table",
+          "pred_answer": "Insufficient information provided.",
+          "gold_answer": "3.2",
+          "cited_nodes": [
+            "2311.08223"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2311.08223"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "m3sciqa_val_173",
+          "category": "m3sciqa_figure",
+          "pred_answer": "[\"2009.06367::ev_cf67d63c97\"]",
+          "gold_answer": "The primary goal of discriminatively training CC-LMs with GeDi training is to make them better discriminators for GeDi-guided generation.",
+          "cited_nodes": [
+            "2009.06367::ev_cf67d63c97"
+          ],
+          "visited_nodes": [
+            "1706.03762::ev_838979fee1",
+            "1906.05572::ev_006bfc1417",
+            "1906.05572::ev_e948f42dd2",
+            "2009.06367::ev_cf67d63c97",
+            "2112.05230::ev_c4847bbb38"
+          ],
+          "ranked_papers": [
+            "2009.06367",
+            "1706.03762",
+            "1906.05572",
+            "2112.05230"
+          ],
+          "steps": 5,
+          "graph_calls": 4,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.2,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.308333
+        },
+        {
+          "sample_id": "m3sciqa_val_145",
+          "category": "m3sciqa_figure",
+          "pred_answer": "0.85",
+          "gold_answer": "95.1%",
+          "cited_nodes": [
+            "2109.09707::ev_959e9c1b67",
+            "2210.09150::ev_59cd42aee3"
+          ],
+          "visited_nodes": [
+            "2109.09707::ev_85152c5d49",
+            "2109.09707::ev_959e9c1b67",
+            "2203.05115::ev_69c0f35e91",
+            "2210.09150::ev_59cd42aee3",
+            "2212.09233::ev_194c58aa72",
+            "2212.09233::ev_a90eec71d7",
+            "2302.08672::ev_c8bad3cb07",
+            "2305.12802::ev_5c78b7b7fe",
+            "2305.18290::ev_d89a65174c",
+            "2309.14362::ev_0f0aa00936"
+          ],
+          "ranked_papers": [
+            "2109.09707",
+            "2210.09150",
+            "2203.05115",
+            "2212.09233",
+            "2302.08672",
+            "2305.12802",
+            "2305.18290",
+            "2309.14362"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.4,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_86",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Based on the supporting passage, the paper introducing the large language model with the second lowest HVI score among those in the figure corresponding to a purple bar does not explicitly detail a specific performance improvement over GPT-3.5 in the context of the Uniform Bar Exam. The provided passage discusses multitask fine-tuning accuracy (F1) on the SER task for the Italian language using the LayoutXLM LARGE model but does not mention comparisons to GPT-3.5 or the Uniform Bar Exam.",
+          "gold_answer": "GPT-4 achieves a score that falls in the top 10% of test takers, contrasting with GPT-3.5, which scores in the bottom 10%.",
+          "cited_nodes": [
+            "2104.08836::ev_9ada291b13"
+          ],
+          "visited_nodes": [
+            "2004.05150::ev_16010a7af1",
+            "2104.08836::ev_9ada291b13",
+            "2212.00959::ev_c611b74379",
+            "2301.10186::ev_6d745af774",
+            "2303.08774::ev_4b7f6a0978"
+          ],
+          "ranked_papers": [
+            "2104.08836",
+            "2004.05150",
+            "2212.00959",
+            "2301.10186",
+            "2303.08774"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.178218,
+          "token_f1": 0.1782,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.253218
+        },
+        {
+          "sample_id": "m3sciqa_val_283",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Insufficient data to determine specific METEOR score improvement.",
+          "gold_answer": "3.03%",
+          "cited_nodes": [
+            "2310.13676"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2310.13676"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "m3sciqa_val_11",
+          "category": "m3sciqa_table",
+          "pred_answer": "Many of the attention heads attend to a distant dependency of the verb `making', completing the phrase `making...more difficult'. Attentions here shown only for the word `making'. Different colors represent different heads. Best viewed in color.",
+          "gold_answer": "The attention heads exhibit behavior that seems related to the structure of the sentence, such as attending to a distant dependency of the verb 'making', completing the phrase 'making...more difficult', and apparently involved in anaphora resolution.",
+          "cited_nodes": [
+            "1706.03762::ev_8db9c3553a"
+          ],
+          "visited_nodes": [
+            "1706.03762::ev_867f38ac8e",
+            "1706.03762::ev_8db9c3553a",
+            "1909.12406::ev_cc92516551",
+            "1910.10683::ev_5b14d7bf66",
+            "2106.04489::ev_a3ad869dba",
+            "2109.09707::ev_85152c5d49",
+            "2206.00100::ev_047c722a6c",
+            "2206.00100::ev_d4ed8f1428",
+            "2305.03111::ev_be3933744c",
+            "2309.14362::ev_0f0aa00936"
+          ],
+          "ranked_papers": [
+            "1706.03762",
+            "1909.12406",
+            "1910.10683",
+            "2106.04489",
+            "2109.09707",
+            "2206.00100",
+            "2305.03111",
+            "2309.14362"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.5,
+          "token_f1": 0.5,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.808333
+        },
+        {
+          "sample_id": "m3sciqa_val_390",
+          "category": "m3sciqa_figure",
+          "pred_answer": "For this reason, we propose training CC-LMs discriminatively as classifiers with GeDi training, with the primary goal of making them better discriminators for GeDi-guided generation.",
+          "gold_answer": "The primary goal of discriminatively training CC-LMs with GeDi training is to make them better discriminators for GeDi-guided generation.",
+          "cited_nodes": [
+            "2009.06367::ev_cf67d63c97"
+          ],
+          "visited_nodes": [
+            "1706.03762::ev_838979fee1",
+            "2009.06367::ev_cf67d63c97",
+            "2105.06453::ev_8cc037c2ea",
+            "2112.05230::ev_aa5b49bb20",
+            "2203.05115::ev_69c0f35e91"
+          ],
+          "ranked_papers": [
+            "2009.06367",
+            "1706.03762",
+            "2105.06453",
+            "2112.05230",
+            "2203.05115"
+          ],
+          "steps": 6,
+          "graph_calls": 4,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.727273,
+          "token_f1": 0.7273,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.835606
+        },
+        {
+          "sample_id": "m3sciqa_val_192",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Our model inherits from GPT-2 \\cite{gpt2}, a 12-to-48 layer transformer with layer normalization, a initialization scheme that accounts for model depth that we modified, and byte pair encodings \\cite{bpe} for the tokenizer.",
+          "gold_answer": "a simplified version of layer normalization where the activations are only rescaled and no additive bias is applied.",
+          "cited_nodes": [
+            "1911.00536::ev_ae1fdadf69"
+          ],
+          "visited_nodes": [
+            "1910.10683::ev_5b14d7bf66",
+            "1911.00536::ev_ae1fdadf69",
+            "2108.04927::ev_9685613a68",
+            "2110.14168::ev_360cf2112a",
+            "2207.05280::ev_b126bc3fa7"
+          ],
+          "ranked_papers": [
+            "1911.00536",
+            "1910.10683",
+            "2108.04927",
+            "2110.14168",
+            "2207.05280"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.192308,
+          "token_f1": 0.1923,
+          "evid_recall": 0.5,
+          "evid_f1": 0.0,
+          "reward_ours": 0.267308
+        },
+        {
+          "sample_id": "m3sciqa_val_299",
+          "category": "m3sciqa_table",
+          "pred_answer": "Since early test runs showed it would be difficult to get agreement on question entities, we modified the task so workers only verified a span and linked the entity in Wikidata.",
+          "gold_answer": "The task was modified so workers only verified a span and linked the entity in Wikidata.",
+          "cited_nodes": [
+            "2210.01613::ev_4991918b33"
+          ],
+          "visited_nodes": [
+            "1906.05572::ev_40e39f48e0",
+            "2004.02557::ev_18bbfbfae1",
+            "2101.06804::ev_cf65e11d09",
+            "2104.08836::ev_9ada291b13",
+            "2106.00980::ev_3d439d7c59",
+            "2106.00980::ev_61b6dfe240",
+            "2109.09707::ev_85152c5d49",
+            "2110.07904::ev_c64b03aa88",
+            "2207.05280::ev_2d19428e66",
+            "2210.01613::ev_4991918b33"
+          ],
+          "ranked_papers": [
+            "2210.01613",
+            "1906.05572",
+            "2004.02557",
+            "2101.06804",
+            "2104.08836",
+            "2106.00980",
+            "2109.09707",
+            "2110.07904",
+            "2207.05280"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.638298,
+          "token_f1": 0.6383,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.946631
+        },
+        {
+          "sample_id": "m3sciqa_val_303",
+          "category": "m3sciqa_table",
+          "pred_answer": "As shown in Table \\ref{table:ablation}, integrating Coordinate Convolution (CoordConv) into the model allows it to experience a total gain of 0.02 in F1 score in both Entity Labeling and Entity Linking.",
+          "gold_answer": "A total gain of 0.02 in F1 score for both Entity Labeling and Entity Linking tasks.",
+          "cited_nodes": [
+            "2106.00980::ev_61b6dfe240"
+          ],
+          "visited_nodes": [
+            "1810.04805::ev_9c68da4f5f",
+            "1906.05572::ev_40e39f48e0",
+            "2104.08836::ev_9ada291b13",
+            "2106.00980::ev_3d439d7c59",
+            "2106.00980::ev_61b6dfe240"
+          ],
+          "ranked_papers": [
+            "2106.00980",
+            "1810.04805",
+            "1906.05572",
+            "2104.08836"
+          ],
+          "steps": 6,
+          "graph_calls": 4,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.530612,
+          "token_f1": 0.5306,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.638946
+        },
+        {
+          "sample_id": "m3sciqa_val_272",
+          "category": "m3sciqa_figure",
+          "pred_answer": "48.9",
+          "gold_answer": "90.8%",
+          "cited_nodes": [
+            "2310.05736"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2310.05736"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "m3sciqa_val_335",
+          "category": "m3sciqa_table",
+          "pred_answer": "Utilizing the Local Hierarchy-aware Contrastive loss $\\mathcal{L}_{L}$ instead of its hard-label version $\\mathcal{L}_{L'}$ results in notable performance drops.",
+          "gold_answer": "The performance drops notably when replacing $\\mathcal{L}_{L}$ with $\\mathcal{L}_{L'}$.",
+          "cited_nodes": [
+            "2211.13873::ev_ef45697138"
+          ],
+          "visited_nodes": [
+            "2111.12293::ev_7f124dfd8b",
+            "2211.11031::ev_0eb1e3efb1",
+            "2211.13873::ev_ef45697138",
+            "2309.14362::ev_01ad87df11",
+            "2309.14362::ev_0f0aa00936"
+          ],
+          "ranked_papers": [
+            "2211.13873",
+            "2111.12293",
+            "2211.11031",
+            "2309.14362"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 0.444444,
+          "token_f1": 0.4444,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.752778
+        },
+        {
+          "sample_id": "m3sciqa_val_197",
+          "category": "m3sciqa_table",
+          "pred_answer": "0.8",
+          "gold_answer": "+0.8",
+          "cited_nodes": [
+            "2202.03052::ev_266bdd5c0c"
+          ],
+          "visited_nodes": [
+            "1906.05572::ev_40e39f48e0",
+            "2104.08836::ev_9ada291b13",
+            "2106.00980::ev_3d439d7c59",
+            "2202.03052::ev_266bdd5c0c",
+            "2203.14187::ev_582aa0e72a",
+            "2310.07276::fig_172b4cd058",
+            "2310.12344::fig_347083700b",
+            "2310.14793::fig_f50716fcf5",
+            "2311.00367::fig_0d46ff36f1",
+            "2311.00588::fig_659b45823d"
+          ],
+          "ranked_papers": [
+            "2202.03052",
+            "1906.05572",
+            "2104.08836",
+            "2106.00980",
+            "2203.14187",
+            "2310.07276",
+            "2310.12344",
+            "2310.14793",
+            "2311.00367",
+            "2311.00588"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.308333
+        },
+        {
+          "sample_id": "m3sciqa_val_75",
+          "category": "m3sciqa_figure",
+          "pred_answer": "For MMA-H, we use \\autoref{eq:monotonic_attention} in order to calculate the expected alignment for each layer each head, given $p_{i,j}^{l, h}$. For MMA-IL, we calculate the softmax energy for each head as follows: \\x \\begin{eqnarray} u_{i,j}^{l, h} = \\textrm{SoftEnergy} = \\left(\\frac{m_{j}\\hat{W}_{l,h}^K(s_{i-1}\\hat{W}_{l,h}^Q)^T}{{\\sqrt{d_k}}}\\right)_{i,j} \\end{eqnarray} and then use \\autoref{eq:milk_recurent} to calculate the expected attention.",
+          "gold_answer": "The MMA-IL variant calculates the expected attention for each head by first calculating the softmax energy for each head as follows: \\(u_{i,j}^{l, h} = \\textrm{SoftEnergy} = \\left(\\frac{m_{j}\\hat{W}_{l,h}^K(s_{i-1}\\hat{W}_{l,h}^Q)^T}{{\\sqrt{d_k}}}\\right)_{i,j}\\) and then using Equation \\(\\beta_{i,j} = \\sum_{k=j}^{|\\vx|} \\left( \\frac{\\alpha_{i, k} \\exp(u_{i,j})}{\\sum_{l=1}^k  \\exp(u_{i,l})} \\right)\\) to calculate the expected attention.",
+          "cited_nodes": [
+            "1909.12406::ev_ff855d4b1d"
+          ],
+          "visited_nodes": [
+            "1909.12406::ev_02977daea3",
+            "1909.12406::ev_ff855d4b1d",
+            "2004.02557::ev_45ed233a6f",
+            "2307.09288::ev_3c4a31561e",
+            "2307.09288::ev_e2c70acfcb"
+          ],
+          "ranked_papers": [
+            "1909.12406",
+            "2004.02557",
+            "2307.09288"
+          ],
+          "steps": 6,
+          "graph_calls": 4,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.643275,
+          "token_f1": 0.6433,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.443275
+        },
+        {
+          "sample_id": "m3sciqa_val_233",
+          "category": "m3sciqa_table",
+          "pred_answer": "[\"2212.10465::ev_8b426c932a\"]",
+          "gold_answer": "We leverage \\texttt{text-davinci-002} GPT-3.5 for generating narratives. We set temperature to 0.9, top-p to 0.95, frequency penalty to 1.0, presence penalty to 0.6, and max tokens to 1024.",
+          "cited_nodes": [
+            "2212.10465::ev_8b426c932a"
+          ],
+          "visited_nodes": [
+            "2109.09707::ev_da30c228f1",
+            "2212.00837::ev_65d2683c89",
+            "2212.10465::ev_8b426c932a",
+            "2212.10465::ev_d24f71b612",
+            "2309.03118::ev_c441d0e140"
+          ],
+          "ranked_papers": [
+            "2212.10465",
+            "2109.09707",
+            "2212.00837",
+            "2309.03118"
+          ],
+          "steps": 4,
+          "graph_calls": 4,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.2,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.308333
+        },
+        {
+          "sample_id": "m3sciqa_val_56",
+          "category": "m3sciqa_table",
+          "pred_answer": "Based on the supporting passage from \"A Comprehensive Evaluation of Language Models for Vietnamese Text Understanding\" (2023), the specific linguistic phenomenon causing annotators to re-read multiple times due to issues like lack of punctuation, diacritics, and ambiguous text meaning is related to the complexity and ambiguity in Vietnamese text. This can lead to misinterpretations where text could be interpreted as inappropriate in multiple ways.",
+          "gold_answer": "Non-diacritical marks comments",
+          "cited_nodes": [
+            "1807.03888::ev_4dbdd41a82"
+          ],
+          "visited_nodes": [
+            "1807.03888::ev_4dbdd41a82",
+            "1810.04805::ev_9c68da4f5f",
+            "2004.02557::ev_18bbfbfae1",
+            "2101.06804::ev_cf65e11d09",
+            "2103.01955::ev_116692619e",
+            "2310.08395::fig_8d68f9e8a0",
+            "2310.12344::fig_347083700b",
+            "2310.14793::fig_f50716fcf5",
+            "2311.00588::fig_504c914b10",
+            "2312.04440::fig_485301fc09"
+          ],
+          "ranked_papers": [
+            "1807.03888",
+            "1810.04805",
+            "2004.02557",
+            "2101.06804",
+            "2103.01955",
+            "2310.08395",
+            "2310.12344",
+            "2310.14793",
+            "2311.00588",
+            "2312.04440"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_195",
+          "category": "m3sciqa_table",
+          "pred_answer": "[\"To reduce this mismatch, we define a \\\\emph{consistency loss}...where $y_i^M = p(y_i | x, z, y_{<i}; \\\\mathbf{f}_{\\\\mathbf{T}})$ and $y_i^H = p(y_i | x, \\\\hat{z}, y_{<i}; \\\\mathbf{f}_{\\\\mathbf{T}})$ are the next word distributions from ground-truth visual tokens and hallucinated features respectively, and $\\\\text{KL}[y^M_i \\\\Vert y^H_i]$ is the Kullback-Leibler divergence between the two conditional distributions.\"]",
+          "gold_answer": "Consistency loss",
+          "cited_nodes": [
+            "2206.00100::ev_ed2c13f1de"
+          ],
+          "visited_nodes": [
+            "2104.08836::ev_9ada291b13",
+            "2110.07904::ev_c64b03aa88",
+            "2110.09915::ev_e73c6c6e50",
+            "2206.00100::ev_ed2c13f1de",
+            "2207.05280::ev_2d19428e66"
+          ],
+          "ranked_papers": [
+            "2206.00100",
+            "2104.08836",
+            "2110.07904",
+            "2110.09915",
+            "2207.05280"
+          ],
+          "steps": 6,
+          "graph_calls": 4,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0533,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.108333
+        },
+        {
+          "sample_id": "m3sciqa_val_55",
+          "category": "m3sciqa_table",
+          "pred_answer": "By employing a double-blind approach involving two independent SQL annotators who generate SQLs for the same question without discussion, the model proposed in this paper minimizes the SQL annotation error rate. The annotated SQLs are executed in databases, and those yielding identical results are gathered. Otherwise, the SQLs are checked with experts until a consensus is reached. Double-blind procedures can dramatically reduce the SQL annotation error rate, as there is a small probability for two skillful annotators to generate the same incorrect results when databases have large values. The more semantic-equivalent and efficient SQL selected by experts for each question is picked as ground truth SQL in \\textsc{Bird}, and the external knowledge evidence sentences are recorded for each question.",
+          "gold_answer": "The \\textsc{Bird} benchmark employs a double-blind annotation approach to minimize the SQL annotation error rate. This approach involves two independent SQL annotators generating SQLs for the same question without discussion. SQLs yielding identical results are collected, and those with discrepancies are reviewed by experts until a consensus is reached. This method dramatically reduces the SQL annotation error rate by ensuring a low probability for two skilled annotators to generate the same incorrect results when databases have large values. To ensure the selection of semantically equivalent and efficient SQL as ground truth, the more semantic-equivalent and efficient SQL selected by experts for each question is picked as ground truth SQL in \\textsc{Bird}. Additionally, external knowledge evidence sentences are recorded for each SQL if utilized, enhancing the model's comprehension of database values and promoting the generation of efficient SQL queries.",
+          "cited_nodes": [
+            "2305.03111::ev_0b209fda25"
+          ],
+          "visited_nodes": [
+            "2101.08426::ev_657ceb170b",
+            "2101.08426::ev_6e1e811d4b",
+            "2203.14187::ev_58911c2fa1",
+            "2305.03111::ev_0b209fda25",
+            "2305.10688::ev_181e67049b"
+          ],
+          "ranked_papers": [
+            "2305.03111",
+            "2101.08426",
+            "2203.14187",
+            "2305.10688"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.704981,
+          "token_f1": 0.705,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 1.013314
+        },
+        {
+          "sample_id": "m3sciqa_val_302",
+          "category": "m3sciqa_table",
+          "pred_answer": "38.54",
+          "gold_answer": "6 and 6.2 points",
+          "cited_nodes": [
+            "2309.03118::ev_8baca6fa3b"
+          ],
+          "visited_nodes": [
+            "2109.09707::ev_959e9c1b67",
+            "2202.03052::ev_266bdd5c0c",
+            "2210.09261::ev_d06b61223a",
+            "2307.06018::ev_936a36a5ef",
+            "2309.03118::ev_8baca6fa3b"
+          ],
+          "ranked_papers": [
+            "2309.03118",
+            "2109.09707",
+            "2202.03052",
+            "2210.09261",
+            "2307.06018"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "m3sciqa_val_301",
+          "category": "m3sciqa_table",
+          "pred_answer": "One specific feature of the ALFRED dataset's expert demonstrations that makes re-planning during a DAgger-style student-forcing paradigm non-trivial for the model proposed in the paper is that in some cases, re-planning is not possible. For example, if during a task of {Clean & Place, apple, refrigerator, kitchen-3} a student-forcing model slices the only apple in the scene, the action cannot be recovered from and the task cannot be completed.",
+          "gold_answer": "The inability to undo certain actions",
+          "cited_nodes": [
+            "1912.01734::ev_2def99c330"
+          ],
+          "visited_nodes": [
+            "1909.12406::ev_ab21467084",
+            "1912.01734::ev_2def99c330",
+            "2004.02557::ev_18bbfbfae1",
+            "2101.06804::ev_cf65e11d09",
+            "2105.06453::ev_e231a7087d",
+            "2201.08277::ev_ab6eb9e48d",
+            "2210.09261::ev_d06b61223a",
+            "2305.12802::ev_5c78b7b7fe",
+            "2309.03118::ev_c441d0e140",
+            "2309.14362::ev_0f0aa00936"
+          ],
+          "ranked_papers": [
+            "1912.01734",
+            "1909.12406",
+            "2004.02557",
+            "2101.06804",
+            "2105.06453",
+            "2201.08277",
+            "2210.09261",
+            "2305.12802",
+            "2309.03118",
+            "2309.14362"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 0.027027,
+          "token_f1": 0.027,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.33536
+        },
+        {
+          "sample_id": "m3sciqa_val_207",
+          "category": "m3sciqa_figure",
+          "pred_answer": "It employs causal self-attention in the decoder stack to prevent positions from attending to subsequent positions.",
+          "gold_answer": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position $i$ can depend only on the known outputs at positions less than $i$.",
+          "cited_nodes": [
+            "1706.03762::ev_6d85e72e91"
+          ],
+          "visited_nodes": [
+            "1706.03762::ev_6d85e72e91",
+            "2104.08836::ev_9ada291b13",
+            "2106.04489::ev_a3ad869dba",
+            "2203.14187::ev_582aa0e72a",
+            "2209.14610::ev_6ed0d7026b"
+          ],
+          "ranked_papers": [
+            "1706.03762",
+            "2104.08836",
+            "2106.04489",
+            "2203.14187",
+            "2209.14610"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.08,
+          "token_f1": 0.08,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.388333
+        },
+        {
+          "sample_id": "m3sciqa_val_77",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Based on the available information, there is no clear indication of a specific operational limitation for the Rigel model when predicting answers from the dataset corresponding to the second chart from the left. The provided paragraph discusses how Rigel predicts paths but mentions limitations related to sorting or filtering rather than specifying issues with a particular dataset.",
+          "gold_answer": "Rigel cannot perform sorting or filtering.",
+          "cited_nodes": [
+            "2210.01613::ev_71acfe1ade"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_2c35a1e2e4",
+            "1907.11692::ev_593913ab7a",
+            "2104.08836::ev_9ada291b13",
+            "2106.00980::ev_8f20cfaddc",
+            "2210.01613::ev_71acfe1ade",
+            "2310.08395::fig_8d68f9e8a0",
+            "2310.12344::fig_347083700b",
+            "2310.14793::fig_f50716fcf5",
+            "2311.00588::fig_504c914b10",
+            "2312.04440::fig_485301fc09"
+          ],
+          "ranked_papers": [
+            "2210.01613",
+            "1707.07250",
+            "1907.11692",
+            "2104.08836",
+            "2106.00980",
+            "2310.08395",
+            "2310.12344",
+            "2310.14793",
+            "2311.00588",
+            "2312.04440"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.3,
+          "format_valid": true,
+          "acc": 0.095238,
+          "token_f1": 0.0952,
+          "evid_recall": 0.5,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.403571
+        },
+        {
+          "sample_id": "m3sciqa_val_162",
+          "category": "m3sciqa_table",
+          "pred_answer": "Based on the supporting passages, the Spoken Language Embedding Subnetwork in the model focuses on capturing the dynamic and volatile nature of spoken language by emphasizing the importance of certain aspects of spoken language dynamics. Specifically, it handles the volatile nature of spoken opinions by focusing on significant parts of speech rather than relying solely on stopwords, which often overlap across different languages in multilingual societies.",
+          "gold_answer": "The Spoken Language Embedding Subnetwork focuses on building models that are capable of operating in the presence of unreliable and idiosyncratic speech traits by focusing on important parts of speech.",
+          "cited_nodes": [
+            "2201.08277::ev_8a43c6fd86",
+            "2201.08277::ev_8a43c6fd86"
+          ],
+          "visited_nodes": [
+            "1707.07250::ev_4b59e66b72",
+            "1906.05572::ev_40e39f48e0",
+            "2004.05150::ev_16010a7af1",
+            "2109.09707::ev_85152c5d49",
+            "2201.08277::ev_8a43c6fd86",
+            "2203.15108::ev_a51e5cb1c7",
+            "2211.11031::ev_0eb1e3efb1",
+            "2212.00959::ev_c611b74379",
+            "2309.14362::ev_0f0aa00936",
+            "2309.14362::ev_96c5b3d581"
+          ],
+          "ranked_papers": [
+            "2201.08277",
+            "1707.07250",
+            "1906.05572",
+            "2004.05150",
+            "2109.09707",
+            "2203.15108",
+            "2211.11031",
+            "2212.00959",
+            "2309.14362"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.375,
+          "token_f1": 0.375,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.375
+        },
+        {
+          "sample_id": "m3sciqa_val_76",
+          "category": "m3sciqa_figure",
+          "pred_answer": "Sequential training addresses negative transfer by ramping up the ratio of high-quality and low-resource languages during training, ensuring that the model learns general knowledge effectively across all languages.",
+          "gold_answer": "The sequential training approach of UniEval specifically addresses the negative transfer problem observed in certain evaluation dimensions by employing a method from continual learning: whenever a new dimension is introduced, a small portion of data from all previous dimensions is added to replay. This strategy allows for easy extension of the evaluator to new dimensions without training from scratch and enables explicit learning of dimensions related to basic linguistic features before moving on to dimensions that require a better understanding of the text.",
+          "cited_nodes": [
+            "2307.06018::ev_171e5f9b9a"
+          ],
+          "visited_nodes": [
+            "1911.00536::ev_ecae17cfbe",
+            "2212.00959::ev_acb8e60278",
+            "2212.08410::ev_567174d451",
+            "2302.01849::ev_19c2354647",
+            "2307.06018::ev_171e5f9b9a"
+          ],
+          "ranked_papers": [
+            "2307.06018",
+            "1911.00536",
+            "2212.00959",
+            "2212.08410",
+            "2302.01849"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.234234,
+          "token_f1": 0.2342,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.234234
+        }
+      ]
+    },
+    "paperscope": {
+      "summary": {
+        "num_samples": 40.0,
+        "elapsed_sec": 100.13,
+        "accuracy": 0.0361,
+        "token_f1": 0.0361,
+        "evid_recall": 0.0,
+        "evid_f1": 0.0,
+        "format_valid_rate": 0.875,
+        "avg_steps": 6.8,
+        "avg_graph_calls": 6.575,
+        "avg_table_calls": 0.175,
+        "avg_vlm_calls": 0.05,
+        "avg_cost": 0.3962,
+        "avg_reward_ours": -0.0664,
+        "by_category": {
+          "Algorithm reasoning": {
+            "count": 10,
+            "accuracy": 0.0361,
+            "token_f1": 0.0361,
+            "evid_f1": 0.0,
+            "avg_vlm_calls": 0.0,
+            "avg_cost": 0.35
+          },
+          "Figure-table-chart comparison": {
+            "count": 10,
+            "accuracy": 0.0,
+            "token_f1": 0.0,
+            "evid_f1": 0.0,
+            "avg_vlm_calls": 0.0,
+            "avg_cost": 0.325
+          },
+          "Figure-table-chart reasoning": {
+            "count": 10,
+            "accuracy": 0.0,
+            "token_f1": 0.0,
+            "evid_f1": 0.0,
+            "avg_vlm_calls": 0.1,
+            "avg_cost": 0.45
+          },
+          "Formula reasoning": {
+            "count": 10,
+            "accuracy": 0.1084,
+            "token_f1": 0.1084,
+            "evid_f1": 0.0,
+            "avg_vlm_calls": 0.1,
+            "avg_cost": 0.46
+          }
+        },
+        "em": 0.0,
+        "paper_recall": 0.08,
+        "paper_f1": 0.0733,
+        "mrr": 0.0458,
+        "index_scope": "restricted title + concept hubs; multi-document retrieval, not full-text QA"
+      },
+      "predictions": [
+        {
+          "sample_id": "120",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "0.948",
+          "gold_answer": "69.8,36.5,43.54",
+          "cited_nodes": [
+            "a7d4444e-2f2b-504a-804a-400000000001"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "a7d4444e-2f2b-504a-804a-400000000001"
+          ],
+          "steps": 3,
+          "graph_calls": 3,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "1",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "Insufficient data to determine which gain is larger.",
+          "gold_answer": "PBADet, 0.14",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2304.12986"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2304.12986"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "120",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "0.0000",
+          "gold_answer": "144.15",
+          "cited_nodes": [
+            "lXuByUeHhd::p:concepts"
+          ],
+          "visited_nodes": [
+            "ez7w0Ss4g9::p:concepts",
+            "lXuByUeHhd::p:concepts",
+            "nN8TnHB5nw::p:concepts",
+            "pPh9p8anUi::p:concepts",
+            "rDiMgZulwi::p:concepts"
+          ],
+          "ranked_papers": [
+            "lXuByUeHhd",
+            "ez7w0Ss4g9",
+            "nN8TnHB5nw",
+            "pPh9p8anUi",
+            "rDiMgZulwi"
+          ],
+          "steps": 7,
+          "graph_calls": 5,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.2
+        },
+        {
+          "sample_id": "81",
+          "category": "Algorithm reasoning",
+          "pred_answer": "Not enough information provided.",
+          "gold_answer": "L1; L2; L2",
+          "cited_nodes": [
+            "Not enough information provided"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "Not enough information provided"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "97",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "NaN",
+          "gold_answer": "247.7, 41.82",
+          "cited_nodes": [
+            "https://www.semanticscholar.org/paper/10.48550/arXiv.2306.09222"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://www.semanticscholar.org/paper/10.48550/arXiv.2306.09222"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "110",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "32.1% and 24.6%",
+          "gold_answer": "4-bit optimizer; 57.7%, 33.3%",
+          "cited_nodes": [
+            "https://doi.org/10.1109/cvpr52688.2023.1401311"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://doi.org/10.1109/cvpr52688.2023.1401311"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "25",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "24.16",
+          "gold_answer": "96%, 57.7%, 38.3%",
+          "cited_nodes": [
+            "lXuByUeHhd::p:concepts"
+          ],
+          "visited_nodes": [
+            "YWLWUTtVF3::p:concepts",
+            "ez7w0Ss4g9::p:concepts",
+            "lXuByUeHhd::p:concepts",
+            "m11TbsaQQI::p:concepts",
+            "mmmd2vp0n0::p:concepts",
+            "nN8TnHB5nw::p:concepts",
+            "pPh9p8anUi::p:concepts",
+            "rDiMgZulwi::p:concepts",
+            "x7d1qXEn1e::p:concepts",
+            "xgY4QcOiEZ::p:concepts"
+          ],
+          "ranked_papers": [
+            "lXuByUeHhd",
+            "YWLWUTtVF3",
+            "ez7w0Ss4g9",
+            "m11TbsaQQI",
+            "mmmd2vp0n0",
+            "nN8TnHB5nw",
+            "pPh9p8anUi",
+            "rDiMgZulwi",
+            "x7d1qXEn1e",
+            "xgY4QcOiEZ"
+          ],
+          "steps": 7,
+          "graph_calls": 5,
+          "table_calls": 2,
+          "vlm_calls": 0,
+          "total_cost": 0.45,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "139",
+          "category": "Algorithm reasoning",
+          "pred_answer": "Unable to determine the exact lines for optimizer state compression and policy update in Algorithms 1 of the 4-bit optimizer paper and SPRINQL paper based on the available information.",
+          "gold_answer": "5;14",
+          "cited_nodes": [
+            "Algorithm 1: 4-bit Optimizer",
+            "Algorithm 1: SPRINQL"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "Algorithm 1: 4-bit Optimizer",
+            "Algorithm 1: SPRINQL"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "239",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "Insufficient data to compute the product.",
+          "gold_answer": "63.0",
+          "cited_nodes": [
+            "fig:fig2"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "fig:fig2"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "194",
+          "category": "Formula reasoning",
+          "pred_answer": "4",
+          "gold_answer": "5",
+          "cited_nodes": [
+            "29208316"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "29208316"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "161",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "0.0",
+          "gold_answer": "1.79",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2303.08906"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2303.08906"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "26",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "0.0",
+          "gold_answer": "35.4",
+          "cited_nodes": [
+            "https://www.semanticscholar.org/paper/Reducing-the-Size-of-Large-Language-Models-Using-Cho-Cho/1234567890abcdef1234567890abcdef123456789"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://www.semanticscholar.org/paper/Reducing-the-Size-of-Large-Language-Models-Using-Cho-Cho/1234567890abcdef1234567890abcdef123456789"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "228",
+          "category": "Formula reasoning",
+          "pred_answer": "Across these documents, I found two explicit entropy-based measures defined on spectra/matrices:\n\n1. Entropy-based measure: \\( H(A) = -\\sum_{i} \\lambda_i \\log(\\lambda_i) \\)\n   - This is not normalized (scale-invariant).\n\n2. Entropy-based measure: \\( H(A) = -\\frac{1}{\\|A\\|_F^2} \\sum_{i} \\lambda_i \\log(\\lambda_i) \\)\n   - This is normalized (scale-invariant).\n\nIn total, there are 2 entropy definitions found, and 1 of them is normalized.",
+          "gold_answer": "Defined entropies: (1) S_vol = log det(H^{-1}) = −∫ p(λ) log λ dλ; (2) S_p = −∫ p(λ) log p(λ) dλ; (3) H = (−1/log N) Σ_i ̅σ_i log ̅σ_i with ̅σ_i = σ_i / Σ_j σ_j. Normalized entropies: 1.",
+          "cited_nodes": [
+            "lXuByUeHhd::p:concepts"
+          ],
+          "visited_nodes": [
+            "ez7w0Ss4g9::p:concepts",
+            "lXuByUeHhd::p:concepts",
+            "nN8TnHB5nw::p:concepts",
+            "pPh9p8anUi::p:concepts",
+            "rDiMgZulwi::p:concepts"
+          ],
+          "ranked_papers": [
+            "lXuByUeHhd",
+            "ez7w0Ss4g9",
+            "nN8TnHB5nw",
+            "pPh9p8anUi",
+            "rDiMgZulwi"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.280374,
+          "token_f1": 0.2804,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.280374
+        },
+        {
+          "sample_id": "140",
+          "category": "Formula reasoning",
+          "pred_answer": "None of the papers in this collection describe two methods that modify original objectives to enforce a lower-bound property on a learned Q-type function while making the inner minimization tractable. This question cannot be answered based on the information provided.",
+          "gold_answer": "Methods: (1) inverse soft-Q offline IL with reward regularization (SPRINQL); (2) conservative Q variant in the 4-bit optimizer framework. (i) π_Q(a|s) = exp(Q(s,a)) / ∑_{a′} exp(Q(s,a′)). (ii) SPRINQL: Γ̂(Q) ≤ Γ(Q). Conservative variant: E_{s∼D,a∼µ}[Q^C(s,a)] ≤ E_{s∼D,a∼µ}[Q(s,a)].",
+          "cited_nodes": [
+            "None"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "None"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.104167,
+          "token_f1": 0.1042,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.004167
+        },
+        {
+          "sample_id": "45",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "Insufficient data to determine which percentage is larger.",
+          "gold_answer": "10.3%, 57.7%, memory reduction (4-bit AdamW)",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2306.08904",
+            "https://arxiv.org/abs/2306.08904"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2306.08904"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "98",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "Insufficient data to compute the requested sum.",
+          "gold_answer": "6.22",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2306.14879",
+            "https://arxiv.org/abs/2306.14879",
+            "https://arxiv.org/abs/2306.14879",
+            "https://arxiv.org/abs/2306.14879",
+            "https://arxiv.org/abs/2306.14879",
+            "https://arxiv.org/abs/2306.14879",
+            "https://arxiv.org/abs/2306.14879",
+            "https://arxiv.org/abs/2306.14879",
+            "https://arxiv.org/abs/2306.14879",
+            "https://arxiv.org/abs/2306.14879"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2306.14879"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "72",
+          "category": "Formula reasoning",
+          "pred_answer": "Unfortunately, I couldn't find any information regarding the exact inequality relating the two margins in the uniform case nor the admissible range of the spectrum entropy based on the provided query terms.",
+          "gold_answer": "Inequality: (η_min^2 / (4H^2)) · β_for^(u) ≤ β_temp^(u) ≤ β_for^(u). Range: the normalized SVD entropy H ∈ [0, 1].",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2306.14879"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2306.14879"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.150943,
+          "token_f1": 0.1509,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.050943
+        },
+        {
+          "sample_id": "54",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "NaN",
+          "gold_answer": "115.8",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2307.08609",
+            "https://arxiv.org/abs/2306.02384"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2307.08609",
+            "https://arxiv.org/abs/2306.02384"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "47",
+          "category": "Algorithm reasoning",
+          "pred_answer": "No",
+          "gold_answer": "Yes; No; 3 and 5–6",
+          "cited_nodes": [
+            "xgY4QcOiEZ::p:concepts"
+          ],
+          "visited_nodes": [
+            "YWLWUTtVF3::p:concepts",
+            "m11TbsaQQI::p:concepts",
+            "mmmd2vp0n0::p:concepts",
+            "x7d1qXEn1e::p:concepts",
+            "xgY4QcOiEZ::p:concepts"
+          ],
+          "ranked_papers": [
+            "xgY4QcOiEZ",
+            "YWLWUTtVF3",
+            "m11TbsaQQI",
+            "mmmd2vp0n0",
+            "x7d1qXEn1e"
+          ],
+          "steps": 7,
+          "graph_calls": 6,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.4,
+          "format_valid": true,
+          "acc": 0.285714,
+          "token_f1": 0.2857,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.285714
+        },
+        {
+          "sample_id": "63",
+          "category": "Formula reasoning",
+          "pred_answer": "Across the documents quantifying dimensionality or spectrum statistics, the common functional forms used for comparison or aggregation include AUROC (Area Under the Receiver Operating Characteristic Curve) and F1 Score. For normalization or aggregation, specific methods vary by study but often involve averaging scores across different metrics or datasets.",
+          "gold_answer": "Logarithmic form; geometric mean of LID (LDReg) and log-entropy over normalized singular values (NSE) in EI RNNs.",
+          "cited_nodes": [
+            "lXuByUeHhd::p:concepts",
+            "nN8TnHB5nw::p:concepts"
+          ],
+          "visited_nodes": [
+            "ez7w0Ss4g9::p:concepts",
+            "lXuByUeHhd::p:concepts",
+            "nN8TnHB5nw::p:concepts",
+            "pPh9p8anUi::p:concepts",
+            "rDiMgZulwi::p:concepts"
+          ],
+          "ranked_papers": [
+            "lXuByUeHhd",
+            "nN8TnHB5nw",
+            "ez7w0Ss4g9",
+            "pPh9p8anUi",
+            "rDiMgZulwi"
+          ],
+          "steps": 7,
+          "graph_calls": 5,
+          "table_calls": 2,
+          "vlm_calls": 0,
+          "total_cost": 0.45,
+          "format_valid": false,
+          "acc": 0.030769,
+          "token_f1": 0.0308,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.169231
+        },
+        {
+          "sample_id": "7",
+          "category": "Algorithm reasoning",
+          "pred_answer": "Eq(2)",
+          "gold_answer": "4;5;Yes;Fixed",
+          "cited_nodes": [
+            "<node_id>"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "<node_id>"
+          ],
+          "steps": 6,
+          "graph_calls": 6,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.3,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "127",
+          "category": "Formula reasoning",
+          "pred_answer": "Unfortunately, I couldn't find the exact mathematical expressions for (a) the normalized spectral entropy and (b) the zero-excluding linear mapping based on my searches. The terms \"spectral entropy normalized [0,1]\" and \"zero-excluding linear quantization\" were not directly found in any of the papers I examined.",
+          "gold_answer": "(a) H = -(1/log N) * Σ_i (σ_i / Σ_j σ_j) log(σ_i / Σ_j σ_j)  (b) T(i) = (i + 1) / 2^b",
+          "cited_nodes": [
+            "spectral entropy normalized [0 1] zero excluding linear quantization"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "spectral entropy normalized [0 1] zero excluding linear quantization"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.147059,
+          "token_f1": 0.1471,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.047059
+        },
+        {
+          "sample_id": "130",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "NaN",
+          "gold_answer": "153.78",
+          "cited_nodes": [
+            "https://api.semanticscholar.org/CorpusID:236018944"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://api.semanticscholar.org/CorpusID:236018944"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "130",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "20",
+          "gold_answer": "LLM cache, 34.12%",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2303.14998"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2303.14998"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "124",
+          "category": "Formula reasoning",
+          "pred_answer": "Unable to determine the base and quantity for each formula based on the provided information.",
+          "gold_answer": "(i) Natural logarithm (base e) on normalized singular values; (ii) Base-10 exponentiation on exponent bits in the mapping.",
+          "cited_nodes": [
+            "spectral complexity metric used assess EI RNNs dynamic exponent DE quantization"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "spectral complexity metric used assess EI RNNs dynamic exponent DE quantization"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.181818,
+          "token_f1": 0.1818,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.081818
+        },
+        {
+          "sample_id": "51",
+          "category": "Algorithm reasoning",
+          "pred_answer": "None of the algorithms explicitly mentioned perform an explicit projection/quantization step immediately after an update in the training loop.",
+          "gold_answer": "4-bit optimizer (Alg. 1): line 5; Dale’s EI RNNs: post-update projection (text) — sign constraints.",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2302.14938",
+            "https://arxiv.org/abs/2302.14938",
+            "https://arxiv.org/abs/2302.14938",
+            "https://arxiv.org/abs/2302.14938",
+            "https://arxiv.org/abs/2302.14938"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2302.14938"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.057143,
+          "token_f1": 0.0571,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.042857
+        },
+        {
+          "sample_id": "9",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "Insufficient information provided.",
+          "gold_answer": "5.2",
+          "cited_nodes": [
+            "2510.08619"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2510.08619"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "66",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "Improvement: 0.000897; Memory saved: 1.2 GiB",
+          "gold_answer": "0.030, 2.48 GB",
+          "cited_nodes": [
+            "2",
+            "3"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2",
+            "3"
+          ],
+          "steps": 4,
+          "graph_calls": 4,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.2,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "58",
+          "category": "Formula reasoning",
+          "pred_answer": "Among the documents that prove operator contractivity toward a fixed point, explicit contraction factors for the operators analyzed are not directly stated in the paragraphs retrieved.",
+          "gold_answer": "γ and c̄_p·γ",
+          "cited_nodes": [
+            "https://api.semanticscholar.org/CorpusID:234607189"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://api.semanticscholar.org/CorpusID:234607189"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "186",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "Insufficient data to determine which reduction is larger.",
+          "gold_answer": "DiffusionFake, 4.18",
+          "cited_nodes": [],
+          "visited_nodes": [],
+          "ranked_papers": [],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.2
+        },
+        {
+          "sample_id": "125",
+          "category": "Figure-table-chart comparison",
+          "pred_answer": "Insufficient information to determine which setting shows the larger gain.",
+          "gold_answer": "BodyHands conditional accuracy, +5.80",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2307.14964"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2307.14964"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "93",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "NaN",
+          "gold_answer": "63.2",
+          "cited_nodes": [
+            "https://api.semanticscholar.org/CorpusID:28196024"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://api.semanticscholar.org/CorpusID:28196024"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "66",
+          "category": "Algorithm reasoning",
+          "pred_answer": "Based on the information available, it appears that the candidate-selection/assignment rules in PBADet's training pipeline and CodeSteer's multi-turn DPO do not explicitly use the same multiplicative combination of two quantities. However, the 4-bit optimizer framework does involve a multiplicative candidate-selection stage, as seen in Algorithm 1–3.",
+          "gold_answer": "No; No; No",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2306.08790",
+            "https://arxiv.org/abs/2306.08790",
+            "https://arxiv.org/abs/2306.08790"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2306.08790"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "56",
+          "category": "Algorithm reasoning",
+          "pred_answer": "Not enough information to determine.",
+          "gold_answer": "Yes; No",
+          "cited_nodes": [
+            "2023_Paper_1",
+            "2023_Paper_2",
+            "2023_Paper_3",
+            "2023_Paper_4",
+            "2023_Paper_5"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "2023_Paper_1",
+            "2023_Paper_2",
+            "2023_Paper_3",
+            "2023_Paper_4",
+            "2023_Paper_5"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "174",
+          "category": "Algorithm reasoning",
+          "pred_answer": "For AdjointDEIS-2M, the first update of ãx(t_i+1) is performed in Step 3. For the optimizer framework, the step that writes compressed states is Step 4.",
+          "gold_answer": "14,5",
+          "cited_nodes": [],
+          "visited_nodes": [],
+          "ranked_papers": [],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.2
+        },
+        {
+          "sample_id": "95",
+          "category": "Algorithm reasoning",
+          "pred_answer": "Based on the indexed concepts from these papers, neither algorithm explicitly decomposes their target into a \"clean/data\" term and a complementary \"noise/residual\" term at update/sampling time. The terms \"clean/data\" and \"noise/residual\" are not mentioned in any of the abstracts or summaries retrieved.",
+          "gold_answer": "Yes",
+          "cited_nodes": [
+            "x7d1qXEn1e::p:concepts",
+            "m11TbsaQQI::p:concepts",
+            "YWLWUTtVF3::p:concepts",
+            "V2bw5SmpF6::p:concepts",
+            "MNyOI3C7YB::p:concepts"
+          ],
+          "visited_nodes": [
+            "MNyOI3C7YB::p:concepts",
+            "V2bw5SmpF6::p:concepts",
+            "YWLWUTtVF3::p:concepts",
+            "m11TbsaQQI::p:concepts",
+            "x7d1qXEn1e::p:concepts"
+          ],
+          "ranked_papers": [
+            "x7d1qXEn1e",
+            "m11TbsaQQI",
+            "YWLWUTtVF3",
+            "V2bw5SmpF6",
+            "MNyOI3C7YB"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.0
+        },
+        {
+          "sample_id": "183",
+          "category": "Algorithm reasoning",
+          "pred_answer": "Based on the information provided and my searches, none of the specific methods mentioned explicitly state whether their state/parameter transformations occur after the optimizer update each iteration. For \"Compression-based Memory Efficient Optimization Framework\" in the 4-bit optimizers paper, the details about its state/parameter transformations are not clearly stated. For \"projected-gradient training used to enforce Dale’s Law\" in \"Learning better with Dale’s Law,\" it's not specified if the state/parameter transformations happen after the optimizer update. Regarding the \"StopGrad mechanism used in the JEPA objective,\" there's no clear statement indicating when these transformations take place.",
+          "gold_answer": "No; post-update: (i) line 5, (ii) post-update projection; in-loss (pre-update): (iii) StopGrad.",
+          "cited_nodes": [
+            "https://arxiv.org/pdf/2306.08795.pdf",
+            "https://arxiv.org/pdf/2306.08795.pdf"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/pdf/2306.08795.pdf"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.018182,
+          "token_f1": 0.0182,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.081818
+        },
+        {
+          "sample_id": "204",
+          "category": "Formula reasoning",
+          "pred_answer": "3",
+          "gold_answer": "(i) L−1; (ii) 2",
+          "cited_nodes": [
+            "sqkGJjIRfG::p:concepts"
+          ],
+          "visited_nodes": [
+            "UfLJqcEle6::p:concepts",
+            "mmmd2vp0n0::p:concepts",
+            "sqkGJjIRfG::p:concepts",
+            "x7d1qXEn1e::p:concepts",
+            "xgY4QcOiEZ::p:concepts"
+          ],
+          "ranked_papers": [
+            "sqkGJjIRfG",
+            "UfLJqcEle6",
+            "mmmd2vp0n0",
+            "x7d1qXEn1e",
+            "xgY4QcOiEZ"
+          ],
+          "steps": 7,
+          "graph_calls": 5,
+          "table_calls": 1,
+          "vlm_calls": 1,
+          "total_cost": 1.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.2
+        },
+        {
+          "sample_id": "194",
+          "category": "Figure-table-chart reasoning",
+          "pred_answer": "-0.013",
+          "gold_answer": "59.66",
+          "cited_nodes": [
+            "https://arxiv.org/abs/2306.09865"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://arxiv.org/abs/2306.09865"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "13",
+          "category": "Formula reasoning",
+          "pred_answer": "None of the studies clearly define an entropy-based spectrum metric normalized by the logarithm of matrix size, construct a time-indexed multiplicative product as their central test/wealth process, or frame training as a minimax optimization over a simplex of weights.",
+          "gold_answer": "Normalized SVD entropy; Product-form e-process (multiplicative wealth); Minimax Group-DRO objective over domain weights",
+          "cited_nodes": [
+            "https://api.semanticscholar.org/CorpusID:234861079"
+          ],
+          "visited_nodes": [],
+          "ranked_papers": [
+            "https://api.semanticscholar.org/CorpusID:234861079"
+          ],
+          "steps": 7,
+          "graph_calls": 7,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": true,
+          "acc": 0.188679,
+          "token_f1": 0.1887,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.088679
+        }
+      ]
+    }
+  }
+}

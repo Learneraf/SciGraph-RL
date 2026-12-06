@@ -1,0 +1,14 @@
+{
+  "data/processed/sciroute_test_v2.jsonl": "48b14261dd26ca792b338b10b9ee1554409bc459c6d17332867814a7e07e046b",
+  "data/processed/ood_paperscope_graph_v2.json": "503c3aede29b5099b703929b2fd583ae90fb5be9d55a79a537062e6799ce7b8a",
+  "data/processed/ood_paperscope_test_v2.jsonl": "e9fec8fe6421958bb7d126a9ca4bb783c660e10ef8eeddce4aad750ad8ccca60",
+  "data/processed/sciroute_test_dual_visual_v2.jsonl": "8798ad8ad4e797da8658497433e78e1af29e6374311613abaccb9cd2861ef336",
+  "data/processed/sciroute_v2_errata.json": "f4986aa9fb7ec351028c5e28bce2316eaa54afee89d86495f7308dbdbac8842c",
+  "data/processed/sciroute_test_vision_mandatory_v2.jsonl": "0abed3883a909515b45c870131b777d415eacdb449a1ba6d280ffaa4f094b436",
+  "data/processed/sciroute_v2_figures/2504.20595_fig1.png": "9433caedbbf4c93af3dd72cb77b74553068cf3ef1a0e5c5e894984928877170f",
+  "data/processed/sciroute_v2_figures/2504.20595_fig1b.png": "f74842946c2791897d4f63f38b6ef0d8277d681aa191c41f76881e59b78909fb",
+  "data/processed/sciroute_v2_figures/2503.09516_Search-R1_qwen7b-topk.png": "e55f547a77a9ff3e871ee49682b2295a09193a6501acf713dcea39ecda6602f7",
+  "data/processed/sciroute_v2_figures/2503.09516_Search-R1_qwen7b-grpo-group.png": "fac9180c92373fe4183d68dcb7ebf08c10b177ed4a0fa1217d73b6c2209e1ec4",
+  "data/processed/sciroute_v2_figures/2402.18571_validation_rewards.png": "affb34c88fa8dbadc36b7cbf746b1c5435e7adef8ef7fd4feeeacedee84a1503",
+  "data/processed/sciroute_v2_figures/manifest.json": "def02588e93080230a51194549baee7b96e67ac16687da036068fa18dc68cab6"
+}

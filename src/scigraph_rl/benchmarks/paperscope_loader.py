@@ -88,14 +88,15 @@ def evaluate_paperscope(
     pred_papers_list: list[list[str]],
     samples: list[BenchmarkSample],
 ) -> dict[str, float]:
-    """Evaluate PaperScope EM, Token-F1, and Paper-Level Evidence Coverage Recall/F1."""
+    """Evaluate answers and retrieval; the frozen index contains titles/concept hubs only."""
     if not samples:
-        return {"em": 0.0, "token_f1": 0.0, "paper_recall": 0.0, "paper_f1": 0.0}
+        return {"em": 0.0, "token_f1": 0.0, "paper_recall": 0.0, "paper_f1": 0.0, "mrr": 0.0}
 
     em_sum = 0.0
     f1_sum = 0.0
     rec_sum = 0.0
     pf1_sum = 0.0
+    rr_sum = 0.0
     n = len(samples)
 
     for pred_ans, pred_papers, sample in zip(pred_answers, pred_papers_list, samples):
@@ -104,6 +105,7 @@ def evaluate_paperscope(
 
         gold_set = set(sample.gold_papers)
         pred_set = set(pred_papers)
+        rr_sum += next((1.0 / i for i, pid in enumerate(pred_papers, 1) if pid in gold_set), 0.0)
         if gold_set:
             tp = len(gold_set & pred_set)
             rec = tp / len(gold_set)
@@ -119,5 +121,6 @@ def evaluate_paperscope(
         "token_f1": round(f1_sum / n, 4),
         "paper_recall": round(rec_sum / n, 4),
         "paper_f1": round(pf1_sum / n, 4),
+        "mrr": round(rr_sum / n, 4),
         "num_samples": float(n),
     }

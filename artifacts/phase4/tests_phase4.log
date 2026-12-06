@@ -1,0 +1,30 @@
+test_actual_usage_and_latency_are_thread_local_and_unknown_is_null (tests.test_phase4.TestPhase4Reproducibility) ... ok
+test_cli_routes_all_v2_datasets_and_writes_top_level_provenance (tests.test_phase4.TestPhase4Reproducibility) ... ok
+test_eval_summary_and_provenance (tests.test_phase4.TestPhase4Reproducibility) ... 
+=== Saved evaluation results -> /home/metax/agent/tests/tmpi3cdbz_s/eval.json ===
+sciroute_v2 {"num_samples": 69}
+sciroute_dual_visual_v2 {"num_samples": 19}
+sciroute_vision_mandatory_v2 {"num_samples": 17}
+paperscope_v2 {"num_samples": 40}
+[b1 | m3sciqa] 1/1 (0.0s)
+ok
+test_grpo_parameterization_and_shell_syntax (tests.test_phase4.TestPhase4Reproducibility) ... ok
+test_vlm_usage_latency_and_cache_hits (tests.test_phase4.TestPhase4Reproducibility) ... ok
+test_b1_fulltext_covers_all_types_without_traversal (tests.test_phase4.TestPhase4RetrievalAndMetrics) ... ok
+test_chronological_retrieval_citations_and_failure_exclusion (tests.test_phase4.TestPhase4RetrievalAndMetrics) ... ok
+test_m3_split_metrics_no_denominator_mixing (tests.test_phase4.TestPhase4RetrievalAndMetrics) ... ok
+test_paperscope_graph_only_reads_corpus_and_ignores_annotation_fields (tests.test_phase4.TestPhase4RetrievalAndMetrics) ... ok
+test_all_table_gold_answers_audited_and_errata_complete (tests.test_phase4.TestPhase4ScientificDatasets) ... ok
+test_cross_metric_rejection_in_both_builders (tests.test_phase4.TestPhase4ScientificDatasets) ... ok
+test_dual_visual_unique_conditions_and_figure_table_agreement (tests.test_phase4.TestPhase4ScientificDatasets) ... ok
+test_frozen_files_unchanged (tests.test_phase4.TestPhase4ScientificDatasets) ... ok
+test_macro_parser_nested_def_and_comments (tests.test_phase4.TestPhase4ScientificDatasets) ... ok
+test_main_nlp_macro_expansion_and_composite_conditions (tests.test_phase4.TestPhase4ScientificDatasets) ... ok
+test_vision_gold_verified_from_pixels_and_no_text_leakage (tests.test_phase4.TestPhase4ScientificDatasets) ... ok
+test_compact_real_nine_paper_prompt_and_title_only_not_findings (tests.test_phase4.TestPhase4Survey) ... ok
+test_stage2_completion_budget_is_4096 (tests.test_phase4.TestPhase4Survey) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 9.514s
+
+OK

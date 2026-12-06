@@ -1,0 +1,3175 @@
+{
+  "cost_summary": {
+    "total_steps": 18,
+    "graph_calls": 9,
+    "table_calls": 9,
+    "vlm_calls": 0,
+    "total_cost": 1.35,
+    "verified_cards": 9,
+    "filtered_warnings": 0
+  },
+  "hallucination_warnings": [],
+  "evidence_cards": [
+    {
+      "node_id": "2304.12244::tab:ablatio_ckpt",
+      "node_type": "TABLE",
+      "paper_id": "2304.12244",
+      "title": "Table (tab:ablatio_ckpt)",
+      "caption": "Performance details of different checkpoints.",
+      "mentions": [
+        "As shown in the following Table \\ref{tab:ablatio_ckpt}, we report the model checkpoints performance on different epochs (2."
+      ],
+      "observations": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Performance details different checkpoints",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2304.12244"
+          },
+          "observation": "- 2304.12244::tab:ablatio_ckpt (TABLE, paper=2304.12244, score=10.178295): Table (tab:ablatio_ckpt) Performance details of different checkpoints. | Model | Epoch | Avg. | MMLU | ARC | HellaSwag | TruthfulQA | HumanEval | GSM8k | AlpacaEval | MT-Bench | WizardEval | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | WizardLM-13b | 2.50 | 57.92 | 52.50 | 56.83 | 78.6...\ncolumns=['Model', 'Epoch', 'Avg.', 'MMLU', 'ARC', 'HellaSwag', 'TruthfulQA', 'HumanEval', 'GSM8k', 'AlpacaEval', 'MT-Bench', 'WizardEval']\npreview (first 2 rows):\n       Model  Epoch  Avg.  MMLU   ARC  HellaSwag  TruthfulQA  HumanEval  GSM8k  AlpacaEval  MT-Bench  WizardEval\nWizardLM-13b   2.50 57.92 52.50 56.83      78.63       49.72       22.8  35.81       74.09      6.27        88.2\nWizardLM-13b   2.75 58.24 50.64 58.33      80.25       49.80       23.4  35.66       73.62      6.40        88.5\n- 2304.12244::tab:ablatio (TABLE, paper=2304.12244, score=2.077572): Table (tab:ablatio) WizardLM with different data seed, data size, evol model, and base model size. | Model | Avg. | MMLU | ARC | HellaSwag | TruthfulQA | HumanEval | GSM8k | AlpacaEval | MT-Bench | WizardEval | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | WizardLM-13b | 58.96 | 52.92 | 57.25...\ncolumns=['Model', 'Avg.', 'MMLU', 'ARC', 'HellaSwag', 'TruthfulQA', 'HumanEval', 'GSM8k', 'AlpacaEval', 'MT-Bench', 'WizardEval']\npreview (first 2 rows):\n                       Model  Avg.  MMLU   ARC  HellaSwag  TruthfulQA  HumanEval  GSM8k  AlpacaEval  MT-Bench  WizardEval\n                WizardLM-13b 58.96 52.92 57.25      80.88       50.55       24.0  37.15       75.31      6.35        89.1\nWizardLM-13b (ShareGPT Seed) 61.87 50.92 60.24      81.39       54.56       25.0  31.46       86.32      6.76        99.3\n- 2304.12244::tab:all_models (TABLE, paper=2304.12244, score=1.925366): Table (tab:all_models) Performance comparison of ChatGPT-3.5, open-source baselines, and WizardLM-13b. | Model | Avg. | MMLU | ARC | HellaSwag | TruthfulQA | HumanEval | GSM8k | AlpacaEval | MT-Bench | WizardEval | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | ChatGPT-3.5 | 76.15 | 70.0 | 85....\ncolumns=['Model', 'Avg.', 'MMLU', 'ARC', 'HellaSwag', 'TruthfulQA', 'HumanEval', 'GSM8k', 'AlpacaEval', 'MT-Bench', 'WizardEval']\npreview (first 2 rows):\n      Model  Avg.  MMLU  ARC  HellaSwag  TruthfulQA  HumanEval  GSM8k  AlpacaEval  MT-Bench  WizardEval\nChatGPT-3.5 76.15 70.00 85.2      85.50       47.00       48.1  80.80       89.37      7.94       100.0\n Alpaca-13b 43.44 46.63 51.2      76.31       41.62        9.2   8.35       33.25      4.78        76.6\n- 2304.12244::tab:diff_lablers (TABLE, paper=2304.12244, score=0.0): Table (tab:diff_lablers) Use ChatGPT, GPT-4, human to measure the instruction difficulty. |  | ShareGPT | Alpaca | C1 | C2 | C3 | C4 | | --- | --- | --- | --- | --- | --- | --- | | GPT-3.5 | 4.63 | 3.00 | 5.48 | 6.35 | 6.84 | 7.08 | | GPT-4 | 4.31 | 2.69 | 4.68 | 4.90 | 5.37 | 5.54 | | Human | 4.55 | 3.15 | 5.51 | 5...\ncolumns=['col_0', 'ShareGPT', 'Alpaca', 'C1', 'C2', 'C3', 'C4']\npreview (first 2 rows):\n  col_0  ShareGPT  Alpaca   C1   C2   C3   C4\nGPT-3.5      4.63    3.00 5.48 6.35 6.84 7.08\n  GPT-4      4.31    2.69 4.68 4.90 5.37 5.54",
+          "ok": true,
+          "accessed_nodes": [
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:all_models",
+            "2304.12244::tab:diff_lablers"
+          ],
+          "section": "Held-out paper 2304.12244"
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2304.12244::tab:ablatio_ckpt",
+            "python_code": "a = float(df.loc[df['Model'].astype(str).str.strip() == 'WizardLM-13b', 'Avg.'].dropna().iloc[0])\nb = float(df.loc[df['Model'].astype(str).str.strip() == 'WizardLM-13b', 'WizardEval'].dropna().iloc[0])\nresult = (a, b)"
+          },
+          "observation": "Table [2304.12244::tab:ablatio_ckpt] columns=['Model', 'Epoch', 'Avg.', 'MMLU', 'ARC', 'HellaSwag', 'TruthfulQA', 'HumanEval', 'GSM8k', 'AlpacaEval', 'MT-Bench', 'WizardEval']\nresult: [57.92, 88.2]",
+          "ok": true,
+          "accessed_nodes": [
+            "2304.12244::tab:ablatio_ckpt"
+          ],
+          "section": "Held-out paper 2304.12244"
+        }
+      ],
+      "markdown": "| Model | Epoch | Avg. | MMLU | ARC | HellaSwag | TruthfulQA | HumanEval | GSM8k | AlpacaEval | MT-Bench | WizardEval | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | WizardLM-13b | 2.50 | 57.92 | 52.50 | 56.83 | 78.63 | 49.72 | 22.8 | 35.81 | 74.09 | 6.27 | 88.2 | | WizardLM-13b | 2.75 | 58.24 | 50.64 | 58.33 | 80.25 | 49.80 | 23.4 | 35.66 | 73.62 | 6.40 | 88.5 | | WizardLM-13b | 3.0 | 58.96 | 52.92 | 57.25 | 80.88 | 50.55 | 24.0 | 37.15 | 75.31 | 6.35 | 89.1 | | WizardLM-13b (ShareGPT Seed) | 2.50 | 61.48 | 51.76 | 60.02 | 81.53 | 53.24 | 25.3 | 31.83 | 85.71 | 6.52 | 98.7 | | WizardLM-13b (ShareGPT Seed) | 2.75 | 62.00 | 53.10 | 58.53 | 79.77 | 54.21 | 27.2 | 33.04 | 86.68 | 6.65 | 99.0 | | WizardLM-13b (ShareGPT Seed) | 3.0 | 61.87 | 50.92 | 60.24 | 81.39 | 54.56 | 25.0 | 31.46 | 86.32 | 6.76 | 99.3 | | WizardLM-65b | 2.50 | 68.12 | 60.50 | 63.24 | 84.11 | 50.55 | 35.8 | 66.01 | 86.49 | 7.06 | 95.8 | | WizardLM-65b | 2.75 | 69.89 | 62.84 | 65.51 | 85.26 | 52.22 | 37.1 | 67.46 | 89.68 | 7.20 | 96.9 | | WizardLM-65b | 3.0 | 69.40 | 62.09 | 65.83 | 85.48 | 52.19 | 36.5 | 66.39 | 87.50 | 7.12 | 97.5 | | WizardLM-70b | 2.50 | 71.22 | 61.85 | 66.31 | 85.60 | 54.76 | 41.3 | 68.70 | 87.73 | 7.53 | 99.4 | | WizardLM-70b | 2.75 | 71.08 | 63.44 | 64.89 | 84.06 | 53.21 | 42.4 | 69.55 | 89.09 | 7.38 | 99.3 | | WizardLM-70b | 3.0 | 71.33 | 63.32 | 64.52 | 83.21 | 54.60 | 42.1 | 70.61 | 89.32 | 7.46 | 99.7 |",
+      "parsed_grid": [
+        [
+          "Model",
+          "Epoch",
+          "Avg.",
+          "MMLU",
+          "ARC",
+          "HellaSwag",
+          "TruthfulQA",
+          "HumanEval",
+          "GSM8k",
+          "AlpacaEval",
+          "MT-Bench",
+          "WizardEval"
+        ],
+        [
+          "WizardLM-13b",
+          "2.50",
+          "57.92",
+          "52.50",
+          "56.83",
+          "78.63",
+          "49.72",
+          "22.8",
+          "35.81",
+          "74.09",
+          "6.27",
+          "88.2"
+        ],
+        [
+          "WizardLM-13b",
+          "2.75",
+          "58.24",
+          "50.64",
+          "58.33",
+          "80.25",
+          "49.80",
+          "23.4",
+          "35.66",
+          "73.62",
+          "6.40",
+          "88.5"
+        ],
+        [
+          "WizardLM-13b",
+          "3.0",
+          "58.96",
+          "52.92",
+          "57.25",
+          "80.88",
+          "50.55",
+          "24.0",
+          "37.15",
+          "75.31",
+          "6.35",
+          "89.1"
+        ],
+        [
+          "WizardLM-13b (ShareGPT Seed)",
+          "2.50",
+          "61.48",
+          "51.76",
+          "60.02",
+          "81.53",
+          "53.24",
+          "25.3",
+          "31.83",
+          "85.71",
+          "6.52",
+          "98.7"
+        ],
+        [
+          "WizardLM-13b (ShareGPT Seed)",
+          "2.75",
+          "62.00",
+          "53.10",
+          "58.53",
+          "79.77",
+          "54.21",
+          "27.2",
+          "33.04",
+          "86.68",
+          "6.65",
+          "99.0"
+        ],
+        [
+          "WizardLM-13b (ShareGPT Seed)",
+          "3.0",
+          "61.87",
+          "50.92",
+          "60.24",
+          "81.39",
+          "54.56",
+          "25.0",
+          "31.46",
+          "86.32",
+          "6.76",
+          "99.3"
+        ],
+        [
+          "WizardLM-65b",
+          "2.50",
+          "68.12",
+          "60.50",
+          "63.24",
+          "84.11",
+          "50.55",
+          "35.8",
+          "66.01",
+          "86.49",
+          "7.06",
+          "95.8"
+        ],
+        [
+          "WizardLM-65b",
+          "2.75",
+          "69.89",
+          "62.84",
+          "65.51",
+          "85.26",
+          "52.22",
+          "37.1",
+          "67.46",
+          "89.68",
+          "7.20",
+          "96.9"
+        ],
+        [
+          "WizardLM-65b",
+          "3.0",
+          "69.40",
+          "62.09",
+          "65.83",
+          "85.48",
+          "52.19",
+          "36.5",
+          "66.39",
+          "87.50",
+          "7.12",
+          "97.5"
+        ],
+        [
+          "WizardLM-70b",
+          "2.50",
+          "71.22",
+          "61.85",
+          "66.31",
+          "85.60",
+          "54.76",
+          "41.3",
+          "68.70",
+          "87.73",
+          "7.53",
+          "99.4"
+        ],
+        [
+          "WizardLM-70b",
+          "2.75",
+          "71.08",
+          "63.44",
+          "64.89",
+          "84.06",
+          "53.21",
+          "42.4",
+          "69.55",
+          "89.09",
+          "7.38",
+          "99.3"
+        ],
+        [
+          "WizardLM-70b",
+          "3.0",
+          "71.33",
+          "63.32",
+          "64.52",
+          "83.21",
+          "54.60",
+          "42.1",
+          "70.61",
+          "89.32",
+          "7.46",
+          "99.7"
+        ]
+      ]
+    },
+    {
+      "node_id": "2402.07314::tab:ipo_search",
+      "node_type": "TABLE",
+      "paper_id": "2402.07314",
+      "title": "Table (tab:ipo_search)",
+      "caption": "The evaluation results of the IPO-aligned models under different KL coefficients. For the first 4 win rates, we use the LLaMA3-8B-based preference model to conduct head-to-head comparisons on the hand-out test set from Ultra-feedback with 3K prompts.",
+      "mentions": [
+        "0\\}$ and report the results in Table \\ref{tab:ipo_search}."
+      ],
+      "observations": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "evaluation results IPO-aligned models different KL",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2402.07314"
+          },
+          "observation": "- 2402.07314::tab:ipo_search (TABLE, paper=2402.07314, score=23.151977): Table (tab:ipo_search) The evaluation results of the IPO-aligned models under different KL coefficients. For the first 4 win rates, we use the LLaMA3-8B-based preference model to conduct head-to-head comparisons on the hand-out test set from Ultra-feedback with 3K prompts. | Models | v.s. SFT | v.s. $\\eta=0.1$ | v.s...\ncolumns=['Models', 'v.s. SFT', 'v.s. $\\\\eta=0.1$', 'v.s. $\\\\eta=0.5$', 'v.s. $\\\\eta=1.0$', 'AlpacaEval2']\npreview (first 2 rows):\n                Models v.s. SFT  v.s. $\\eta=0.1$  v.s. $\\eta=0.5$  v.s. $\\eta=1.0$  AlpacaEval2\n                   SFT    $0.5$            0.121            0.205            0.231         4.63\nOffline-IPO-$\\eta=0.1$    0.879            0.500            0.673            0.769         9.36\n- 2402.07314::full (TABLE, paper=2402.07314, score=11.04628): Table (full) The evaluation results of the models from different RLHF algorithms. The gold win rates are computed on the hand-out test set from Ultra-feedback with 3K prompts, with the Offline DPO model as the reference. Details of AlpacaEval2 can be found in \\citet{dubois2023alpacafarm}. | Models | Settings | Gold ...\ncolumns=['Models', 'Settings', 'Gold WR v.s. IPO', 'AlpacaEval2 WR']\npreview (first 2 rows):\n     Models Settings  Gold WR v.s. IPO  AlpacaEval2 WR\n        SFT        -             0.121            4.63\nOffline DPO  Offline             0.410            9.33\n- 2402.07314::tab:notation (TABLE, paper=2402.07314, score=2.070052): Table (tab:notation) The table of notations used in this paper. | Notation | Description | | --- | --- | | $\\dotprod{z_1,z_2}$ | The inner product of two vectors $z_1^\\top z_2$. | | $\\norm{z}_{\\Sigma}$ | The induced norm $\\sqrt{z^\\top \\Sigma z}$. | | $\\cX, \\cA$ | The state (prompt) space and the action (response) sp...\ncolumns=['Notation', 'Description']\npreview (first 2 rows):\n           Notation                                      Description\n$\\dotprod{z_1,z_2}$ The inner product of two vectors $z_1^\\top z_2$.\n$\\norm{z}_{\\Sigma}$       The induced norm $\\sqrt{z^\\top \\Sigma z}$.\n- 2402.07314::tab:hyper_exp_aux (TABLE, paper=2402.07314, score=1.874631): Table (tab:hyper_exp_aux) Hyper-parameters for reward modeling and preference model construction. | Models | Hyper-parameter | Value | | --- | --- | --- | |  | Learning rate | $1 \\times 10^{-5}$ | |  | Scheduler | Cosine decay with 0.03 warm-up | | Reward model with Gemma-2B-it | Epoch | 1 | |  | Batch size | 256 | ...\ncolumns=['Models', 'Hyper-parameter', 'Value']\npreview (first 2 rows):\nModels Hyper-parameter                          Value\n         Learning rate             $1 \\times 10^{-5}$\n             Scheduler Cosine decay with 0.03 warm-up\n- 2402.07314::tab:pref_and_bt (TABLE, paper=2402.07314, score=0.0): Table (tab:pref_and_bt) Comparison of the test accuracy between the BT-based reward model and the preference model. The reward model and preference model are trained with the same base model and preference dataset, where the details are deferred to Section \\ref{sec:exp}. We evaluate the model on Reward-Bench \\citep{...\ncolumns=['Base Model', 'Method', 'Chat', 'Chat Hard', 'Safety', 'Reasoning']\npreview (first 2 rows):\n Base Model     Method  Chat  Chat Hard  Safety  Reasoning\nGemma-2B-it         BT  95.0       40.8    81.2       74.2\nGemma-2B-it Preference  96.0       40.5    82.8       80.7",
+          "ok": true,
+          "accessed_nodes": [
+            "2402.07314::tab:ipo_search",
+            "2402.07314::full",
+            "2402.07314::tab:notation",
+            "2402.07314::tab:hyper_exp_aux",
+            "2402.07314::tab:pref_and_bt"
+          ],
+          "section": "Held-out paper 2402.07314"
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2402.07314::tab:ipo_search",
+            "python_code": "a = float(df.loc[df['Models'].astype(str).str.strip() == 'LLaMA3-8B-based pref', 'v.s. SFT'].dropna().iloc[0])\nb = float(df.loc[df['Models'].astype(str).str.strip() == 'LLaMA3-8B-based pref', 'v.s. $\\eta=0.1$'].dropna().iloc[0])\nresult = round(a, 4)"
+          },
+          "observation": "Table Python execution error: IndexError: single positional indexer is out-of-bounds\ncolumns=['Models', 'v.s. SFT', 'v.s. $\\\\eta=0.1$', 'v.s. $\\\\eta=0.5$', 'v.s. $\\\\eta=1.0$', 'AlpacaEval2'] | dtypes={'Models': 'str', 'v.s. SFT': 'str', 'v.s. $\\\\eta=0.1$': 'float64', 'v.s. $\\\\eta=0.5$': 'float64', 'v.s. $\\\\eta=1.0$': 'float64', 'AlpacaEval2': 'float64'}\ndf.head(3):\n                Models v.s. SFT  v.s. $\\eta=0.1$  v.s. $\\eta=0.5$  v.s. $\\eta=1.0$  AlpacaEval2\n                   SFT    $0.5$            0.121            0.205            0.231         4.63\nOffline-IPO-$\\eta=0.1$    0.879            0.500            0.673            0.769         9.36\nOffline-IPO-$\\eta=0.5$    0.795            0.327            0.500            0.632         6.86",
+          "ok": false,
+          "accessed_nodes": [
+            "2402.07314::tab:ipo_search"
+          ],
+          "section": "Held-out paper 2402.07314"
+        }
+      ],
+      "markdown": "| Models | v.s. SFT | v.s. $\\eta=0.1$ | v.s. $\\eta=0.5$ | v.s. $\\eta=1.0$ | AlpacaEval2 | | --- | --- | --- | --- | --- | --- | | SFT | $0.5$ | 0.121 | 0.205 | 0.231 | 4.63 | | Offline-IPO-$\\eta=0.1$ | 0.879 | 0.5 | 0.673 | 0.769 | 9.36 | | Offline-IPO-$\\eta=0.5$ | 0.795 | 0.327 | 0.5 | 0.632 | 6.86 | | Offline-IPO-$\\eta=1.0$ | 0.710 | 0.230 | 0.328 | 0.5 | 6.55 |",
+      "parsed_grid": [
+        [
+          "Models",
+          "v.s. SFT",
+          "v.s. $\\eta=0.1$",
+          "v.s. $\\eta=0.5$",
+          "v.s. $\\eta=1.0$",
+          "AlpacaEval2"
+        ],
+        [
+          "SFT",
+          "$0.5$",
+          "0.121",
+          "0.205",
+          "0.231",
+          "4.63"
+        ],
+        [
+          "Offline-IPO-$\\eta=0.1$",
+          "0.879",
+          "0.5",
+          "0.673",
+          "0.769",
+          "9.36"
+        ],
+        [
+          "Offline-IPO-$\\eta=0.5$",
+          "0.795",
+          "0.327",
+          "0.5",
+          "0.632",
+          "6.86"
+        ],
+        [
+          "Offline-IPO-$\\eta=1.0$",
+          "0.710",
+          "0.230",
+          "0.328",
+          "0.5",
+          "6.55"
+        ]
+      ]
+    },
+    {
+      "node_id": "2402.18571::tab:comp",
+      "node_type": "TABLE",
+      "paper_id": "2402.18571",
+      "title": "Table (tab:comp)",
+      "caption": "Comparison among different RLHF algorithms. Multi-objective rewards: if the algorithm considers multiple reward objectives. Preference arithmetic: if the model allows for arithmetic control of the preference. Single model: if the algorithm can handle different preferences with a single LLM. Feasibility Guarantee: Whether the model is free from the feasibility issue that the specified control vector (prompt) could be unreachable (refer to Section \\ref{sec:prior_related} for details).",
+      "mentions": [],
+      "observations": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Comparison different RLHF algorithms Multi-objective rewards if algorithm considers",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2402.18571"
+          },
+          "observation": "- 2402.18571::tab:comp (TABLE, paper=2402.18571, score=36.913352): Table (tab:comp) Comparison among different RLHF algorithms. Multi-objective rewards: if the algorithm considers multiple reward objectives. Preference arithmetic: if the model allows for arithmetic control of the preference. Single model: if the algorithm can handle different preferences with a single LLM. Feasibil...\ncolumns=['Alignment Methods', 'Multi-objective Rewards', 'Preference Arithmetic', 'Single Model', 'Feasibility Guarantee']\npreview (first 2 rows):\n               Alignment Methods Multi-objective Rewards Preference Arithmetic Single Model Feasibility Guarantee\nPPO \\citep{schulman2017proximal}               \\ding{55}             \\ding{55}    \\ding{51}             \\ding{51}\n  DPO \\citep{rafailov2023direct}               \\ding{55}             \\ding{55}    \\ding{51}             \\ding{51}",
+          "ok": true,
+          "accessed_nodes": [
+            "2402.18571::tab:comp"
+          ],
+          "section": "Held-out paper 2402.18571"
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2402.18571::tab:comp",
+            "python_code": "a = str(df.loc[df['Multi-objective Rewards'].astype(bool).idxmax(), 'Alignment Methods']); b = float(df.loc[df['Multi-objective Rewards'].astype(bool).idxmax(), 'Single Model']); result = (a, b)"
+          },
+          "observation": "Table Python execution error: ValueError: could not convert string to float: '\\\\ding{51}'\ncolumns=['Alignment Methods', 'Multi-objective Rewards', 'Preference Arithmetic', 'Single Model', 'Feasibility Guarantee'] | dtypes={'Alignment Methods': 'str', 'Multi-objective Rewards': 'str', 'Preference Arithmetic': 'str', 'Single Model': 'str', 'Feasibility Guarantee': 'str'}\ndf.head(3):\n                   Alignment Methods Multi-objective Rewards Preference Arithmetic Single Model Feasibility Guarantee\n    PPO \\citep{schulman2017proximal}               \\ding{55}             \\ding{55}    \\ding{51}             \\ding{51}\n      DPO \\citep{rafailov2023direct}               \\ding{55}             \\ding{55}    \\ding{51}             \\ding{51}\nReward Soup \\citep{rame2023rewarded}               \\ding{51}             \\ding{51}    \\ding{55}             \\ding{51}",
+          "ok": false,
+          "accessed_nodes": [
+            "2402.18571::tab:comp"
+          ],
+          "section": "Held-out paper 2402.18571"
+        }
+      ],
+      "markdown": "| Alignment Methods | Multi-objective Rewards | Preference Arithmetic | Single Model | Feasibility Guarantee | | --- | --- | --- | --- | --- | | PPO \\citep{schulman2017proximal} | \\ding{55} | \\ding{55} | \\ding{51} | \\ding{51} | | DPO \\citep{rafailov2023direct} | \\ding{55} | \\ding{55} | \\ding{51} | \\ding{51} | | Reward Soup \\citep{rame2023rewarded} | \\ding{51} | \\ding{51} | \\ding{55} | \\ding{51} | | SteerLM \\citep{steerlm} | \\ding{51} | \\ding{51} | \\ding{51} | \\ding{55} | | Ours | \\ding{51} | \\ding{51} | \\ding{51} | \\ding{51} |",
+      "parsed_grid": [
+        [
+          "Alignment Methods",
+          "Multi-objective Rewards",
+          "Preference Arithmetic",
+          "Single Model",
+          "Feasibility Guarantee"
+        ],
+        [
+          "PPO \\citep{schulman2017proximal}",
+          "\\ding{55}",
+          "\\ding{55}",
+          "\\ding{51}",
+          "\\ding{51}"
+        ],
+        [
+          "DPO \\citep{rafailov2023direct}",
+          "\\ding{55}",
+          "\\ding{55}",
+          "\\ding{51}",
+          "\\ding{51}"
+        ],
+        [
+          "Reward Soup \\citep{rame2023rewarded}",
+          "\\ding{51}",
+          "\\ding{51}",
+          "\\ding{55}",
+          "\\ding{51}"
+        ],
+        [
+          "SteerLM \\citep{steerlm}",
+          "\\ding{51}",
+          "\\ding{51}",
+          "\\ding{51}",
+          "\\ding{55}"
+        ],
+        [
+          "Ours",
+          "\\ding{51}",
+          "\\ding{51}",
+          "\\ding{51}",
+          "\\ding{51}"
+        ]
+      ]
+    },
+    {
+      "node_id": "2410.12096::tab:TAGs",
+      "node_type": "TABLE",
+      "paper_id": "2410.12096",
+      "title": "Table (tab:TAGs)",
+      "caption": "Accuracy results (%) under supervised learning setting. The {best} and {second-best} results are highlighted with distinct background colors.",
+      "mentions": [
+        "We compare \\mname with GraphLLM and methods that utilize only GNNs or LLMs on TAGs, as presented in Table \\ref{tab:TAGs}."
+      ],
+      "observations": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Accuracy results (%) under supervised learning setting best second-best",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2410.12096"
+          },
+          "observation": "- 2410.12096::tab:TAGs (TABLE, paper=2410.12096, score=26.821252): Table (tab:TAGs) Accuracy results (%) under supervised learning setting. The \\colorbox{cyan!30}{best} and \\colorbox{lightgray}{second-best} results are highlighted with distinct background colors. |  | {Instagram} | {Pubmed} | {ogbn-arxiv} | | --- | --- | --- | --- | | GCN | 63.79 | 78.98 | 71.82 | | GAT | 63.74 | 7...\ncolumns=['col_0', '{Instagram}', '{Pubmed}', '{ogbn-arxiv}']\npreview (first 2 rows):\ncol_0 {Instagram} {Pubmed} {ogbn-arxiv}\n  GCN       63.79    78.98        71.82\n  GAT       63.74    76.93        71.85\n- 2410.12096::tab:gslWStr (TABLE, paper=2410.12096, score=7.985107): Table (tab:gslWStr) Accuracy ± STD comparison (%) under the standard setting of transductive node classification task in the Topology Refinement (TR) scenario, which means the original graph structure is available for each method. The highest results are highlighted with bold, while the second highest results are ma...\ncolumns=['col_0', 'Cora', 'Instagram', 'Pubmed', 'ogbn-arxiv']\npreview (first 2 rows):\n    col_0             Cora        Instagram           Pubmed       ogbn-arxiv\nEdge Hom.             0.81             0.10             0.80             0.65\n      GCN $87.36 \\pm 1.60$ $63.79 \\pm 0.08$ $78.98 \\pm 0.35$ $71.82 \\pm 0.27$\n- 2410.12096::tabdatasets (TABLE, paper=2410.12096, score=7.080561): Table (tabdatasets) Statistics of all datasets, including the number of nodes and edges, the average node degree, the average number of tokens in the textual descriptions associated with nodes, the number of classes, the training ratio in the supervised setting, the node text, the domains and tasks they belong to. |...\ncolumns=['Dataset', '\\\\# Nodes', '\\\\# Edges', 'Avg. \\\\# Deg', 'Avg. \\\\# Tok', '\\\\# Classes', '\\\\# Train', 'Node Text', 'Domain', 'Group']\npreview (first 2 rows):\n  Dataset  \\# Nodes  \\# Edges  Avg. \\# Deg  Avg. \\# Tok  \\# Classes  \\# Train      Node Text   Domain          Group\nInstagram   11339.0  144010.0         25.4        59.25         2.0      10.0 User’s profile   Social heterophilious\n   Pubmed   19717.0   44338.0          4.5       468.56         3.0       0.3  Paper content Citation    homophilous\n- 2410.12096::aptab:paraLLM (TABLE, paper=2410.12096, score=6.638813): Table (aptab:paraLLM) Hyper-parameter search space of all implemented LLM-based graph learning approaches. | Algorithm | Hyper-parameter | Search Space | | --- | --- | --- | | DeBERTa \\cite{he2020deberta} | number of layers | 2, 3, 4 | |  | hidden size | 64, 128 ,256 | |  | dropout | 0.3, 0.5, 0.6 | | RoBERTa \\cite{...\ncolumns=['Algorithm', 'Hyper-parameter', 'Search Space']\npreview (first 2 rows):\n                   Algorithm  Hyper-parameter Search Space\nDeBERTa \\cite{he2020deberta} number of layers      2, 3, 4\n                                  hidden size 64, 128 ,256\n- 2410.12096::tab:gslWOStr (TABLE, paper=2410.12096, score=6.453527): Table (tab:gslWOStr) Accuracy $\\pm$ STD comparison (%) under the standard setting of the transductive node classification task in the Topology Inference (TI) scenario, which means the original graph structure is not available for each method. \"OOM\" denotes out of memory. |  | Pubmed | ogbn-arxiv | Instagram | | --- ...\ncolumns=['col_0', 'Pubmed', 'ogbn-arxiv', 'Instagram']\npreview (first 2 rows):\n                   col_0           Pubmed       ogbn-arxiv        Instagram\n                     MLP $73.00 \\pm 0.30$ $55.21 \\pm 0.11$ $63.41 \\pm 0.40$\n$\\textnormal{GCN}_{knn}$ $69.23 \\pm 0.49$ $55.21 \\pm 0.22$ $63.71 \\pm 0.30$",
+          "ok": true,
+          "accessed_nodes": [
+            "2410.12096::tab:TAGs",
+            "2410.12096::tab:gslWStr",
+            "2410.12096::tabdatasets",
+            "2410.12096::aptab:paraLLM",
+            "2410.12096::tab:gslWOStr"
+          ],
+          "section": "Held-out paper 2410.12096"
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2410.12096::tab:TAGs",
+            "python_code": "a = float(df.loc[df['col_0'].astype(str).str.strip() == 'GCN', '{Pubmed}'].dropna().iloc[0])\nb = float(df.loc[df['col_0'].astype(str).str.strip() == 'GAT', '{Pubmed}'].dropna().iloc[0])\nresult = ('GCN', a) if a > b else ('GAT', b)"
+          },
+          "observation": "Table [2410.12096::tab:TAGs] columns=['col_0', '{Instagram}', '{Pubmed}', '{ogbn-arxiv}']\nresult: [\"GCN\", 78.98]",
+          "ok": true,
+          "accessed_nodes": [
+            "2410.12096::tab:TAGs"
+          ],
+          "section": "Held-out paper 2410.12096"
+        }
+      ],
+      "markdown": "| | {Instagram} | {Pubmed} | {ogbn-arxiv} | | --- | --- | --- | --- | | GCN | 63.79 | 78.98 | 71.82 | | GAT | 63.74 | 76.93 | 71.85 | | GraphSAGE | 63.75 | 76.79 | 71.88 | | Sent-BERT (22M) | 63.07 | 65.93 | 72.82 | | BERT (110M) | 63.75 | 63.69 | 72.29 | | RoBERTa (355M) | 63.57 | 71.25 | 72.94 | | GIANT | 66.01 | 76.89 | 72.04 | | TAPE | 65.85 | 79.87 | 72.99 | | OFA | 60.85 | 75.61 | 73.23 | | InstructGLM | 57.94 | 71.26 | 39.09 | | GraphText | 62.64 | 74.64 | 49.47 | | GraphAdapter | {67.40} | 72.75 | 74.45 | | LLaGA | 62.94 | 52.46 | 72.78 | | GLEMGNN | 66.10 | 81.72 | {76.43} | | GLEMLLM | 65.00 | 79.18 | 74.03 | | PATTON | 64.27 | {84.28} | 70.74 | | LangGSL | {67.23} | {92.14} | {76.87} |",
+      "parsed_grid": [
+        [
+          "",
+          "{Instagram}",
+          "{Pubmed}",
+          "{ogbn-arxiv}"
+        ],
+        [
+          "GCN",
+          "63.79",
+          "78.98",
+          "71.82"
+        ],
+        [
+          "GAT",
+          "63.74",
+          "76.93",
+          "71.85"
+        ],
+        [
+          "GraphSAGE",
+          "63.75",
+          "76.79",
+          "71.88"
+        ],
+        [
+          "Sent-BERT (22M)",
+          "63.07",
+          "65.93",
+          "72.82"
+        ],
+        [
+          "BERT (110M)",
+          "63.75",
+          "63.69",
+          "72.29"
+        ],
+        [
+          "RoBERTa (355M)",
+          "63.57",
+          "71.25",
+          "72.94"
+        ],
+        [
+          "GIANT",
+          "66.01",
+          "76.89",
+          "72.04"
+        ],
+        [
+          "TAPE",
+          "65.85",
+          "79.87",
+          "72.99"
+        ],
+        [
+          "OFA",
+          "60.85",
+          "75.61",
+          "73.23"
+        ],
+        [
+          "InstructGLM",
+          "57.94",
+          "71.26",
+          "39.09"
+        ],
+        [
+          "GraphText",
+          "62.64",
+          "74.64",
+          "49.47"
+        ],
+        [
+          "GraphAdapter",
+          "{67.40}",
+          "72.75",
+          "74.45"
+        ],
+        [
+          "LLaGA",
+          "62.94",
+          "52.46",
+          "72.78"
+        ],
+        [
+          "GLEMGNN",
+          "66.10",
+          "81.72",
+          "{76.43}"
+        ],
+        [
+          "GLEMLLM",
+          "65.00",
+          "79.18",
+          "74.03"
+        ],
+        [
+          "PATTON",
+          "64.27",
+          "{84.28}",
+          "70.74"
+        ]
+      ]
+    },
+    {
+      "node_id": "2503.09516::tab:loss-mask",
+      "node_type": "TABLE",
+      "paper_id": "2503.09516",
+      "title": "Table (tab:loss-mask)",
+      "caption": "The performance of Search-R1 with and without retrieved token loss masking. The LLM trained with retrieved token loss masking achieves consistently better performance. (LLM: Qwen2.5-7b-base; RL: PPO)",
+      "mentions": [
+        "The performance comparison is provided in Table \\ref{tab:loss-mask}, demonstrating that \\Ours trained with retrieved token loss masking consistently outperforms the variant without masking."
+      ],
+      "observations": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "performance Ours retrieved token loss masking",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2503.09516"
+          },
+          "observation": "- 2503.09516::tab:loss-mask (TABLE, paper=2503.09516, score=39.253914): Table (tab:loss-mask) The performance of \\Ours with and without retrieved token loss masking. The LLM trained with retrieved token loss masking achieves consistently better performance. (LLM: Qwen2.5-7b-base; RL: PPO) | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\n         Method    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\n  \\Ours w. mask 0.480     0.638  0.457     0.433  0.382    0.196      0.432 0.431\n\\Ours w.o. mask 0.388     0.567  0.391     0.325  0.321    0.108      0.304 0.343\n- 2503.09516::tab:apx:loss-mask (TABLE, paper=2503.09516, score=37.321751): Table (tab:apx:loss-mask) The performance of \\Ours with and without retrieved token loss masking. The LLM trained with retrieved token loss masking achieves consistently better performance. (RL: PPO) | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --- | --- | --- | --...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\n         Method   NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\nQwen2.5-7b-Base  NaN       NaN    NaN       NaN    NaN      NaN        NaN   NaN\n  \\Ours w. mask 0.48     0.638  0.457     0.433  0.382    0.196      0.432 0.431\n- 2503.09516::tab:apx:topk (TABLE, paper=2503.09516, score=10.03386): Table (tab:apx:topk) The number of retrieved passages study in \\Ours training. (LLM: Qwen2.5-7b-base; RL: PPO) | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | topk=1 | 0.426 | 0.614 | 0.422 | 0.393 | 0.296 | 0.146 | 0.328 | ...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\nMethod    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\ntopk=1 0.426     0.614  0.422     0.393  0.296    0.146      0.328 0.375\ntopk=3 0.480     0.638  0.457     0.433  0.382    0.196      0.432 0.431\n- 2503.09516::tab:ppo-grpo (TABLE, paper=2503.09516, score=5.848989): Table (tab:ppo-grpo) The performance results of \\Ours with PPO and GRPO on seven datasets. | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | Qwen2.5-7b-Base/Instruct |  |  |  |  |  |  |  |  | | \\Ours-base (GRPO) | 0.395 | 0.56...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\n                  Method    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\nQwen2.5-7b-Base/Instruct   NaN       NaN    NaN       NaN    NaN      NaN        NaN   NaN\n       \\Ours-base (GRPO) 0.395      0.56  0.388     0.326  0.297    0.125       0.36  0.35\n- 2503.09516::tab:apx:grpo-size (TABLE, paper=2503.09516, score=5.281002): Table (tab:apx:grpo-size) The group size study of \\Ours (GRPO) on seven datasets. (LLM: Qwen2.5-7b-base) | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | size=1 | 0.463 | 0.605 | 0.449 | 0.392 | 0.413 | 0.163 | 0.384 | 0.410 ...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\nMethod    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\nsize=1 0.463     0.605  0.449     0.392  0.413    0.163      0.384 0.410\nsize=3 0.385     0.580  0.396     0.329  0.333    0.117      0.400 0.363",
+          "ok": true,
+          "accessed_nodes": [
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:ppo-grpo",
+            "2503.09516::tab:apx:grpo-size"
+          ],
+          "section": "Held-out paper 2503.09516"
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2503.09516::tab:loss-mask",
+            "python_code": "a = float(df.loc[df['Method'].astype(str).str.strip() == '\\Ours w. mask', 'Avg.'].dropna().iloc[0])\nb = float(df.loc[df['Method'].astype(str).str.strip() == '\\Ours w/o mask', 'Avg.'].dropna().iloc[0])\nresult = ('\\Ours with retrieved token loss masking', a) if a > b else ('\\Ours without retrieved token loss masking', b)"
+          },
+          "observation": "Table Python execution error: IndexError: single positional indexer is out-of-bounds\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.'] | dtypes={'Method': 'str', 'NQ': 'float64', 'TriviaQA': 'float64', 'PopQA': 'float64', 'HotpotQA': 'float64', '2wiki': 'float64', 'Musique': 'float64', 'Bamboogle': 'float64', 'Avg.': 'float64'}\ndf.head(3):\n         Method    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\n  \\Ours w. mask 0.480     0.638  0.457     0.433  0.382    0.196      0.432 0.431\n\\Ours w.o. mask 0.388     0.567  0.391     0.325  0.321    0.108      0.304 0.343",
+          "ok": false,
+          "accessed_nodes": [
+            "2503.09516::tab:loss-mask"
+          ],
+          "section": "Held-out paper 2503.09516"
+        }
+      ],
+      "markdown": "| Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | Search-R1 w. mask | 0.480 | 0.638 | 0.457 | 0.433 | 0.382 | 0.196 | 0.432 | 0.431 | | Search-R1 w.o. mask | 0.388 | 0.567 | 0.391 | 0.325 | 0.321 | 0.108 | 0.304 | 0.343 |",
+      "parsed_grid": [
+        [
+          "Method",
+          "NQ",
+          "TriviaQA",
+          "PopQA",
+          "HotpotQA",
+          "2wiki",
+          "Musique",
+          "Bamboogle",
+          "Avg."
+        ],
+        [
+          "Search-R1 w. mask",
+          "0.480",
+          "0.638",
+          "0.457",
+          "0.433",
+          "0.382",
+          "0.196",
+          "0.432",
+          "0.431"
+        ],
+        [
+          "Search-R1 w.o. mask",
+          "0.388",
+          "0.567",
+          "0.391",
+          "0.325",
+          "0.321",
+          "0.108",
+          "0.304",
+          "0.343"
+        ]
+      ]
+    },
+    {
+      "node_id": "2504.20595::tab:abl_data",
+      "node_type": "TABLE",
+      "paper_id": "2504.20595",
+      "title": "Table (tab:abl_data)",
+      "caption": "Ablation on the training data---nDCG@10 BRIGHT performance with models trained on different data sources. Each model is trained for 1000 steps using Llama3.1-8B as the initial checkpoint. ``Public'' stands for data from existing training datasets. {\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{HQ}}\\phantom{\\texttt{QQ}}}$}}, {\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}}, and {\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{EQ}}\\phantom{\\texttt{QQ}}}$}} refer to hard queries, varied-length data, and easy queries, respectively.",
+      "mentions": [
+        "The results are shown in Table \\ref{tab:abl_data}.",
+        "As shown in Table \\ref{tab:abl_data}, adding \\EQ does not provide any performance improvement on top of \\VL, indicating that the improved performance from adding \\HQ can be attributed to the generation of hard and reasoning-intensive queries, while naively generating simple questions using in-domain documents does not help on BRIGHT.",
+        "We also experiment with a mix of all three types of synthetic data, as shown in Table \\ref{tab:abl_data}, where we subsample the \\HQ data generated by half of the document pool and subsample the \\RQ data generated by the remaining half."
+      ],
+      "observations": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Ablation training data---nDCG@10 BRIGHT performance models trained",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2504.20595"
+          },
+          "observation": "- 2504.20595::tab:abl_data (TABLE, paper=2504.20595, score=19.523905): Table (tab:abl_data) Ablation on the training data---nDCG@10 BRIGHT performance with models trained on different data sources. Each model is trained for 1000 steps using \\base as the initial checkpoint. ``Public'' stands for data from existing training datasets. \\HQ, \\VL, and \\EQ refer to hard queries, varied-length...\ncolumns=['col_0', 'StackExchange', 'col_2', 'col_3', 'col_4', 'col_5', 'col_6', 'col_7', 'Coding', 'col_9', 'Theorem-based', 'col_11', 'col_12', 'Avg.']\npreview (first 2 rows):\n                       col_0 StackExchange  col_2 col_3 col_4 col_5  col_6 col_7 Coding col_9 Theorem-based col_11 col_12  Avg.\n                                      Bio. Earth. Econ.  Psy.  Rob. Stack.  Sus.  Leet.  Pony          AoPS TheoQ. TheoT.   NaN\nEvaluate with original query                                                                                                NaN\n- 2504.20595::tab:decompose (TABLE, paper=2504.20595, score=16.255557): Table (tab:decompose) Comparison between using an information-rich long query and 3 decomposed short queries. Both methods used GPT4 for query rewriting and decomposition. | Query Type | Num. | BRIGHT nDCG@10 |  | | --- | --- | --- | --- | |  | Queries | Nomic-v1.5 | GRIT-7B | | Original Query | 1 | 0.121 | 0.204 | ...\ncolumns=['Query Type', 'Num.', 'BRIGHT nDCG@10', 'col_3']\npreview (first 2 rows):\n    Query Type    Num. BRIGHT nDCG@10   col_3\n               Queries     Nomic-v1.5 GRIT-7B\nOriginal Query       1          0.121   0.204\n- 2504.20595::tab:app_abl_data (TABLE, paper=2504.20595, score=15.108767): Table (tab:app_abl_data) Ablation on the training data. We show the nDCG@10 BRIGHT performance with models trained on different data sources. Each model is trained for 1000 steps. \\base is the base auto-regressive LLM we use as the init checkpoint. When used as an embedding model, we use a bi-directional attention m...\ncolumns=['col_0', 'StackExchange', 'col_2', 'col_3', 'col_4', 'col_5', 'col_6', 'col_7', 'Coding', 'col_9', 'Theorem-based', 'col_11', 'col_12', 'Avg.']\npreview (first 2 rows):\n                  col_0 StackExchange  col_2 col_3 col_4 col_5  col_6 col_7 Coding col_9 Theorem-based col_11 col_12  Avg.\n                                 Bio. Earth. Econ.  Psy.  Rob. Stack.  Sus.  Leet.  Pony          AoPS TheoQ. TheoT.   NaN\nw/o CoT query rewriting                                                                                                NaN\n- 2504.20595::tab:main_bright (TABLE, paper=2504.20595, score=10.019594): Table (tab:main_bright) Reasoning-intensive information retrieval performance on BRIGHT. ``\\$'' denotes baselines that perform pointwise LLM reranking on the top-K documents retrieved by a retriever. ``+ BM25 (Hybrid)'' refers to a hybrid version of \\modelname, where we combine the similarity scores from \\modelname ...\ncolumns=[]\npreview (first 2 rows):\nEmpty DataFrame\nColumns: []\nIndex: []\n- 2504.20595::tab:oracle_bright (TABLE, paper=2504.20595, score=8.910784): Table (tab:oracle_bright) Reasoning-intensive information retrieval performance on BRIGHT measured by nDCG@10 of an oracle reranker that has access to the ground-truth query-document relevance scores. We highlight proprietary models with a gray background. ``Hybrid (BM25)'' refers to a hybrid version of \\modelname, ...\ncolumns=['col_0', 'StackExchange', 'col_2', 'col_3', 'col_4', 'col_5', 'col_6', 'col_7', 'Coding', 'col_9', 'Theorem-based', 'col_11', 'col_12', 'Avg.']\npreview (first 2 rows):\n                       col_0 StackExchange  col_2 col_3 col_4 col_5  col_6 col_7 Coding col_9 Theorem-based col_11 col_12  Avg.\n                                      Bio. Earth. Econ.  Psy.  Rob. Stack.  Sus.  Leet.  Pony          AoPS TheoQ. TheoT.   NaN\nEvaluate with original query                                                                                                NaN",
+          "ok": true,
+          "accessed_nodes": [
+            "2504.20595::tab:abl_data",
+            "2504.20595::tab:decompose",
+            "2504.20595::tab:app_abl_data",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:oracle_bright"
+          ],
+          "section": "Held-out paper 2504.20595"
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2504.20595::tab:abl_data",
+            "python_code": "a = float(df.loc[df['col_0'].astype(str).str.strip() == 'StackExchange', 'Avg.'].dropna().iloc[0])\nb = df.loc[df['col_0'].astype(str).str.strip() == 'StackExchange', 'col_7'].dropna().iloc[0]\nresult = round(a, 4)"
+          },
+          "observation": "Table Python execution error: IndexError: single positional indexer is out-of-bounds\ncolumns=['col_0', 'StackExchange', 'col_2', 'col_3', 'col_4', 'col_5', 'col_6', 'col_7', 'Coding', 'col_9', 'Theorem-based', 'col_11', 'col_12', 'Avg.'] | dtypes={'col_0': 'str', 'StackExchange': 'str', 'col_2': 'str', 'col_3': 'str', 'col_4': 'str', 'col_5': 'str', 'col_6': 'str', 'col_7': 'str', 'Coding': 'str', 'col_9': 'str', 'Theorem-based': 'str', 'col_11': 'str', 'col_12': 'str', 'Avg.': 'float64'}\ndf.head(3):\n                       col_0 StackExchange  col_2 col_3 col_4 col_5  col_6 col_7 Coding col_9 Theorem-based col_11 col_12  Avg.\n                                      Bio. Earth. Econ.  Psy.  Rob. Stack.  Sus.  Leet.  Pony          AoPS TheoQ. TheoT.   NaN\nEvaluate with original query                                                                                                NaN\n                       \\base          12.5    6.5   7.7   7.7   3.9    7.5   8.6   22.0  17.1          10.5    7.4    2.0   9.5",
+          "ok": false,
+          "accessed_nodes": [
+            "2504.20595::tab:abl_data"
+          ],
+          "section": "Held-out paper 2504.20595"
+        }
+      ],
+      "markdown": "| | StackExchange | | | | | | | Coding | | Theorem-based | | | Avg. | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | | | Evaluate with original query | | | | | | | | | | | | | | | Llama3.1-8B | 12.5 | 6.5 | 7.7 | 7.7 | 3.9 | 7.5 | 8.6 | 22.0 | 17.1 | 10.5 | 7.4 | 2.0 | 9.5 | | Public | 21.4 | 30.3 | 17.8 | 24.7 | 18.6 | 18.8 | 18.8 | 30.0 | 6.7 | 12.1 | 21.4 | 15.2 | 19.6 | | Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{HQ}}\\phantom{\\texttt{QQ}}}$}} | 21.0 | 31.3 | 18.4 | 25.1 | 15.7 | 18.4 | 14.3 | 34.1 | 5.2 | 9.5 | 33.7 | 24.4 | 20.9 | | Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}} | 28.4 | 35.8 | 22.5 | 28.4 | 18.4 | 19.5 | 18.7 | 34.5 | 12.3 | 11.4 | 24.4 | 23.6 | 23.2 | | Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{EQ}}\\phantom{\\texttt{QQ}}}$}}{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}} | 26.8 | 33.8 | 23.4 | 30.1 | 21.1 | 21.9 | 21.5 | 31.0 | 6.5 | 10.1 | 20.9 | 20.2 | 22.3 | | Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{HQ}}\\phantom{\\texttt{QQ}}}$}}{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}} | 26.2 | 31.4 | 23.3 | 30.0 | 18.0 | 23.9 | 20.5 | 35.0 | 10.5 | 14.7 | 31.9 | 27.2 | 24.4 | | Evaluate with GPT4 Reason-query | | | | | | | | | | | | | | | Llama3.1-8B | 41.3 | 25.1 | 16.8 | 17.3 | 8.7 | 10.7 | 15.7 | 6.8 | 32.3 | 0.9 | 12.3 | 4.0 | 16.0 | | Public | 40.3 | 42.1 | 26.0 | 37.7 | 20.8 | 22.6 | 22.7 | 32.3 | 13.5 | 7.0 | 29.5 | 30.4 | 27.1 | | Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{HQ}}\\phantom{\\texttt{QQ}}}$}} | 37.4 | 42.7 | 26.8 | 35.3 | 18.2 | 22.1 | 20.0 | 35.0 | 14.7 | 6.7 | 34.1 | 32.7 | 27.1 | | Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}} | 33.8 | 41.3 | 28.9 | 40.2 | 20.6 | 24.2 | 25.9 | 34.7 | 19.6 | 4.8 | 32.5 | 29.2 | 28.0 | | Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{EQ}}\\phantom{\\texttt{QQ}}}$}}{\\textnormal{\\protect $\\overline{\\mathrlap{\\textsc{\\texttt{VL}}}\\phantom{\\textsc{\\texttt{QQ}}}}$}} | 37.9 | 42.1 | 30.6 | 40.0 | 22.1 | 25.6 | 27.4 | 31.8 | 15.5 | 6.1 | 27.3 | 28.7 | 27.9 | | Public+{\\textnormal{\\protect $\\overline{\\underline{\\mathrlap{\\textsc{\\texttt{HQ}}}\\phantom{\\textsc{\\texttt{QQ}}}}}$}}{\\textnormal{\\protect $\\overline{\\underline{\\mathrlap{\\textsc{\\texttt{VL}}}\\phantom{\\textsc{\\texttt{QQ}}}}}$}} | 43.6 | 42.9 | 32.7 | 38.8 | 20.9 | 25.8 | 27.5 | 31.5 | 19.6 | 7.4 | 33.1 | 35.7 | 29.9 |",
+      "parsed_grid": [
+        [
+          "Method",
+          "Query Type",
+          "Bio.",
+          "Earth.",
+          "Econ.",
+          "Psy.",
+          "Rob.",
+          "Stack.",
+          "Sus.",
+          "Leet.",
+          "Pony",
+          "AoPS",
+          "TheoQ.",
+          "TheoT.",
+          "Avg."
+        ],
+        [
+          "Llama3.1-8B",
+          "original query",
+          "12.5",
+          "6.5",
+          "7.7",
+          "7.7",
+          "3.9",
+          "7.5",
+          "8.6",
+          "22.0",
+          "17.1",
+          "10.5",
+          "7.4",
+          "2.0",
+          "9.5"
+        ],
+        [
+          "Public",
+          "original query",
+          "21.4",
+          "30.3",
+          "17.8",
+          "24.7",
+          "18.6",
+          "18.8",
+          "18.8",
+          "30.0",
+          "6.7",
+          "12.1",
+          "21.4",
+          "15.2",
+          "19.6"
+        ],
+        [
+          "Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{HQ}}\\phantom{\\texttt{QQ}}}$}}",
+          "original query",
+          "21.0",
+          "31.3",
+          "18.4",
+          "25.1",
+          "15.7",
+          "18.4",
+          "14.3",
+          "34.1",
+          "5.2",
+          "9.5",
+          "33.7",
+          "24.4",
+          "20.9"
+        ],
+        [
+          "Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}}",
+          "original query",
+          "28.4",
+          "35.8",
+          "22.5",
+          "28.4",
+          "18.4",
+          "19.5",
+          "18.7",
+          "34.5",
+          "12.3",
+          "11.4",
+          "24.4",
+          "23.6",
+          "23.2"
+        ],
+        [
+          "Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{EQ}}\\phantom{\\texttt{QQ}}}$}}{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}}",
+          "original query",
+          "26.8",
+          "33.8",
+          "23.4",
+          "30.1",
+          "21.1",
+          "21.9",
+          "21.5",
+          "31.0",
+          "6.5",
+          "10.1",
+          "20.9",
+          "20.2",
+          "22.3"
+        ],
+        [
+          "Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{HQ}}\\phantom{\\texttt{QQ}}}$}}{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}}",
+          "original query",
+          "26.2",
+          "31.4",
+          "23.3",
+          "30.0",
+          "18.0",
+          "23.9",
+          "20.5",
+          "35.0",
+          "10.5",
+          "14.7",
+          "31.9",
+          "27.2",
+          "24.4"
+        ],
+        [
+          "Llama3.1-8B",
+          "GPT4 Reason-query",
+          "41.3",
+          "25.1",
+          "16.8",
+          "17.3",
+          "8.7",
+          "10.7",
+          "15.7",
+          "6.8",
+          "32.3",
+          "0.9",
+          "12.3",
+          "4.0",
+          "16.0"
+        ],
+        [
+          "Public",
+          "GPT4 Reason-query",
+          "40.3",
+          "42.1",
+          "26.0",
+          "37.7",
+          "20.8",
+          "22.6",
+          "22.7",
+          "32.3",
+          "13.5",
+          "7.0",
+          "29.5",
+          "30.4",
+          "27.1"
+        ],
+        [
+          "Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{HQ}}\\phantom{\\texttt{QQ}}}$}}",
+          "GPT4 Reason-query",
+          "37.4",
+          "42.7",
+          "26.8",
+          "35.3",
+          "18.2",
+          "22.1",
+          "20.0",
+          "35.0",
+          "14.7",
+          "6.7",
+          "34.1",
+          "32.7",
+          "27.1"
+        ],
+        [
+          "Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}}",
+          "GPT4 Reason-query",
+          "33.8",
+          "41.3",
+          "28.9",
+          "40.2",
+          "20.6",
+          "24.2",
+          "25.9",
+          "34.7",
+          "19.6",
+          "4.8",
+          "32.5",
+          "29.2",
+          "28.0"
+        ],
+        [
+          "Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{EQ}}\\phantom{\\texttt{QQ}}}$}}{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}}",
+          "GPT4 Reason-query",
+          "37.9",
+          "42.1",
+          "30.6",
+          "40.0",
+          "22.1",
+          "25.6",
+          "27.4",
+          "31.8",
+          "15.5",
+          "6.1",
+          "27.3",
+          "28.7",
+          "27.9"
+        ],
+        [
+          "Public+{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{HQ}}\\phantom{\\texttt{QQ}}}$}}{\\textnormal{\\protect $\\overline{\\mathrlap{\\texttt{VL}}\\phantom{\\texttt{QQ}}}$}}",
+          "GPT4 Reason-query",
+          "43.6",
+          "42.9",
+          "32.7",
+          "38.8",
+          "20.9",
+          "25.8",
+          "27.5",
+          "31.5",
+          "19.6",
+          "7.4",
+          "33.1",
+          "35.7",
+          "29.9"
+        ]
+      ]
+    },
+    {
+      "node_id": "2506.09033::tab:exp_more_exp",
+      "node_type": "TABLE",
+      "paper_id": "2506.09033",
+      "title": "Table (tab:exp_more_exp)",
+      "caption": "More Experimental results on seven QA datasets w.r.t. Exact Match.",
+      "mentions": [
+        "As shown in Table \\ref{tab:exp_more_exp}, Router-R1 consistently outperforms FrugalGPT, demonstrating its clear superiority in routing decisions across both general and multi-hop QA tasks."
+      ],
+      "observations": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Experimental results seven QA datasets w.r.t F1-Score",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2506.09033"
+          },
+          "observation": "- 2506.09033::tab:exp_more_exp (TABLE, paper=2506.09033, score=27.096288): Table (tab:exp_more_exp) More Experimental results on seven QA datasets w.r.t. Exact Match. | \\rowcolor{white} Methods | General QA |  |  | Multi-Hop QA |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | \\rowcolor{white} | NQ$^\\dagger$ | TriviaQA | PopQA | HpQA$^\\dagger$ | 2wiki | Musique | Bamb...\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8']\npreview (first 2 rows):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n- 2506.09033::tab:exp_more_sensitivity (TABLE, paper=2506.09033, score=22.492067): Table (tab:exp_more_sensitivity) Sensitivity analysis of model descriptors on seven QA datasets w.r.t. Exact Match. | \\rowcolor{white} Methods | General QA |  |  | Multi-Hop QA |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | \\rowcolor{white} | NQ$^\\dagger$ | TriviaQA | PopQA | HpQA$^\\dagger$ ...\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8']\npreview (first 2 rows):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n- 2506.09033::tab:exp_new_can (TABLE, paper=2506.09033, score=22.492067): Table (tab:exp_new_can) New candidate incorporation during training on seven QA datasets w.r.t. Exact Match. | \\rowcolor{white} Methods | General QA |  |  | Multi-Hop QA |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | \\rowcolor{white} | NQ$^\\dagger$ | TriviaQA | PopQA | HpQA$^\\dagger$ | 2wiki...\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8']\npreview (first 2 rows):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n- 2506.09033::tab:app_main (TABLE, paper=2506.09033, score=15.998677): Table (tab:app_main) Experimental results on seven QA datasets w.r.t. F1-Score. | \\rowcolor{white} Methods | General QA |  |  | Multi-Hop QA |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | \\rowcolor{white} | NQ$^\\dagger$ | TriviaQA | PopQA | HpQA$^\\dagger$ | 2wiki | Musique | Bamb | \\makecell...\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8']\npreview (first 2 rows):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n- 2506.09033::tab:exp_gen (TABLE, paper=2506.09033, score=13.33631): Table (tab:exp_gen) Experimental results of generalization capability of Router-R1 on NQ, TriviaQA, PopQA, and HotpotQA (HpQA) datasets w.r.t. Exact Match and F1-Score ($^\\ddagger$ indicates a routing pool extension). | \\rowcolor{white}Methods | NQ$^\\dagger$ |  | TriviaQA |  | PopQA |  | HpQA$^\\dagger$ |  | Avg. |  ...\ncolumns=['\\\\rowcolor{white}Methods', 'NQ$^\\\\dagger$', 'col_2', 'TriviaQA', 'col_4', 'PopQA', 'col_6', 'HpQA$^\\\\dagger$', 'col_8', 'Avg.', 'col_10']\npreview (first 2 rows):\n\\rowcolor{white}Methods NQ$^\\dagger$ col_2 TriviaQA col_4 PopQA col_6 HpQA$^\\dagger$ col_8                             Avg.                           col_10\n       \\rowcolor{white}           EM    F1       EM    F1    EM    F1             EM    F1 \\makecell[c]{\\rowcolor{white}EM} \\makecell[c]{\\rowcolor{white}F1}\n             Prompt LLM        0.300 0.437    0.580 0.694 0.340 0.409          0.268 0.407                            0.372                            0.487",
+          "ok": true,
+          "accessed_nodes": [
+            "2506.09033::tab:exp_more_exp",
+            "2506.09033::tab:exp_more_sensitivity",
+            "2506.09033::tab:exp_new_can",
+            "2506.09033::tab:app_main",
+            "2506.09033::tab:exp_gen"
+          ],
+          "section": "Held-out paper 2506.09033"
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2506.09033::tab:exp_more_exp",
+            "python_code": "a = float(df.loc[df['\\rowcolor{white} Methods'].astype(str).str.strip() == 'Qwen2.5-3B-Instruct', 'General QA'].dropna().iloc[0])\nb = float(df.loc[df['\\rowcolor{white} Methods'].astype(str).str.strip() == 'Qwen2.5-3B-Instruct', 'col_2'].dropna().iloc[0])\nresult = round(a, 4), round(b, 4)"
+          },
+          "observation": "Table Python execution error: KeyError: '\\rowcolor{white} Methods'\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8'] | dtypes={'\\\\rowcolor{white} Methods': 'str', 'General QA': 'str', 'col_2': 'str', 'col_3': 'str', 'Multi-Hop QA': 'str', 'col_5': 'str', 'col_6': 'str', 'col_7': 'str', 'col_8': 'str'}\ndf.head(3):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n                                               FrugalGPT        0.265    0.562 0.362          0.234 0.268   0.103 0.430              0.318",
+          "ok": false,
+          "accessed_nodes": [
+            "2506.09033::tab:exp_more_exp"
+          ],
+          "section": "Held-out paper 2506.09033"
+        }
+      ],
+      "markdown": "| \\rowcolor{white} Methods | General QA | | | Multi-Hop QA | | | | | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | \\rowcolor{white} | NQ$^\\dagger$ | TriviaQA | PopQA | HpQA$^\\dagger$ | 2wiki | Musique | Bamb | \\makecell[c]{Avg.} | | \\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct} | | | | | | | | | | FrugalGPT | 0.265 | 0.562 | 0.362 | 0.234 | 0.268 | 0.103 | 0.430 | 0.318 | | \\rowcolor{row-highlight}Router-R1-Qwen | 0.388 | 0.706 | 0.384 | 0.352 | 0.434 | 0.138 | 0.512 | 0.416 | | \\rowcolor{white}\\multicolumn{9}{l}{ Bold indicates the highest score in each column for each base model.} | | | | | | | | | | \\rowcolor{white}\\multicolumn{9}{l}{ $^\\dagger$ indicates in-domain evaluation; all others are out-of-domain.} | | | | | | | | |",
+      "parsed_grid": [
+        [
+          "\\rowcolor{white} Methods",
+          "General QA",
+          "",
+          "",
+          "Multi-Hop QA",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "FrugalGPT",
+          "0.265",
+          "0.562",
+          "0.362",
+          "0.234",
+          "0.268",
+          "0.103",
+          "0.430",
+          "0.318"
+        ],
+        [
+          "\\rowcolor{row-highlight}Router-R1-Qwen",
+          "0.388",
+          "0.706",
+          "0.384",
+          "0.352",
+          "0.434",
+          "0.138",
+          "0.512",
+          "0.416"
+        ]
+      ]
+    },
+    {
+      "node_id": "2608.14575::tab:related_work",
+      "node_type": "TABLE",
+      "paper_id": "2608.14575",
+      "title": "Table (tab:related_work)",
+      "caption": "Comparison between HW-Router and prior routers.",
+      "mentions": [
+        "} Table \\ref{tab:related_work} summarizes the key differences between HW-Router and existing routing approaches."
+      ],
+      "observations": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Comparison between prior routers",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2608.14575"
+          },
+          "observation": "- 2608.14575::tab:related_work (TABLE, paper=2608.14575, score=14.093393): Table (tab:related_work) Comparison between \\name{} and prior routers. | \\makecell[l]{Methods} | \\makecell[c]{Quality |  |  |  |  | | --- | --- | --- | --- | --- | --- | | Modeling} | \\makecell[c]{Cost |  |  |  |  | | Predicting} | \\makecell[c]{Hardware |  |  |  |  | | Aware} | \\makecell[c]{SLO |  |  |  |  | | Guara...\ncolumns=['\\\\makecell[l]{Methods}', '\\\\makecell[c]{Quality', 'col_2', 'col_3', 'col_4', 'col_5']\npreview (first 2 rows):\n\\makecell[l]{Methods}  \\makecell[c]{Quality col_2 col_3 col_4 col_5\n            Modeling}     \\makecell[c]{Cost                        \n          Predicting} \\makecell[c]{Hardware                        \n- 2608.14575::tab:features (TABLE, paper=2608.14575, score=0.0): Table (tab:features) Runtime metrics tracked by the hardware monitor | Metric | Description | | --- | --- | | \\texttt{running_req_count} | Active requests being processed | | \\texttt{waiting_req_count} | Requests queued for execution | | \\texttt{kv_cache_usage} | KV-cache memory utilization (%) | | \\texttt{ttft_avg}...\ncolumns=['Metric', 'Description']\npreview (first 2 rows):\n                    Metric                     Description\n\\texttt{running_req_count} Active requests being processed\n\\texttt{waiting_req_count}   Requests queued for execution\n- 2608.14575::tab:gpu-layout (TABLE, paper=2608.14575, score=0.0): Table (tab:gpu-layout) GPU--model deployment used for both training and evaluation. | GPU | Models | | --- | --- | | H100--0 | Phi-3-mini \\cite{abdin2024phi3technicalreporthighly}, Qwen2.5-14B \\cite{yang2025qwen3} | | H100--1 | Qwen2.5-3B \\cite{yang2025qwen3}, Mistral-7B \\cite{jiang2023mistral7b}, Llama-3.1-8B \\cite...\ncolumns=['GPU', 'Models']\npreview (first 2 rows):\n    GPU                                                                                                                     Models\nH100--0                                     Phi-3-mini \\cite{abdin2024phi3technicalreporthighly}, Qwen2.5-14B \\cite{yang2025qwen3}\nH100--1 Qwen2.5-3B \\cite{yang2025qwen3}, Mistral-7B \\cite{jiang2023mistral7b}, Llama-3.1-8B \\cite{grattafiori2024llama3herdmodels}\n- 2608.14575::tab:gpu-load-skew (TABLE, paper=2608.14575, score=0.0): Table (tab:gpu-load-skew) GPU Load-Balance Metrics Across Arrival Rates. Lower skew indicates better balancing. | Arrival | Router | Average | Load | Running | Waiting | | --- | --- | --- | --- | --- | --- | | Rate $\\rho$ |  | Load | Skew | Skew | Skew | | 15 | CARROT | 6.451 | 12.903 | 5.946 | 6.957 | | 15 | IRT-Ro...\ncolumns=['Arrival', 'Router', 'Average', 'Load', 'Running', 'Waiting']\npreview (first 2 rows):\n    Arrival Router Average   Load Running Waiting\nRate $\\rho$           Load   Skew    Skew    Skew\n         15 CARROT   6.451 12.903   5.946   6.957",
+          "ok": true,
+          "accessed_nodes": [
+            "2608.14575::tab:related_work",
+            "2608.14575::tab:features",
+            "2608.14575::tab:gpu-layout",
+            "2608.14575::tab:gpu-load-skew"
+          ],
+          "section": "Held-out paper 2608.14575"
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2608.14575::tab:related_work",
+            "python_code": "a = str(df.loc[df['\\makecell[l]{Methods}'].notna() & df['\\makecell[c]{Quality'].notna() & df['col_2'].notna() & df['col_3'].notna() & df['col_4'].notna() & df['col_5'].notna(), '\\makecell[l]{Methods}'].iloc[0])\nb = float(df.loc[df['\\makecell[l]{Methods}'].notna() & df['\\makecell[c]{Quality'].notna() & df['col_2'].notna() & df['col_3'].notna() & df['col_4'].notna() & df['col_5'].notna(), 'col_5'].dropna().iloc[0])\nresult = (a.strip(), round(b, 4))"
+          },
+          "observation": "Table Python execution error: ValueError: could not convert string to float: ''\ncolumns=['\\\\makecell[l]{Methods}', '\\\\makecell[c]{Quality', 'col_2', 'col_3', 'col_4', 'col_5'] | dtypes={'\\\\makecell[l]{Methods}': 'str', '\\\\makecell[c]{Quality': 'str', 'col_2': 'str', 'col_3': 'str', 'col_4': 'str', 'col_5': 'str'}\ndf.head(3):\n\\makecell[l]{Methods}  \\makecell[c]{Quality col_2 col_3 col_4 col_5\n            Modeling}     \\makecell[c]{Cost                        \n          Predicting} \\makecell[c]{Hardware                        \n               Aware}      \\makecell[c]{SLO                        ",
+          "ok": false,
+          "accessed_nodes": [
+            "2608.14575::tab:related_work"
+          ],
+          "section": "Held-out paper 2608.14575"
+        }
+      ],
+      "markdown": "| \\makecell[l]{Methods} | \\makecell[c]{Quality | | | | | | --- | --- | --- | --- | --- | --- | | Modeling} | \\makecell[c]{Cost | | | | | | Predicting} | \\makecell[c]{Hardware | | | | | | Aware} | \\makecell[c]{SLO | | | | | | Guarantee} | \\makecell[c]{Load | | | | | | Balancing} | | | | | | | FrugalGPT \\cite{chen2024frugalgpt} | \\ding{51} | \\ding{55} | \\ding{55} | \\ding{55} | \\ding{55} | | RouteLLM \\cite{ongroutellm} | \\ding{51} | \\ding{55} | \\ding{55} | \\ding{55} | \\ding{55} | | IRT-Router \\cite{song2025irt} | \\ding{51} | \\ding{55} | \\ding{55} | \\ding{55} | \\ding{55} | | CARROT \\cite{somerstep2025carrot} | \\ding{51} | \\ding{51} | \\ding{55} | \\ding{55} | \\ding{55} | | HW-Router | \\ding{51} | \\ding{51} | \\ding{51} | \\ding{51} | \\ding{51} |",
+      "parsed_grid": [
+        [
+          "\\makecell[l]{Methods}",
+          "\\makecell[c]{Quality",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Modeling}",
+          "\\makecell[c]{Cost",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Predicting}",
+          "\\makecell[c]{Hardware",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Aware}",
+          "\\makecell[c]{SLO",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Guarantee}",
+          "\\makecell[c]{Load",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Balancing}",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "FrugalGPT \\cite{chen2024frugalgpt}",
+          "\\ding{51}",
+          "\\ding{55}",
+          "\\ding{55}",
+          "\\ding{55}",
+          "\\ding{55}"
+        ],
+        [
+          "RouteLLM \\cite{ongroutellm}",
+          "\\ding{51}",
+          "\\ding{55}",
+          "\\ding{55}",
+          "\\ding{55}",
+          "\\ding{55}"
+        ],
+        [
+          "IRT-Router \\cite{song2025irt}",
+          "\\ding{51}",
+          "\\ding{55}",
+          "\\ding{55}",
+          "\\ding{55}",
+          "\\ding{55}"
+        ],
+        [
+          "CARROT \\cite{somerstep2025carrot}",
+          "\\ding{51}",
+          "\\ding{51}",
+          "\\ding{55}",
+          "\\ding{55}",
+          "\\ding{55}"
+        ],
+        [
+          "HW-Router",
+          "\\ding{51}",
+          "\\ding{51}",
+          "\\ding{51}",
+          "\\ding{51}",
+          "\\ding{51}"
+        ]
+      ]
+    },
+    {
+      "node_id": "2608.25992::tab:ablation_predictor",
+      "node_type": "TABLE",
+      "paper_id": "2608.25992",
+      "title": "Table (tab:ablation_predictor)",
+      "caption": "Offline ablation of progress predictor components on HumanEval Plus. Lower MAE indicates more accurate progress prediction.",
+      "mentions": [
+        "Table \\ref{tab:ablation_predictor} reports the prediction error of different predictor variants."
+      ],
+      "observations": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Offline ablation progress predictor components Lower MAE",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2608.25992"
+          },
+          "observation": "- 2608.25992::tab:ablation_predictor (TABLE, paper=2608.25992, score=52.337954): Table (tab:ablation_predictor) Offline ablation of progress predictor components on HumanEval Plus. Lower MAE indicates more accurate progress prediction. | Predictor Variant | MAE | $\\Delta$ MAE | | --- | --- | --- | | Structured path only | 0.0967 | +0.0247 | | Semantic path only | 0.0788 | +0.0068 | | Dual paths,...\ncolumns=['Predictor Variant', 'MAE', '$\\\\Delta$ MAE']\npreview (first 2 rows):\n   Predictor Variant    MAE  $\\Delta$ MAE\nStructured path only 0.0967        0.0247\n  Semantic path only 0.0788        0.0068\n- 2608.25992::tab:ablation_routing (TABLE, paper=2608.25992, score=19.745462): Table (tab:ablation_routing) Ablation of online routing components on HumanEval Plus. | Configuration | Pass (%) | Energy (J) | | --- | --- | --- | | Full ProgRouter | 93.0 | 4,796 | | w/o predictor | 89.0 | 4,785 | | Structured path only | 90.9 | 4,400 | | Semantic path only | 87.2 | 4,784 | | w/o multi-view scorer...\ncolumns=['Configuration', 'Pass (%)', 'Energy (J)']\npreview (first 2 rows):\n  Configuration  Pass (%)  Energy (J)\nFull ProgRouter      93.0      4796.0\n  w/o predictor      89.0      4785.0\n- 2608.25992::tab:results_all (TABLE, paper=2608.25992, score=0.0): Table (tab:results_all) Main benchmark results on HumanEval Plus \\cite{Liu2023Code}, MBPP \\cite{Austin2021Program}, MATH-500 \\cite{Hendrycks2021Measuring}, and ASQA datasets \\cite{Stelmakh2022ASQA}. Green highlights all methods that satisfy the long-term system operating cost efficiency requirements $\\widetilde{E}$,...\ncolumns=[]\npreview (first 2 rows):\nEmpty DataFrame\nColumns: []\nIndex: []\n- 2608.25992::tab:notations (TABLE, paper=2608.25992, score=0.0): Table (tab:notations) Key notations.\ncolumns=[]\npreview (first 2 rows):\nEmpty DataFrame\nColumns: []\nIndex: []",
+          "ok": true,
+          "accessed_nodes": [
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:results_all",
+            "2608.25992::tab:notations"
+          ],
+          "section": "Held-out paper 2608.25992"
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2608.25992::tab:ablation_predictor",
+            "python_code": "a = float(df.loc[df['Predictor Variant'].astype(str).str.strip() == 'Dual paths', 'MAE'].dropna().iloc[0])\nb = float(df.loc[df['Predictor Variant'].astype(str).str.strip() == 'Dual paths', '$\\Delta$ MAE'].dropna().iloc[0])\nresult = round(a, 4), round(b, 4)"
+          },
+          "observation": "Table Python execution error: IndexError: single positional indexer is out-of-bounds\ncolumns=['Predictor Variant', 'MAE', '$\\\\Delta$ MAE'] | dtypes={'Predictor Variant': 'str', 'MAE': 'float64', '$\\\\Delta$ MAE': 'float64'}\ndf.head(3):\n        Predictor Variant    MAE  $\\Delta$ MAE\n     Structured path only 0.0967        0.0247\n       Semantic path only 0.0788        0.0068\nDual paths, mean-combined 0.0843        0.0123",
+          "ok": false,
+          "accessed_nodes": [
+            "2608.25992::tab:ablation_predictor"
+          ],
+          "section": "Held-out paper 2608.25992"
+        }
+      ],
+      "markdown": "| Predictor Variant | MAE | $\\Delta$ MAE | | --- | --- | --- | | Structured path only | 0.0967 | +0.0247 | | Semantic path only | 0.0788 | +0.0068 | | Dual paths, mean-combined | 0.0843 | +0.0123 | | Dual paths + meta-learner | 0.0720 | 0 |",
+      "parsed_grid": [
+        [
+          "Predictor Variant",
+          "MAE",
+          "$\\Delta$ MAE"
+        ],
+        [
+          "Structured path only",
+          "0.0967",
+          "+0.0247"
+        ],
+        [
+          "Semantic path only",
+          "0.0788",
+          "+0.0068"
+        ],
+        [
+          "Dual paths, mean-combined",
+          "0.0843",
+          "+0.0123"
+        ],
+        [
+          "Dual paths + meta-learner",
+          "0.0720",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "section_traces": [
+    {
+      "section": "Held-out paper 2304.12244",
+      "paper_id": "2304.12244",
+      "steps": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Performance details different checkpoints",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2304.12244"
+          },
+          "observation": "- 2304.12244::tab:ablatio_ckpt (TABLE, paper=2304.12244, score=10.178295): Table (tab:ablatio_ckpt) Performance details of different checkpoints. | Model | Epoch | Avg. | MMLU | ARC | HellaSwag | TruthfulQA | HumanEval | GSM8k | AlpacaEval | MT-Bench | WizardEval | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | WizardLM-13b | 2.50 | 57.92 | 52.50 | 56.83 | 78.6...\ncolumns=['Model', 'Epoch', 'Avg.', 'MMLU', 'ARC', 'HellaSwag', 'TruthfulQA', 'HumanEval', 'GSM8k', 'AlpacaEval', 'MT-Bench', 'WizardEval']\npreview (first 2 rows):\n       Model  Epoch  Avg.  MMLU   ARC  HellaSwag  TruthfulQA  HumanEval  GSM8k  AlpacaEval  MT-Bench  WizardEval\nWizardLM-13b   2.50 57.92 52.50 56.83      78.63       49.72       22.8  35.81       74.09      6.27        88.2\nWizardLM-13b   2.75 58.24 50.64 58.33      80.25       49.80       23.4  35.66       73.62      6.40        88.5\n- 2304.12244::tab:ablatio (TABLE, paper=2304.12244, score=2.077572): Table (tab:ablatio) WizardLM with different data seed, data size, evol model, and base model size. | Model | Avg. | MMLU | ARC | HellaSwag | TruthfulQA | HumanEval | GSM8k | AlpacaEval | MT-Bench | WizardEval | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | WizardLM-13b | 58.96 | 52.92 | 57.25...\ncolumns=['Model', 'Avg.', 'MMLU', 'ARC', 'HellaSwag', 'TruthfulQA', 'HumanEval', 'GSM8k', 'AlpacaEval', 'MT-Bench', 'WizardEval']\npreview (first 2 rows):\n                       Model  Avg.  MMLU   ARC  HellaSwag  TruthfulQA  HumanEval  GSM8k  AlpacaEval  MT-Bench  WizardEval\n                WizardLM-13b 58.96 52.92 57.25      80.88       50.55       24.0  37.15       75.31      6.35        89.1\nWizardLM-13b (ShareGPT Seed) 61.87 50.92 60.24      81.39       54.56       25.0  31.46       86.32      6.76        99.3\n- 2304.12244::tab:all_models (TABLE, paper=2304.12244, score=1.925366): Table (tab:all_models) Performance comparison of ChatGPT-3.5, open-source baselines, and WizardLM-13b. | Model | Avg. | MMLU | ARC | HellaSwag | TruthfulQA | HumanEval | GSM8k | AlpacaEval | MT-Bench | WizardEval | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | ChatGPT-3.5 | 76.15 | 70.0 | 85....\ncolumns=['Model', 'Avg.', 'MMLU', 'ARC', 'HellaSwag', 'TruthfulQA', 'HumanEval', 'GSM8k', 'AlpacaEval', 'MT-Bench', 'WizardEval']\npreview (first 2 rows):\n      Model  Avg.  MMLU  ARC  HellaSwag  TruthfulQA  HumanEval  GSM8k  AlpacaEval  MT-Bench  WizardEval\nChatGPT-3.5 76.15 70.00 85.2      85.50       47.00       48.1  80.80       89.37      7.94       100.0\n Alpaca-13b 43.44 46.63 51.2      76.31       41.62        9.2   8.35       33.25      4.78        76.6\n- 2304.12244::tab:diff_lablers (TABLE, paper=2304.12244, score=0.0): Table (tab:diff_lablers) Use ChatGPT, GPT-4, human to measure the instruction difficulty. |  | ShareGPT | Alpaca | C1 | C2 | C3 | C4 | | --- | --- | --- | --- | --- | --- | --- | | GPT-3.5 | 4.63 | 3.00 | 5.48 | 6.35 | 6.84 | 7.08 | | GPT-4 | 4.31 | 2.69 | 4.68 | 4.90 | 5.37 | 5.54 | | Human | 4.55 | 3.15 | 5.51 | 5...\ncolumns=['col_0', 'ShareGPT', 'Alpaca', 'C1', 'C2', 'C3', 'C4']\npreview (first 2 rows):\n  col_0  ShareGPT  Alpaca   C1   C2   C3   C4\nGPT-3.5      4.63    3.00 5.48 6.35 6.84 7.08\n  GPT-4      4.31    2.69 4.68 4.90 5.37 5.54",
+          "ok": true,
+          "cost": 0.05,
+          "accessed_nodes": [
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:all_models",
+            "2304.12244::tab:diff_lablers"
+          ],
+          "step": 1,
+          "tool": "search_nodes",
+          "nodes": [
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:all_models",
+            "2304.12244::tab:diff_lablers"
+          ]
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2304.12244::tab:ablatio_ckpt",
+            "python_code": "a = float(df.loc[df['Model'].astype(str).str.strip() == 'WizardLM-13b', 'Avg.'].dropna().iloc[0])\nb = float(df.loc[df['Model'].astype(str).str.strip() == 'WizardLM-13b', 'WizardEval'].dropna().iloc[0])\nresult = (a, b)"
+          },
+          "observation": "Table [2304.12244::tab:ablatio_ckpt] columns=['Model', 'Epoch', 'Avg.', 'MMLU', 'ARC', 'HellaSwag', 'TruthfulQA', 'HumanEval', 'GSM8k', 'AlpacaEval', 'MT-Bench', 'WizardEval']\nresult: [57.92, 88.2]",
+          "ok": true,
+          "cost": 0.1,
+          "accessed_nodes": [
+            "2304.12244::tab:ablatio_ckpt"
+          ],
+          "step": 2,
+          "tool": "query_table_python",
+          "nodes": [
+            "2304.12244::tab:ablatio_ckpt"
+          ]
+        }
+      ],
+      "cited_nodes": [
+        "2304.12244::tab:ablatio_ckpt"
+      ],
+      "vlm_calls": 0,
+      "total_cost": 0.15
+    },
+    {
+      "section": "Held-out paper 2402.07314",
+      "paper_id": "2402.07314",
+      "steps": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "evaluation results IPO-aligned models different KL",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2402.07314"
+          },
+          "observation": "- 2402.07314::tab:ipo_search (TABLE, paper=2402.07314, score=23.151977): Table (tab:ipo_search) The evaluation results of the IPO-aligned models under different KL coefficients. For the first 4 win rates, we use the LLaMA3-8B-based preference model to conduct head-to-head comparisons on the hand-out test set from Ultra-feedback with 3K prompts. | Models | v.s. SFT | v.s. $\\eta=0.1$ | v.s...\ncolumns=['Models', 'v.s. SFT', 'v.s. $\\\\eta=0.1$', 'v.s. $\\\\eta=0.5$', 'v.s. $\\\\eta=1.0$', 'AlpacaEval2']\npreview (first 2 rows):\n                Models v.s. SFT  v.s. $\\eta=0.1$  v.s. $\\eta=0.5$  v.s. $\\eta=1.0$  AlpacaEval2\n                   SFT    $0.5$            0.121            0.205            0.231         4.63\nOffline-IPO-$\\eta=0.1$    0.879            0.500            0.673            0.769         9.36\n- 2402.07314::full (TABLE, paper=2402.07314, score=11.04628): Table (full) The evaluation results of the models from different RLHF algorithms. The gold win rates are computed on the hand-out test set from Ultra-feedback with 3K prompts, with the Offline DPO model as the reference. Details of AlpacaEval2 can be found in \\citet{dubois2023alpacafarm}. | Models | Settings | Gold ...\ncolumns=['Models', 'Settings', 'Gold WR v.s. IPO', 'AlpacaEval2 WR']\npreview (first 2 rows):\n     Models Settings  Gold WR v.s. IPO  AlpacaEval2 WR\n        SFT        -             0.121            4.63\nOffline DPO  Offline             0.410            9.33\n- 2402.07314::tab:notation (TABLE, paper=2402.07314, score=2.070052): Table (tab:notation) The table of notations used in this paper. | Notation | Description | | --- | --- | | $\\dotprod{z_1,z_2}$ | The inner product of two vectors $z_1^\\top z_2$. | | $\\norm{z}_{\\Sigma}$ | The induced norm $\\sqrt{z^\\top \\Sigma z}$. | | $\\cX, \\cA$ | The state (prompt) space and the action (response) sp...\ncolumns=['Notation', 'Description']\npreview (first 2 rows):\n           Notation                                      Description\n$\\dotprod{z_1,z_2}$ The inner product of two vectors $z_1^\\top z_2$.\n$\\norm{z}_{\\Sigma}$       The induced norm $\\sqrt{z^\\top \\Sigma z}$.\n- 2402.07314::tab:hyper_exp_aux (TABLE, paper=2402.07314, score=1.874631): Table (tab:hyper_exp_aux) Hyper-parameters for reward modeling and preference model construction. | Models | Hyper-parameter | Value | | --- | --- | --- | |  | Learning rate | $1 \\times 10^{-5}$ | |  | Scheduler | Cosine decay with 0.03 warm-up | | Reward model with Gemma-2B-it | Epoch | 1 | |  | Batch size | 256 | ...\ncolumns=['Models', 'Hyper-parameter', 'Value']\npreview (first 2 rows):\nModels Hyper-parameter                          Value\n         Learning rate             $1 \\times 10^{-5}$\n             Scheduler Cosine decay with 0.03 warm-up\n- 2402.07314::tab:pref_and_bt (TABLE, paper=2402.07314, score=0.0): Table (tab:pref_and_bt) Comparison of the test accuracy between the BT-based reward model and the preference model. The reward model and preference model are trained with the same base model and preference dataset, where the details are deferred to Section \\ref{sec:exp}. We evaluate the model on Reward-Bench \\citep{...\ncolumns=['Base Model', 'Method', 'Chat', 'Chat Hard', 'Safety', 'Reasoning']\npreview (first 2 rows):\n Base Model     Method  Chat  Chat Hard  Safety  Reasoning\nGemma-2B-it         BT  95.0       40.8    81.2       74.2\nGemma-2B-it Preference  96.0       40.5    82.8       80.7",
+          "ok": true,
+          "cost": 0.05,
+          "accessed_nodes": [
+            "2402.07314::tab:ipo_search",
+            "2402.07314::full",
+            "2402.07314::tab:notation",
+            "2402.07314::tab:hyper_exp_aux",
+            "2402.07314::tab:pref_and_bt"
+          ],
+          "step": 1,
+          "tool": "search_nodes",
+          "nodes": [
+            "2402.07314::tab:ipo_search",
+            "2402.07314::full",
+            "2402.07314::tab:notation",
+            "2402.07314::tab:hyper_exp_aux",
+            "2402.07314::tab:pref_and_bt"
+          ]
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2402.07314::tab:ipo_search",
+            "python_code": "a = float(df.loc[df['Models'].astype(str).str.strip() == 'LLaMA3-8B-based pref', 'v.s. SFT'].dropna().iloc[0])\nb = float(df.loc[df['Models'].astype(str).str.strip() == 'LLaMA3-8B-based pref', 'v.s. $\\eta=0.1$'].dropna().iloc[0])\nresult = round(a, 4)"
+          },
+          "observation": "Table Python execution error: IndexError: single positional indexer is out-of-bounds\ncolumns=['Models', 'v.s. SFT', 'v.s. $\\\\eta=0.1$', 'v.s. $\\\\eta=0.5$', 'v.s. $\\\\eta=1.0$', 'AlpacaEval2'] | dtypes={'Models': 'str', 'v.s. SFT': 'str', 'v.s. $\\\\eta=0.1$': 'float64', 'v.s. $\\\\eta=0.5$': 'float64', 'v.s. $\\\\eta=1.0$': 'float64', 'AlpacaEval2': 'float64'}\ndf.head(3):\n                Models v.s. SFT  v.s. $\\eta=0.1$  v.s. $\\eta=0.5$  v.s. $\\eta=1.0$  AlpacaEval2\n                   SFT    $0.5$            0.121            0.205            0.231         4.63\nOffline-IPO-$\\eta=0.1$    0.879            0.500            0.673            0.769         9.36\nOffline-IPO-$\\eta=0.5$    0.795            0.327            0.500            0.632         6.86",
+          "ok": false,
+          "cost": 0.1,
+          "accessed_nodes": [
+            "2402.07314::tab:ipo_search"
+          ],
+          "step": 2,
+          "tool": "query_table_python",
+          "nodes": [
+            "2402.07314::tab:ipo_search"
+          ]
+        }
+      ],
+      "cited_nodes": [
+        "2402.07314::tab:ipo_search"
+      ],
+      "vlm_calls": 0,
+      "total_cost": 0.15
+    },
+    {
+      "section": "Held-out paper 2402.18571",
+      "paper_id": "2402.18571",
+      "steps": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Comparison different RLHF algorithms Multi-objective rewards if algorithm considers",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2402.18571"
+          },
+          "observation": "- 2402.18571::tab:comp (TABLE, paper=2402.18571, score=36.913352): Table (tab:comp) Comparison among different RLHF algorithms. Multi-objective rewards: if the algorithm considers multiple reward objectives. Preference arithmetic: if the model allows for arithmetic control of the preference. Single model: if the algorithm can handle different preferences with a single LLM. Feasibil...\ncolumns=['Alignment Methods', 'Multi-objective Rewards', 'Preference Arithmetic', 'Single Model', 'Feasibility Guarantee']\npreview (first 2 rows):\n               Alignment Methods Multi-objective Rewards Preference Arithmetic Single Model Feasibility Guarantee\nPPO \\citep{schulman2017proximal}               \\ding{55}             \\ding{55}    \\ding{51}             \\ding{51}\n  DPO \\citep{rafailov2023direct}               \\ding{55}             \\ding{55}    \\ding{51}             \\ding{51}",
+          "ok": true,
+          "cost": 0.05,
+          "accessed_nodes": [
+            "2402.18571::tab:comp"
+          ],
+          "step": 1,
+          "tool": "search_nodes",
+          "nodes": [
+            "2402.18571::tab:comp"
+          ]
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2402.18571::tab:comp",
+            "python_code": "a = str(df.loc[df['Multi-objective Rewards'].astype(bool).idxmax(), 'Alignment Methods']); b = float(df.loc[df['Multi-objective Rewards'].astype(bool).idxmax(), 'Single Model']); result = (a, b)"
+          },
+          "observation": "Table Python execution error: ValueError: could not convert string to float: '\\\\ding{51}'\ncolumns=['Alignment Methods', 'Multi-objective Rewards', 'Preference Arithmetic', 'Single Model', 'Feasibility Guarantee'] | dtypes={'Alignment Methods': 'str', 'Multi-objective Rewards': 'str', 'Preference Arithmetic': 'str', 'Single Model': 'str', 'Feasibility Guarantee': 'str'}\ndf.head(3):\n                   Alignment Methods Multi-objective Rewards Preference Arithmetic Single Model Feasibility Guarantee\n    PPO \\citep{schulman2017proximal}               \\ding{55}             \\ding{55}    \\ding{51}             \\ding{51}\n      DPO \\citep{rafailov2023direct}               \\ding{55}             \\ding{55}    \\ding{51}             \\ding{51}\nReward Soup \\citep{rame2023rewarded}               \\ding{51}             \\ding{51}    \\ding{55}             \\ding{51}",
+          "ok": false,
+          "cost": 0.1,
+          "accessed_nodes": [
+            "2402.18571::tab:comp"
+          ],
+          "step": 2,
+          "tool": "query_table_python",
+          "nodes": [
+            "2402.18571::tab:comp"
+          ]
+        }
+      ],
+      "cited_nodes": [
+        "2402.18571::tab:comp"
+      ],
+      "vlm_calls": 0,
+      "total_cost": 0.15
+    },
+    {
+      "section": "Held-out paper 2410.12096",
+      "paper_id": "2410.12096",
+      "steps": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Accuracy results (%) under supervised learning setting best second-best",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2410.12096"
+          },
+          "observation": "- 2410.12096::tab:TAGs (TABLE, paper=2410.12096, score=26.821252): Table (tab:TAGs) Accuracy results (%) under supervised learning setting. The \\colorbox{cyan!30}{best} and \\colorbox{lightgray}{second-best} results are highlighted with distinct background colors. |  | {Instagram} | {Pubmed} | {ogbn-arxiv} | | --- | --- | --- | --- | | GCN | 63.79 | 78.98 | 71.82 | | GAT | 63.74 | 7...\ncolumns=['col_0', '{Instagram}', '{Pubmed}', '{ogbn-arxiv}']\npreview (first 2 rows):\ncol_0 {Instagram} {Pubmed} {ogbn-arxiv}\n  GCN       63.79    78.98        71.82\n  GAT       63.74    76.93        71.85\n- 2410.12096::tab:gslWStr (TABLE, paper=2410.12096, score=7.985107): Table (tab:gslWStr) Accuracy ± STD comparison (%) under the standard setting of transductive node classification task in the Topology Refinement (TR) scenario, which means the original graph structure is available for each method. The highest results are highlighted with bold, while the second highest results are ma...\ncolumns=['col_0', 'Cora', 'Instagram', 'Pubmed', 'ogbn-arxiv']\npreview (first 2 rows):\n    col_0             Cora        Instagram           Pubmed       ogbn-arxiv\nEdge Hom.             0.81             0.10             0.80             0.65\n      GCN $87.36 \\pm 1.60$ $63.79 \\pm 0.08$ $78.98 \\pm 0.35$ $71.82 \\pm 0.27$\n- 2410.12096::tabdatasets (TABLE, paper=2410.12096, score=7.080561): Table (tabdatasets) Statistics of all datasets, including the number of nodes and edges, the average node degree, the average number of tokens in the textual descriptions associated with nodes, the number of classes, the training ratio in the supervised setting, the node text, the domains and tasks they belong to. |...\ncolumns=['Dataset', '\\\\# Nodes', '\\\\# Edges', 'Avg. \\\\# Deg', 'Avg. \\\\# Tok', '\\\\# Classes', '\\\\# Train', 'Node Text', 'Domain', 'Group']\npreview (first 2 rows):\n  Dataset  \\# Nodes  \\# Edges  Avg. \\# Deg  Avg. \\# Tok  \\# Classes  \\# Train      Node Text   Domain          Group\nInstagram   11339.0  144010.0         25.4        59.25         2.0      10.0 User’s profile   Social heterophilious\n   Pubmed   19717.0   44338.0          4.5       468.56         3.0       0.3  Paper content Citation    homophilous\n- 2410.12096::aptab:paraLLM (TABLE, paper=2410.12096, score=6.638813): Table (aptab:paraLLM) Hyper-parameter search space of all implemented LLM-based graph learning approaches. | Algorithm | Hyper-parameter | Search Space | | --- | --- | --- | | DeBERTa \\cite{he2020deberta} | number of layers | 2, 3, 4 | |  | hidden size | 64, 128 ,256 | |  | dropout | 0.3, 0.5, 0.6 | | RoBERTa \\cite{...\ncolumns=['Algorithm', 'Hyper-parameter', 'Search Space']\npreview (first 2 rows):\n                   Algorithm  Hyper-parameter Search Space\nDeBERTa \\cite{he2020deberta} number of layers      2, 3, 4\n                                  hidden size 64, 128 ,256\n- 2410.12096::tab:gslWOStr (TABLE, paper=2410.12096, score=6.453527): Table (tab:gslWOStr) Accuracy $\\pm$ STD comparison (%) under the standard setting of the transductive node classification task in the Topology Inference (TI) scenario, which means the original graph structure is not available for each method. \"OOM\" denotes out of memory. |  | Pubmed | ogbn-arxiv | Instagram | | --- ...\ncolumns=['col_0', 'Pubmed', 'ogbn-arxiv', 'Instagram']\npreview (first 2 rows):\n                   col_0           Pubmed       ogbn-arxiv        Instagram\n                     MLP $73.00 \\pm 0.30$ $55.21 \\pm 0.11$ $63.41 \\pm 0.40$\n$\\textnormal{GCN}_{knn}$ $69.23 \\pm 0.49$ $55.21 \\pm 0.22$ $63.71 \\pm 0.30$",
+          "ok": true,
+          "cost": 0.05,
+          "accessed_nodes": [
+            "2410.12096::tab:TAGs",
+            "2410.12096::tab:gslWStr",
+            "2410.12096::tabdatasets",
+            "2410.12096::aptab:paraLLM",
+            "2410.12096::tab:gslWOStr"
+          ],
+          "step": 1,
+          "tool": "search_nodes",
+          "nodes": [
+            "2410.12096::tab:TAGs",
+            "2410.12096::tab:gslWStr",
+            "2410.12096::tabdatasets",
+            "2410.12096::aptab:paraLLM",
+            "2410.12096::tab:gslWOStr"
+          ]
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2410.12096::tab:TAGs",
+            "python_code": "a = float(df.loc[df['col_0'].astype(str).str.strip() == 'GCN', '{Pubmed}'].dropna().iloc[0])\nb = float(df.loc[df['col_0'].astype(str).str.strip() == 'GAT', '{Pubmed}'].dropna().iloc[0])\nresult = ('GCN', a) if a > b else ('GAT', b)"
+          },
+          "observation": "Table [2410.12096::tab:TAGs] columns=['col_0', '{Instagram}', '{Pubmed}', '{ogbn-arxiv}']\nresult: [\"GCN\", 78.98]",
+          "ok": true,
+          "cost": 0.1,
+          "accessed_nodes": [
+            "2410.12096::tab:TAGs"
+          ],
+          "step": 2,
+          "tool": "query_table_python",
+          "nodes": [
+            "2410.12096::tab:TAGs"
+          ]
+        }
+      ],
+      "cited_nodes": [
+        "2410.12096::tab:TAGs"
+      ],
+      "vlm_calls": 0,
+      "total_cost": 0.15
+    },
+    {
+      "section": "Held-out paper 2503.09516",
+      "paper_id": "2503.09516",
+      "steps": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "performance Ours retrieved token loss masking",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2503.09516"
+          },
+          "observation": "- 2503.09516::tab:loss-mask (TABLE, paper=2503.09516, score=39.253914): Table (tab:loss-mask) The performance of \\Ours with and without retrieved token loss masking. The LLM trained with retrieved token loss masking achieves consistently better performance. (LLM: Qwen2.5-7b-base; RL: PPO) | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\n         Method    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\n  \\Ours w. mask 0.480     0.638  0.457     0.433  0.382    0.196      0.432 0.431\n\\Ours w.o. mask 0.388     0.567  0.391     0.325  0.321    0.108      0.304 0.343\n- 2503.09516::tab:apx:loss-mask (TABLE, paper=2503.09516, score=37.321751): Table (tab:apx:loss-mask) The performance of \\Ours with and without retrieved token loss masking. The LLM trained with retrieved token loss masking achieves consistently better performance. (RL: PPO) | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --- | --- | --- | --...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\n         Method   NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\nQwen2.5-7b-Base  NaN       NaN    NaN       NaN    NaN      NaN        NaN   NaN\n  \\Ours w. mask 0.48     0.638  0.457     0.433  0.382    0.196      0.432 0.431\n- 2503.09516::tab:apx:topk (TABLE, paper=2503.09516, score=10.03386): Table (tab:apx:topk) The number of retrieved passages study in \\Ours training. (LLM: Qwen2.5-7b-base; RL: PPO) | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | topk=1 | 0.426 | 0.614 | 0.422 | 0.393 | 0.296 | 0.146 | 0.328 | ...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\nMethod    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\ntopk=1 0.426     0.614  0.422     0.393  0.296    0.146      0.328 0.375\ntopk=3 0.480     0.638  0.457     0.433  0.382    0.196      0.432 0.431\n- 2503.09516::tab:ppo-grpo (TABLE, paper=2503.09516, score=5.848989): Table (tab:ppo-grpo) The performance results of \\Ours with PPO and GRPO on seven datasets. | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | Qwen2.5-7b-Base/Instruct |  |  |  |  |  |  |  |  | | \\Ours-base (GRPO) | 0.395 | 0.56...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\n                  Method    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\nQwen2.5-7b-Base/Instruct   NaN       NaN    NaN       NaN    NaN      NaN        NaN   NaN\n       \\Ours-base (GRPO) 0.395      0.56  0.388     0.326  0.297    0.125       0.36  0.35\n- 2503.09516::tab:apx:grpo-size (TABLE, paper=2503.09516, score=5.281002): Table (tab:apx:grpo-size) The group size study of \\Ours (GRPO) on seven datasets. (LLM: Qwen2.5-7b-base) | Method | NQ | TriviaQA | PopQA | HotpotQA | 2wiki | Musique | Bamboogle | Avg. | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | size=1 | 0.463 | 0.605 | 0.449 | 0.392 | 0.413 | 0.163 | 0.384 | 0.410 ...\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.']\npreview (first 2 rows):\nMethod    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\nsize=1 0.463     0.605  0.449     0.392  0.413    0.163      0.384 0.410\nsize=3 0.385     0.580  0.396     0.329  0.333    0.117      0.400 0.363",
+          "ok": true,
+          "cost": 0.05,
+          "accessed_nodes": [
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:ppo-grpo",
+            "2503.09516::tab:apx:grpo-size"
+          ],
+          "step": 1,
+          "tool": "search_nodes",
+          "nodes": [
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:ppo-grpo",
+            "2503.09516::tab:apx:grpo-size"
+          ]
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2503.09516::tab:loss-mask",
+            "python_code": "a = float(df.loc[df['Method'].astype(str).str.strip() == '\\Ours w. mask', 'Avg.'].dropna().iloc[0])\nb = float(df.loc[df['Method'].astype(str).str.strip() == '\\Ours w/o mask', 'Avg.'].dropna().iloc[0])\nresult = ('\\Ours with retrieved token loss masking', a) if a > b else ('\\Ours without retrieved token loss masking', b)"
+          },
+          "observation": "Table Python execution error: IndexError: single positional indexer is out-of-bounds\ncolumns=['Method', 'NQ', 'TriviaQA', 'PopQA', 'HotpotQA', '2wiki', 'Musique', 'Bamboogle', 'Avg.'] | dtypes={'Method': 'str', 'NQ': 'float64', 'TriviaQA': 'float64', 'PopQA': 'float64', 'HotpotQA': 'float64', '2wiki': 'float64', 'Musique': 'float64', 'Bamboogle': 'float64', 'Avg.': 'float64'}\ndf.head(3):\n         Method    NQ  TriviaQA  PopQA  HotpotQA  2wiki  Musique  Bamboogle  Avg.\n  \\Ours w. mask 0.480     0.638  0.457     0.433  0.382    0.196      0.432 0.431\n\\Ours w.o. mask 0.388     0.567  0.391     0.325  0.321    0.108      0.304 0.343",
+          "ok": false,
+          "cost": 0.1,
+          "accessed_nodes": [
+            "2503.09516::tab:loss-mask"
+          ],
+          "step": 2,
+          "tool": "query_table_python",
+          "nodes": [
+            "2503.09516::tab:loss-mask"
+          ]
+        }
+      ],
+      "cited_nodes": [
+        "2503.09516::tab:loss-mask"
+      ],
+      "vlm_calls": 0,
+      "total_cost": 0.15
+    },
+    {
+      "section": "Held-out paper 2504.20595",
+      "paper_id": "2504.20595",
+      "steps": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Ablation training data---nDCG@10 BRIGHT performance models trained",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2504.20595"
+          },
+          "observation": "- 2504.20595::tab:abl_data (TABLE, paper=2504.20595, score=19.523905): Table (tab:abl_data) Ablation on the training data---nDCG@10 BRIGHT performance with models trained on different data sources. Each model is trained for 1000 steps using \\base as the initial checkpoint. ``Public'' stands for data from existing training datasets. \\HQ, \\VL, and \\EQ refer to hard queries, varied-length...\ncolumns=['col_0', 'StackExchange', 'col_2', 'col_3', 'col_4', 'col_5', 'col_6', 'col_7', 'Coding', 'col_9', 'Theorem-based', 'col_11', 'col_12', 'Avg.']\npreview (first 2 rows):\n                       col_0 StackExchange  col_2 col_3 col_4 col_5  col_6 col_7 Coding col_9 Theorem-based col_11 col_12  Avg.\n                                      Bio. Earth. Econ.  Psy.  Rob. Stack.  Sus.  Leet.  Pony          AoPS TheoQ. TheoT.   NaN\nEvaluate with original query                                                                                                NaN\n- 2504.20595::tab:decompose (TABLE, paper=2504.20595, score=16.255557): Table (tab:decompose) Comparison between using an information-rich long query and 3 decomposed short queries. Both methods used GPT4 for query rewriting and decomposition. | Query Type | Num. | BRIGHT nDCG@10 |  | | --- | --- | --- | --- | |  | Queries | Nomic-v1.5 | GRIT-7B | | Original Query | 1 | 0.121 | 0.204 | ...\ncolumns=['Query Type', 'Num.', 'BRIGHT nDCG@10', 'col_3']\npreview (first 2 rows):\n    Query Type    Num. BRIGHT nDCG@10   col_3\n               Queries     Nomic-v1.5 GRIT-7B\nOriginal Query       1          0.121   0.204\n- 2504.20595::tab:app_abl_data (TABLE, paper=2504.20595, score=15.108767): Table (tab:app_abl_data) Ablation on the training data. We show the nDCG@10 BRIGHT performance with models trained on different data sources. Each model is trained for 1000 steps. \\base is the base auto-regressive LLM we use as the init checkpoint. When used as an embedding model, we use a bi-directional attention m...\ncolumns=['col_0', 'StackExchange', 'col_2', 'col_3', 'col_4', 'col_5', 'col_6', 'col_7', 'Coding', 'col_9', 'Theorem-based', 'col_11', 'col_12', 'Avg.']\npreview (first 2 rows):\n                  col_0 StackExchange  col_2 col_3 col_4 col_5  col_6 col_7 Coding col_9 Theorem-based col_11 col_12  Avg.\n                                 Bio. Earth. Econ.  Psy.  Rob. Stack.  Sus.  Leet.  Pony          AoPS TheoQ. TheoT.   NaN\nw/o CoT query rewriting                                                                                                NaN\n- 2504.20595::tab:main_bright (TABLE, paper=2504.20595, score=10.019594): Table (tab:main_bright) Reasoning-intensive information retrieval performance on BRIGHT. ``\\$'' denotes baselines that perform pointwise LLM reranking on the top-K documents retrieved by a retriever. ``+ BM25 (Hybrid)'' refers to a hybrid version of \\modelname, where we combine the similarity scores from \\modelname ...\ncolumns=[]\npreview (first 2 rows):\nEmpty DataFrame\nColumns: []\nIndex: []\n- 2504.20595::tab:oracle_bright (TABLE, paper=2504.20595, score=8.910784): Table (tab:oracle_bright) Reasoning-intensive information retrieval performance on BRIGHT measured by nDCG@10 of an oracle reranker that has access to the ground-truth query-document relevance scores. We highlight proprietary models with a gray background. ``Hybrid (BM25)'' refers to a hybrid version of \\modelname, ...\ncolumns=['col_0', 'StackExchange', 'col_2', 'col_3', 'col_4', 'col_5', 'col_6', 'col_7', 'Coding', 'col_9', 'Theorem-based', 'col_11', 'col_12', 'Avg.']\npreview (first 2 rows):\n                       col_0 StackExchange  col_2 col_3 col_4 col_5  col_6 col_7 Coding col_9 Theorem-based col_11 col_12  Avg.\n                                      Bio. Earth. Econ.  Psy.  Rob. Stack.  Sus.  Leet.  Pony          AoPS TheoQ. TheoT.   NaN\nEvaluate with original query                                                                                                NaN",
+          "ok": true,
+          "cost": 0.05,
+          "accessed_nodes": [
+            "2504.20595::tab:abl_data",
+            "2504.20595::tab:decompose",
+            "2504.20595::tab:app_abl_data",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:oracle_bright"
+          ],
+          "step": 1,
+          "tool": "search_nodes",
+          "nodes": [
+            "2504.20595::tab:abl_data",
+            "2504.20595::tab:decompose",
+            "2504.20595::tab:app_abl_data",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:oracle_bright"
+          ]
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2504.20595::tab:abl_data",
+            "python_code": "a = float(df.loc[df['col_0'].astype(str).str.strip() == 'StackExchange', 'Avg.'].dropna().iloc[0])\nb = df.loc[df['col_0'].astype(str).str.strip() == 'StackExchange', 'col_7'].dropna().iloc[0]\nresult = round(a, 4)"
+          },
+          "observation": "Table Python execution error: IndexError: single positional indexer is out-of-bounds\ncolumns=['col_0', 'StackExchange', 'col_2', 'col_3', 'col_4', 'col_5', 'col_6', 'col_7', 'Coding', 'col_9', 'Theorem-based', 'col_11', 'col_12', 'Avg.'] | dtypes={'col_0': 'str', 'StackExchange': 'str', 'col_2': 'str', 'col_3': 'str', 'col_4': 'str', 'col_5': 'str', 'col_6': 'str', 'col_7': 'str', 'Coding': 'str', 'col_9': 'str', 'Theorem-based': 'str', 'col_11': 'str', 'col_12': 'str', 'Avg.': 'float64'}\ndf.head(3):\n                       col_0 StackExchange  col_2 col_3 col_4 col_5  col_6 col_7 Coding col_9 Theorem-based col_11 col_12  Avg.\n                                      Bio. Earth. Econ.  Psy.  Rob. Stack.  Sus.  Leet.  Pony          AoPS TheoQ. TheoT.   NaN\nEvaluate with original query                                                                                                NaN\n                       \\base          12.5    6.5   7.7   7.7   3.9    7.5   8.6   22.0  17.1          10.5    7.4    2.0   9.5",
+          "ok": false,
+          "cost": 0.1,
+          "accessed_nodes": [
+            "2504.20595::tab:abl_data"
+          ],
+          "step": 2,
+          "tool": "query_table_python",
+          "nodes": [
+            "2504.20595::tab:abl_data"
+          ]
+        }
+      ],
+      "cited_nodes": [
+        "2504.20595::tab:abl_data"
+      ],
+      "vlm_calls": 0,
+      "total_cost": 0.15
+    },
+    {
+      "section": "Held-out paper 2506.09033",
+      "paper_id": "2506.09033",
+      "steps": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Experimental results seven QA datasets w.r.t F1-Score",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2506.09033"
+          },
+          "observation": "- 2506.09033::tab:exp_more_exp (TABLE, paper=2506.09033, score=27.096288): Table (tab:exp_more_exp) More Experimental results on seven QA datasets w.r.t. Exact Match. | \\rowcolor{white} Methods | General QA |  |  | Multi-Hop QA |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | \\rowcolor{white} | NQ$^\\dagger$ | TriviaQA | PopQA | HpQA$^\\dagger$ | 2wiki | Musique | Bamb...\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8']\npreview (first 2 rows):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n- 2506.09033::tab:exp_more_sensitivity (TABLE, paper=2506.09033, score=22.492067): Table (tab:exp_more_sensitivity) Sensitivity analysis of model descriptors on seven QA datasets w.r.t. Exact Match. | \\rowcolor{white} Methods | General QA |  |  | Multi-Hop QA |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | \\rowcolor{white} | NQ$^\\dagger$ | TriviaQA | PopQA | HpQA$^\\dagger$ ...\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8']\npreview (first 2 rows):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n- 2506.09033::tab:exp_new_can (TABLE, paper=2506.09033, score=22.492067): Table (tab:exp_new_can) New candidate incorporation during training on seven QA datasets w.r.t. Exact Match. | \\rowcolor{white} Methods | General QA |  |  | Multi-Hop QA |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | \\rowcolor{white} | NQ$^\\dagger$ | TriviaQA | PopQA | HpQA$^\\dagger$ | 2wiki...\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8']\npreview (first 2 rows):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n- 2506.09033::tab:app_main (TABLE, paper=2506.09033, score=15.998677): Table (tab:app_main) Experimental results on seven QA datasets w.r.t. F1-Score. | \\rowcolor{white} Methods | General QA |  |  | Multi-Hop QA |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | \\rowcolor{white} | NQ$^\\dagger$ | TriviaQA | PopQA | HpQA$^\\dagger$ | 2wiki | Musique | Bamb | \\makecell...\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8']\npreview (first 2 rows):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n- 2506.09033::tab:exp_gen (TABLE, paper=2506.09033, score=13.33631): Table (tab:exp_gen) Experimental results of generalization capability of Router-R1 on NQ, TriviaQA, PopQA, and HotpotQA (HpQA) datasets w.r.t. Exact Match and F1-Score ($^\\ddagger$ indicates a routing pool extension). | \\rowcolor{white}Methods | NQ$^\\dagger$ |  | TriviaQA |  | PopQA |  | HpQA$^\\dagger$ |  | Avg. |  ...\ncolumns=['\\\\rowcolor{white}Methods', 'NQ$^\\\\dagger$', 'col_2', 'TriviaQA', 'col_4', 'PopQA', 'col_6', 'HpQA$^\\\\dagger$', 'col_8', 'Avg.', 'col_10']\npreview (first 2 rows):\n\\rowcolor{white}Methods NQ$^\\dagger$ col_2 TriviaQA col_4 PopQA col_6 HpQA$^\\dagger$ col_8                             Avg.                           col_10\n       \\rowcolor{white}           EM    F1       EM    F1    EM    F1             EM    F1 \\makecell[c]{\\rowcolor{white}EM} \\makecell[c]{\\rowcolor{white}F1}\n             Prompt LLM        0.300 0.437    0.580 0.694 0.340 0.409          0.268 0.407                            0.372                            0.487",
+          "ok": true,
+          "cost": 0.05,
+          "accessed_nodes": [
+            "2506.09033::tab:exp_more_exp",
+            "2506.09033::tab:exp_more_sensitivity",
+            "2506.09033::tab:exp_new_can",
+            "2506.09033::tab:app_main",
+            "2506.09033::tab:exp_gen"
+          ],
+          "step": 1,
+          "tool": "search_nodes",
+          "nodes": [
+            "2506.09033::tab:exp_more_exp",
+            "2506.09033::tab:exp_more_sensitivity",
+            "2506.09033::tab:exp_new_can",
+            "2506.09033::tab:app_main",
+            "2506.09033::tab:exp_gen"
+          ]
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2506.09033::tab:exp_more_exp",
+            "python_code": "a = float(df.loc[df['\\rowcolor{white} Methods'].astype(str).str.strip() == 'Qwen2.5-3B-Instruct', 'General QA'].dropna().iloc[0])\nb = float(df.loc[df['\\rowcolor{white} Methods'].astype(str).str.strip() == 'Qwen2.5-3B-Instruct', 'col_2'].dropna().iloc[0])\nresult = round(a, 4), round(b, 4)"
+          },
+          "observation": "Table Python execution error: KeyError: '\\rowcolor{white} Methods'\ncolumns=['\\\\rowcolor{white} Methods', 'General QA', 'col_2', 'col_3', 'Multi-Hop QA', 'col_5', 'col_6', 'col_7', 'col_8'] | dtypes={'\\\\rowcolor{white} Methods': 'str', 'General QA': 'str', 'col_2': 'str', 'col_3': 'str', 'Multi-Hop QA': 'str', 'col_5': 'str', 'col_6': 'str', 'col_7': 'str', 'col_8': 'str'}\ndf.head(3):\n                                \\rowcolor{white} Methods   General QA    col_2 col_3   Multi-Hop QA col_5   col_6 col_7              col_8\n                                        \\rowcolor{white} NQ$^\\dagger$ TriviaQA PopQA HpQA$^\\dagger$ 2wiki Musique  Bamb \\makecell[c]{Avg.}\n\\rowcolor{white} \\multicolumn{9}{l}{Qwen2.5-3B-Instruct}                                                                                  \n                                               FrugalGPT        0.265    0.562 0.362          0.234 0.268   0.103 0.430              0.318",
+          "ok": false,
+          "cost": 0.1,
+          "accessed_nodes": [
+            "2506.09033::tab:exp_more_exp"
+          ],
+          "step": 2,
+          "tool": "query_table_python",
+          "nodes": [
+            "2506.09033::tab:exp_more_exp"
+          ]
+        }
+      ],
+      "cited_nodes": [
+        "2506.09033::tab:exp_more_exp"
+      ],
+      "vlm_calls": 0,
+      "total_cost": 0.15
+    },
+    {
+      "section": "Held-out paper 2608.14575",
+      "paper_id": "2608.14575",
+      "steps": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Comparison between prior routers",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2608.14575"
+          },
+          "observation": "- 2608.14575::tab:related_work (TABLE, paper=2608.14575, score=14.093393): Table (tab:related_work) Comparison between \\name{} and prior routers. | \\makecell[l]{Methods} | \\makecell[c]{Quality |  |  |  |  | | --- | --- | --- | --- | --- | --- | | Modeling} | \\makecell[c]{Cost |  |  |  |  | | Predicting} | \\makecell[c]{Hardware |  |  |  |  | | Aware} | \\makecell[c]{SLO |  |  |  |  | | Guara...\ncolumns=['\\\\makecell[l]{Methods}', '\\\\makecell[c]{Quality', 'col_2', 'col_3', 'col_4', 'col_5']\npreview (first 2 rows):\n\\makecell[l]{Methods}  \\makecell[c]{Quality col_2 col_3 col_4 col_5\n            Modeling}     \\makecell[c]{Cost                        \n          Predicting} \\makecell[c]{Hardware                        \n- 2608.14575::tab:features (TABLE, paper=2608.14575, score=0.0): Table (tab:features) Runtime metrics tracked by the hardware monitor | Metric | Description | | --- | --- | | \\texttt{running_req_count} | Active requests being processed | | \\texttt{waiting_req_count} | Requests queued for execution | | \\texttt{kv_cache_usage} | KV-cache memory utilization (%) | | \\texttt{ttft_avg}...\ncolumns=['Metric', 'Description']\npreview (first 2 rows):\n                    Metric                     Description\n\\texttt{running_req_count} Active requests being processed\n\\texttt{waiting_req_count}   Requests queued for execution\n- 2608.14575::tab:gpu-layout (TABLE, paper=2608.14575, score=0.0): Table (tab:gpu-layout) GPU--model deployment used for both training and evaluation. | GPU | Models | | --- | --- | | H100--0 | Phi-3-mini \\cite{abdin2024phi3technicalreporthighly}, Qwen2.5-14B \\cite{yang2025qwen3} | | H100--1 | Qwen2.5-3B \\cite{yang2025qwen3}, Mistral-7B \\cite{jiang2023mistral7b}, Llama-3.1-8B \\cite...\ncolumns=['GPU', 'Models']\npreview (first 2 rows):\n    GPU                                                                                                                     Models\nH100--0                                     Phi-3-mini \\cite{abdin2024phi3technicalreporthighly}, Qwen2.5-14B \\cite{yang2025qwen3}\nH100--1 Qwen2.5-3B \\cite{yang2025qwen3}, Mistral-7B \\cite{jiang2023mistral7b}, Llama-3.1-8B \\cite{grattafiori2024llama3herdmodels}\n- 2608.14575::tab:gpu-load-skew (TABLE, paper=2608.14575, score=0.0): Table (tab:gpu-load-skew) GPU Load-Balance Metrics Across Arrival Rates. Lower skew indicates better balancing. | Arrival | Router | Average | Load | Running | Waiting | | --- | --- | --- | --- | --- | --- | | Rate $\\rho$ |  | Load | Skew | Skew | Skew | | 15 | CARROT | 6.451 | 12.903 | 5.946 | 6.957 | | 15 | IRT-Ro...\ncolumns=['Arrival', 'Router', 'Average', 'Load', 'Running', 'Waiting']\npreview (first 2 rows):\n    Arrival Router Average   Load Running Waiting\nRate $\\rho$           Load   Skew    Skew    Skew\n         15 CARROT   6.451 12.903   5.946   6.957",
+          "ok": true,
+          "cost": 0.05,
+          "accessed_nodes": [
+            "2608.14575::tab:related_work",
+            "2608.14575::tab:features",
+            "2608.14575::tab:gpu-layout",
+            "2608.14575::tab:gpu-load-skew"
+          ],
+          "step": 1,
+          "tool": "search_nodes",
+          "nodes": [
+            "2608.14575::tab:related_work",
+            "2608.14575::tab:features",
+            "2608.14575::tab:gpu-layout",
+            "2608.14575::tab:gpu-load-skew"
+          ]
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2608.14575::tab:related_work",
+            "python_code": "a = str(df.loc[df['\\makecell[l]{Methods}'].notna() & df['\\makecell[c]{Quality'].notna() & df['col_2'].notna() & df['col_3'].notna() & df['col_4'].notna() & df['col_5'].notna(), '\\makecell[l]{Methods}'].iloc[0])\nb = float(df.loc[df['\\makecell[l]{Methods}'].notna() & df['\\makecell[c]{Quality'].notna() & df['col_2'].notna() & df['col_3'].notna() & df['col_4'].notna() & df['col_5'].notna(), 'col_5'].dropna().iloc[0])\nresult = (a.strip(), round(b, 4))"
+          },
+          "observation": "Table Python execution error: ValueError: could not convert string to float: ''\ncolumns=['\\\\makecell[l]{Methods}', '\\\\makecell[c]{Quality', 'col_2', 'col_3', 'col_4', 'col_5'] | dtypes={'\\\\makecell[l]{Methods}': 'str', '\\\\makecell[c]{Quality': 'str', 'col_2': 'str', 'col_3': 'str', 'col_4': 'str', 'col_5': 'str'}\ndf.head(3):\n\\makecell[l]{Methods}  \\makecell[c]{Quality col_2 col_3 col_4 col_5\n            Modeling}     \\makecell[c]{Cost                        \n          Predicting} \\makecell[c]{Hardware                        \n               Aware}      \\makecell[c]{SLO                        ",
+          "ok": false,
+          "cost": 0.1,
+          "accessed_nodes": [
+            "2608.14575::tab:related_work"
+          ],
+          "step": 2,
+          "tool": "query_table_python",
+          "nodes": [
+            "2608.14575::tab:related_work"
+          ]
+        }
+      ],
+      "cited_nodes": [
+        "2608.14575::tab:related_work"
+      ],
+      "vlm_calls": 0,
+      "total_cost": 0.15
+    },
+    {
+      "section": "Held-out paper 2608.25992",
+      "paper_id": "2608.25992",
+      "steps": [
+        {
+          "step_idx": 1,
+          "tool_name": "search_nodes",
+          "arguments": {
+            "query": "Offline ablation progress predictor components Lower MAE",
+            "top_k": 5,
+            "node_types": [
+              "TABLE"
+            ],
+            "paper_id": "2608.25992"
+          },
+          "observation": "- 2608.25992::tab:ablation_predictor (TABLE, paper=2608.25992, score=52.337954): Table (tab:ablation_predictor) Offline ablation of progress predictor components on HumanEval Plus. Lower MAE indicates more accurate progress prediction. | Predictor Variant | MAE | $\\Delta$ MAE | | --- | --- | --- | | Structured path only | 0.0967 | +0.0247 | | Semantic path only | 0.0788 | +0.0068 | | Dual paths,...\ncolumns=['Predictor Variant', 'MAE', '$\\\\Delta$ MAE']\npreview (first 2 rows):\n   Predictor Variant    MAE  $\\Delta$ MAE\nStructured path only 0.0967        0.0247\n  Semantic path only 0.0788        0.0068\n- 2608.25992::tab:ablation_routing (TABLE, paper=2608.25992, score=19.745462): Table (tab:ablation_routing) Ablation of online routing components on HumanEval Plus. | Configuration | Pass (%) | Energy (J) | | --- | --- | --- | | Full ProgRouter | 93.0 | 4,796 | | w/o predictor | 89.0 | 4,785 | | Structured path only | 90.9 | 4,400 | | Semantic path only | 87.2 | 4,784 | | w/o multi-view scorer...\ncolumns=['Configuration', 'Pass (%)', 'Energy (J)']\npreview (first 2 rows):\n  Configuration  Pass (%)  Energy (J)\nFull ProgRouter      93.0      4796.0\n  w/o predictor      89.0      4785.0\n- 2608.25992::tab:results_all (TABLE, paper=2608.25992, score=0.0): Table (tab:results_all) Main benchmark results on HumanEval Plus \\cite{Liu2023Code}, MBPP \\cite{Austin2021Program}, MATH-500 \\cite{Hendrycks2021Measuring}, and ASQA datasets \\cite{Stelmakh2022ASQA}. Green highlights all methods that satisfy the long-term system operating cost efficiency requirements $\\widetilde{E}$,...\ncolumns=[]\npreview (first 2 rows):\nEmpty DataFrame\nColumns: []\nIndex: []\n- 2608.25992::tab:notations (TABLE, paper=2608.25992, score=0.0): Table (tab:notations) Key notations.\ncolumns=[]\npreview (first 2 rows):\nEmpty DataFrame\nColumns: []\nIndex: []",
+          "ok": true,
+          "cost": 0.05,
+          "accessed_nodes": [
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:results_all",
+            "2608.25992::tab:notations"
+          ],
+          "step": 1,
+          "tool": "search_nodes",
+          "nodes": [
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:results_all",
+            "2608.25992::tab:notations"
+          ]
+        },
+        {
+          "step_idx": 2,
+          "tool_name": "query_table_python",
+          "arguments": {
+            "table_node_id": "2608.25992::tab:ablation_predictor",
+            "python_code": "a = float(df.loc[df['Predictor Variant'].astype(str).str.strip() == 'Dual paths', 'MAE'].dropna().iloc[0])\nb = float(df.loc[df['Predictor Variant'].astype(str).str.strip() == 'Dual paths', '$\\Delta$ MAE'].dropna().iloc[0])\nresult = round(a, 4), round(b, 4)"
+          },
+          "observation": "Table Python execution error: IndexError: single positional indexer is out-of-bounds\ncolumns=['Predictor Variant', 'MAE', '$\\\\Delta$ MAE'] | dtypes={'Predictor Variant': 'str', 'MAE': 'float64', '$\\\\Delta$ MAE': 'float64'}\ndf.head(3):\n        Predictor Variant    MAE  $\\Delta$ MAE\n     Structured path only 0.0967        0.0247\n       Semantic path only 0.0788        0.0068\nDual paths, mean-combined 0.0843        0.0123",
+          "ok": false,
+          "cost": 0.1,
+          "accessed_nodes": [
+            "2608.25992::tab:ablation_predictor"
+          ],
+          "step": 2,
+          "tool": "query_table_python",
+          "nodes": [
+            "2608.25992::tab:ablation_predictor"
+          ]
+        }
+      ],
+      "cited_nodes": [
+        "2608.25992::tab:ablation_predictor"
+      ],
+      "vlm_calls": 0,
+      "total_cost": 0.15
+    }
+  ],
+  "stage1": {
+    "mode": "ours_policy",
+    "passed": true,
+    "target_papers": [
+      "2304.12244",
+      "2402.07314",
+      "2402.18571",
+      "2410.12096",
+      "2503.09516",
+      "2504.20595",
+      "2506.09033",
+      "2608.14575",
+      "2608.25992"
+    ],
+    "covered_papers": [
+      "2304.12244",
+      "2402.07314",
+      "2402.18571",
+      "2410.12096",
+      "2503.09516",
+      "2504.20595",
+      "2506.09033",
+      "2608.14575",
+      "2608.25992"
+    ],
+    "missing_papers": []
+  },
+  "stage2": {
+    "mode": "openai_compatible",
+    "base_url": "http://127.0.0.1:24530/v1",
+    "model": "Qwen2.5-VL-7B-Instruct",
+    "error": null,
+    "prompt_token_upper_bound": 5017,
+    "max_tokens": 4096
+  },
+  "claim_verification": {
+    "passed": false,
+    "status": "failed",
+    "verification_mode": "deterministic_lexical_numeric",
+    "checked_claims": 61,
+    "substantive_claims": 61,
+    "heading_lines": [
+      {
+        "line": 1,
+        "text": "## Comparative Survey of Academic Research Methods, Results, and Limitations",
+        "citations": []
+      },
+      {
+        "line": 3,
+        "text": "### Comparison of Methods, Results, and Limitations",
+        "citations": []
+      },
+      {
+        "line": 5,
+        "text": "#### WizardLM Models",
+        "citations": []
+      },
+      {
+        "line": 34,
+        "text": "#### Offline-IPO and SFT Methods",
+        "citations": []
+      },
+      {
+        "line": 43,
+        "text": "#### TAGs (Text Adaptation for Graphs)",
+        "citations": []
+      },
+      {
+        "line": 50,
+        "text": "#### Loss Masking",
+        "citations": []
+      },
+      {
+        "line": 55,
+        "text": "#### Ablation Study on Data",
+        "citations": []
+      },
+      {
+        "line": 63,
+        "text": "#### Router-R1-Qwen and FrugalGPT",
+        "citations": []
+      },
+      {
+        "line": 68,
+        "text": "#### Ablation Predictor",
+        "citations": []
+      },
+      {
+        "line": 75,
+        "text": "#### Alignment Methods and Feasibility Guarantees",
+        "citations": []
+      },
+      {
+        "line": 83,
+        "text": "#### Key Differences Between HW-Router and Existing Routing Approaches",
+        "citations": []
+      }
+    ],
+    "heading_count": 11,
+    "quantitative_claims": 45,
+    "failed_claims": 50,
+    "cited_node_ids": [
+      "2304.12244::tab:ablatio_ckpt",
+      "2402.07314::tab:ipo_search",
+      "2402.18571::tab:comp",
+      "2410.12096::tab:TAGs",
+      "2503.09516::tab:loss-mask",
+      "2504.20595::tab:abl_data",
+      "2506.09033::tab:exp_more_exp",
+      "2608.14575::tab:related_work",
+      "2608.25992::tab:ablation_predictor"
+    ],
+    "substantive_cited_node_ids": [
+      "2304.12244::tab:ablatio_ckpt",
+      "2402.07314::tab:ipo_search",
+      "2402.18571::tab:comp",
+      "2410.12096::tab:TAGs",
+      "2503.09516::tab:loss-mask",
+      "2504.20595::tab:abl_data",
+      "2506.09033::tab:exp_more_exp",
+      "2608.14575::tab:related_work",
+      "2608.25992::tab:ablation_predictor"
+    ],
+    "unknown_citations": [],
+    "diagnostics": [
+      {
+        "line": 6,
+        "claim": "WizardLM-13b**:",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "13"
+        ],
+        "ungrounded_tokens": [
+          "b",
+          "wizardlm"
+        ]
+      },
+      {
+        "line": 7,
+        "claim": "Epochs: 3.0 and 2.50",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "2.5",
+          "3"
+        ],
+        "ungrounded_tokens": [
+          "epochs"
+        ]
+      },
+      {
+        "line": 8,
+        "claim": "Performance metrics across various datasets:",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_tokens"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": [
+          "across",
+          "datasets",
+          "metrics",
+          "performance",
+          "various"
+        ]
+      },
+      {
+        "line": 9,
+        "claim": "MMLU: 52.92 and 52.50",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "52.5",
+          "52.92"
+        ],
+        "ungrounded_tokens": [
+          "mmlu"
+        ]
+      },
+      {
+        "line": 10,
+        "claim": "ARC: 57.25 and 56.83",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "56.83",
+          "57.25"
+        ],
+        "ungrounded_tokens": [
+          "arc"
+        ]
+      },
+      {
+        "line": 11,
+        "claim": "HellaSwag: 80.88 and 78.63",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "78.63",
+          "80.88"
+        ],
+        "ungrounded_tokens": [
+          "hellaswag"
+        ]
+      },
+      {
+        "line": 12,
+        "claim": "TruthfulQA: 50.55 and 49.72",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "49.72",
+          "50.55"
+        ],
+        "ungrounded_tokens": [
+          "truthfulqa"
+        ]
+      },
+      {
+        "line": 13,
+        "claim": "HumanEval: 24.0 and 22.8",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "22.8",
+          "24"
+        ],
+        "ungrounded_tokens": [
+          "humaneval"
+        ]
+      },
+      {
+        "line": 14,
+        "claim": "GSM8k: 37.15 and 35.81",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "35.81",
+          "37.15"
+        ],
+        "ungrounded_tokens": [
+          "gsm",
+          "k"
+        ]
+      },
+      {
+        "line": 15,
+        "claim": "AlpacaEval: 75.31 and 74.09",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "74.09",
+          "75.31"
+        ],
+        "ungrounded_tokens": [
+          "alpacaeval"
+        ]
+      },
+      {
+        "line": 16,
+        "claim": "MT-Bench: 6.35 and 6.27",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "6.27",
+          "6.35"
+        ],
+        "ungrounded_tokens": [
+          "bench",
+          "mt"
+        ]
+      },
+      {
+        "line": 17,
+        "claim": "WizardEval: 89.1 and 88.2",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "88.2",
+          "89.1"
+        ],
+        "ungrounded_tokens": [
+          "wizardeval"
+        ]
+      },
+      {
+        "line": 18,
+        "claim": "",
+        "citations": [
+          "2304.12244::tab:ablatio_ckpt"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 20,
+        "claim": "WizardLM-70b**:",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "7E+1"
+        ],
+        "ungrounded_tokens": [
+          "b",
+          "wizardlm"
+        ]
+      },
+      {
+        "line": 21,
+        "claim": "Epochs: 3.0 and 2.75",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "2.75",
+          "3"
+        ],
+        "ungrounded_tokens": [
+          "epochs"
+        ]
+      },
+      {
+        "line": 22,
+        "claim": "Performance metrics across various datasets:",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_tokens"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": [
+          "across",
+          "datasets",
+          "metrics",
+          "performance",
+          "various"
+        ]
+      },
+      {
+        "line": 23,
+        "claim": "MMLU: 63.32 and 63.44",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "63.32",
+          "63.44"
+        ],
+        "ungrounded_tokens": [
+          "mmlu"
+        ]
+      },
+      {
+        "line": 24,
+        "claim": "ARC: 64.52 and 64.89",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "64.52",
+          "64.89"
+        ],
+        "ungrounded_tokens": [
+          "arc"
+        ]
+      },
+      {
+        "line": 25,
+        "claim": "HellaSwag: 83.21 and 84.06",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "83.21",
+          "84.06"
+        ],
+        "ungrounded_tokens": [
+          "hellaswag"
+        ]
+      },
+      {
+        "line": 26,
+        "claim": "TruthfulQA: 54.60 and 53.21",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "53.21",
+          "54.6"
+        ],
+        "ungrounded_tokens": [
+          "truthfulqa"
+        ]
+      },
+      {
+        "line": 27,
+        "claim": "HumanEval: 42.1 and 42.4",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "42.1",
+          "42.4"
+        ],
+        "ungrounded_tokens": [
+          "humaneval"
+        ]
+      },
+      {
+        "line": 28,
+        "claim": "GSM8k: 70.61 and 69.55",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "69.55",
+          "70.61"
+        ],
+        "ungrounded_tokens": [
+          "gsm",
+          "k"
+        ]
+      },
+      {
+        "line": 29,
+        "claim": "AlpacaEval: 89.32 and 89.09",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "89.09",
+          "89.32"
+        ],
+        "ungrounded_tokens": [
+          "alpacaeval"
+        ]
+      },
+      {
+        "line": 30,
+        "claim": "MT-Bench: 7.46 and 7.38",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "7.38",
+          "7.46"
+        ],
+        "ungrounded_tokens": [
+          "bench",
+          "mt"
+        ]
+      },
+      {
+        "line": 31,
+        "claim": "WizardEval: 99.7 and 99.3",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "99.3",
+          "99.7"
+        ],
+        "ungrounded_tokens": [
+          "wizardeval"
+        ]
+      },
+      {
+        "line": 32,
+        "claim": "",
+        "citations": [
+          "2304.12244::tab:ablatio_ckpt"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 35,
+        "claim": "Offline-IPO** with different $\\eta$ values:",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_tokens"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": [
+          "different",
+          "eta",
+          "ipo",
+          "offline"
+        ]
+      },
+      {
+        "line": 36,
+        "claim": "$\\eta = 0.1$: 0.879, 0.5, 0.673, 0.769, 9.36",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.1",
+          "0.5",
+          "0.673",
+          "0.769",
+          "0.879",
+          "9.36"
+        ],
+        "ungrounded_tokens": [
+          "eta"
+        ]
+      },
+      {
+        "line": 37,
+        "claim": "$\\eta = 1.0$: 0.710, 0.230, 0.328, 0.5, 6.55",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.23",
+          "0.328",
+          "0.5",
+          "0.71",
+          "1",
+          "6.55"
+        ],
+        "ungrounded_tokens": [
+          "eta"
+        ]
+      },
+      {
+        "line": 38,
+        "claim": "",
+        "citations": [
+          "2402.07314::tab:ipo_search"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 40,
+        "claim": "SFT**: 0.5, 0.121, 0.205, 0.231, 4.63",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.121",
+          "0.205",
+          "0.231",
+          "0.5",
+          "4.63"
+        ],
+        "ungrounded_tokens": [
+          "sft"
+        ]
+      },
+      {
+        "line": 41,
+        "claim": "",
+        "citations": [
+          "2402.07314::tab:ipo_search"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 44,
+        "claim": "GLEMGNN**: 66.10, 81.72, {76.43}",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "66.1",
+          "76.43",
+          "81.72"
+        ],
+        "ungrounded_tokens": [
+          "glemgnn"
+        ]
+      },
+      {
+        "line": 45,
+        "claim": "InstructGLM**: 57.94, 71.26, 39.09",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "39.09",
+          "57.94",
+          "71.26"
+        ],
+        "ungrounded_tokens": [
+          "instructglm"
+        ]
+      },
+      {
+        "line": 46,
+        "claim": "LLaGA**: 62.94, 52.46, 72.78",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "52.46",
+          "62.94",
+          "72.78"
+        ],
+        "ungrounded_tokens": [
+          "llaga"
+        ]
+      },
+      {
+        "line": 47,
+        "claim": "GraphAdapter**: {67.40}, 72.75, 74.45",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "67.4",
+          "72.75",
+          "74.45"
+        ],
+        "ungrounded_tokens": [
+          "graphadapter"
+        ]
+      },
+      {
+        "line": 48,
+        "claim": "",
+        "citations": [
+          "2410.12096::tab:TAGs"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 51,
+        "claim": "Search-R1 with mask**: 0.480, 0.638, 0.457, 0.433, 0.382, 0.196, 0.432, 0.431",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.196",
+          "0.382",
+          "0.431",
+          "0.432",
+          "0.433",
+          "0.457",
+          "0.48",
+          "0.638"
+        ],
+        "ungrounded_tokens": [
+          "mask",
+          "r",
+          "search"
+        ]
+      },
+      {
+        "line": 52,
+        "claim": "Search-R1 without mask**: 0.388, 0.567, 0.391, 0.325, 0.321, 0.108, 0.304, 0.343",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.108",
+          "0.304",
+          "0.321",
+          "0.325",
+          "0.343",
+          "0.388",
+          "0.391",
+          "0.567"
+        ],
+        "ungrounded_tokens": [
+          "mask",
+          "r",
+          "search",
+          "without"
+        ]
+      },
+      {
+        "line": 53,
+        "claim": "",
+        "citations": [
+          "2503.09516::tab:loss-mask"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 56,
+        "claim": "Public+{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{HQ}}\\\\phantom{\\\\texttt{QQ}}}$}}{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{VL}}\\\\phantom{\\\\texttt{QQ}}}$}}**:",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_tokens"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": [
+          "hq",
+          "mathrlap",
+          "overline",
+          "phantom",
+          "protect",
+          "public",
+          "qq",
+          "textnormal",
+          "texttt",
+          "vl"
+        ]
+      },
+      {
+        "line": 57,
+        "claim": "GPT4 Reason-query: 43.6, 42.9, 32.7, 38.8, 20.9, 25.8, 27.5, 31.5, 19.6, 7.4, 33.1, 35.7, 29.9",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "19.6",
+          "20.9",
+          "25.8",
+          "27.5",
+          "29.9",
+          "31.5",
+          "32.7",
+          "33.1",
+          "35.7",
+          "38.8",
+          "42.9",
+          "43.6",
+          "7.4"
+        ],
+        "ungrounded_tokens": [
+          "gpt",
+          "query",
+          "reason"
+        ]
+      },
+      {
+        "line": 58,
+        "claim": "Llama3.1-8B: original query: 12.5, 6.5, 7.7, 7.7, 3.9, 7.5, 8.6, 22.0, 17.1, 10.5, 7.4, 2.0, 9.5",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "10.5",
+          "12.5",
+          "17.1",
+          "2",
+          "22",
+          "3.9",
+          "6.5",
+          "7.4",
+          "7.5",
+          "7.7",
+          "8",
+          "8.6",
+          "9.5"
+        ],
+        "ungrounded_tokens": [
+          "b",
+          "llama",
+          "original",
+          "query"
+        ]
+      },
+      {
+        "line": 59,
+        "claim": "Public+{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{VL}}\\\\phantom{\\\\texttt{QQ}}}$}}: GPT4 Reason-query: 33.8, 41.3, 28.9, 40.2, 20.6, 24.2, 25.9, 34.7, 19.6, 4.8, 32.5, 29.2, 28.0",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "19.6",
+          "20.6",
+          "24.2",
+          "25.9",
+          "28",
+          "28.9",
+          "29.2",
+          "32.5",
+          "33.8",
+          "34.7",
+          "4.8",
+          "40.2",
+          "41.3"
+        ],
+        "ungrounded_tokens": [
+          "gpt",
+          "mathrlap",
+          "overline",
+          "phantom",
+          "protect",
+          "public",
+          "qq",
+          "query",
+          "reason",
+          "textnormal",
+          "texttt",
+          "vl"
+        ]
+      },
+      {
+        "line": 60,
+        "claim": "Public+{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{EQ}}\\\\phantom{\\\\texttt{QQ}}}$}}{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{VL}}\\\\phantom{\\\\texttt{QQ}}}$}}: GPT4 Reason-query: 37.9, 42.1, 30.6, 40.0, 22.1, 25.6, 27.4, 31.8, 15.5, 6.1, 27.3, 28.7, 27.9",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "15.5",
+          "22.1",
+          "25.6",
+          "27.3",
+          "27.4",
+          "27.9",
+          "28.7",
+          "30.6",
+          "31.8",
+          "37.9",
+          "42.1",
+          "4E+1",
+          "6.1"
+        ],
+        "ungrounded_tokens": [
+          "eq",
+          "gpt",
+          "mathrlap",
+          "overline",
+          "phantom",
+          "protect",
+          "public",
+          "qq",
+          "query",
+          "reason",
+          "textnormal",
+          "texttt",
+          "vl"
+        ]
+      },
+      {
+        "line": 61,
+        "claim": "",
+        "citations": [
+          "2504.20595::tab:abl_data"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 64,
+        "claim": "Router-R1-Qwen**: 0.388, 0.706, 0.384, 0.352, 0.434, 0.138, 0.512, 0.416",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.138",
+          "0.352",
+          "0.384",
+          "0.388",
+          "0.416",
+          "0.434",
+          "0.512",
+          "0.706"
+        ],
+        "ungrounded_tokens": [
+          "qwen",
+          "r",
+          "router"
+        ]
+      },
+      {
+        "line": 65,
+        "claim": "FrugalGPT**: 0.265, 0.562, 0.362, 0.234, 0.268, 0.103, 0.430, 0.318",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.103",
+          "0.234",
+          "0.265",
+          "0.268",
+          "0.318",
+          "0.362",
+          "0.43",
+          "0.562"
+        ],
+        "ungrounded_tokens": [
+          "frugalgpt"
+        ]
+      },
+      {
+        "line": 66,
+        "claim": "",
+        "citations": [
+          "2506.09033::tab:exp_more_exp"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 69,
+        "claim": "Structured path only**: MAE: 0.0967, $\\Delta$ MAE: +0.0247",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.0247",
+          "0.0967"
+        ],
+        "ungrounded_tokens": [
+          "delta",
+          "mae",
+          "only",
+          "path",
+          "structured"
+        ]
+      },
+      {
+        "line": 70,
+        "claim": "Dual paths + meta-learner**: MAE: 0.0720, $\\Delta$ MAE: 0",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0",
+          "0.072"
+        ],
+        "ungrounded_tokens": [
+          "delta",
+          "dual",
+          "learner",
+          "mae",
+          "meta",
+          "paths"
+        ]
+      },
+      {
+        "line": 71,
+        "claim": "Semantic path only**: MAE: 0.0788, $\\Delta$ MAE: +0.0068",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.0068",
+          "0.0788"
+        ],
+        "ungrounded_tokens": [
+          "delta",
+          "mae",
+          "only",
+          "path",
+          "semantic"
+        ]
+      },
+      {
+        "line": 72,
+        "claim": "Dual paths, mean-combined**: MAE: 0.0843, $\\Delta$ MAE: +0.0123",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "0.0123",
+          "0.0843"
+        ],
+        "ungrounded_tokens": [
+          "combined",
+          "delta",
+          "dual",
+          "mae",
+          "mean",
+          "paths"
+        ]
+      },
+      {
+        "line": 73,
+        "claim": "",
+        "citations": [
+          "2608.25992::tab:ablation_predictor"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 76,
+        "claim": "Alignment Methods: PPO \\citep{schulman2017proximal}",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_tokens"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": [
+          "alignment",
+          "citep",
+          "methods",
+          "ppo",
+          "proximal",
+          "schulman"
+        ]
+      },
+      {
+        "line": 77,
+        "claim": "Multi-objective Rewards: \\ding{55}",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "55"
+        ],
+        "ungrounded_tokens": [
+          "ding",
+          "multi",
+          "objective",
+          "rewards"
+        ]
+      },
+      {
+        "line": 78,
+        "claim": "Preference Arithmetic: \\ding{55}",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "55"
+        ],
+        "ungrounded_tokens": [
+          "arithmetic",
+          "ding",
+          "preference"
+        ]
+      },
+      {
+        "line": 79,
+        "claim": "Single Model: \\ding{51}",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "51"
+        ],
+        "ungrounded_tokens": [
+          "ding",
+          "model",
+          "single"
+        ]
+      },
+      {
+        "line": 80,
+        "claim": "Feasibility Guarantee: \\ding{51}",
+        "citations": [],
+        "passed": false,
+        "errors": [
+          "missing_citation",
+          "ungrounded_number",
+          "ungrounded_tokens",
+          "ungrounded_numeric_context"
+        ],
+        "unknown_citations": [],
+        "ungrounded_numbers": [
+          "51"
+        ],
+        "ungrounded_tokens": [
+          "ding",
+          "feasibility",
+          "guarantee"
+        ]
+      },
+      {
+        "line": 81,
+        "claim": "",
+        "citations": [
+          "2402.18571::tab:comp"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      },
+      {
+        "line": 84,
+        "claim": "",
+        "citations": [
+          "2608.14575::tab:related_work"
+        ],
+        "passed": true,
+        "errors": [],
+        "unknown_citations": [],
+        "ungrounded_numbers": [],
+        "ungrounded_tokens": []
+      }
+    ],
+    "limitations": "Lexical and numeric grounding only; no semantic entailment or derived arithmetic is certified.",
+    "missing_papers": []
+  }
+}

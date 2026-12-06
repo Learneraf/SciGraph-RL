@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import hmac
+import os
 import threading
 from dataclasses import dataclass
 from pathlib import Path
@@ -174,6 +177,16 @@ def _serialize_trace(traj: TrajectoryRecord) -> dict[str, Any]:
     }
 
 
+def sign_tool_trace(payload: dict[str, Any]) -> str | None:
+    """Only tool-side code holding the environment secret can issue text traces."""
+    key = os.environ.get("SCIGRAPH_TRACE_HMAC_KEY")
+    if not key:
+        return None
+    canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    signature = hmac.new(key.encode(), canonical.encode(), hashlib.sha256).hexdigest()
+    return json.dumps({"payload": payload, "hmac": signature}, ensure_ascii=False, separators=(",", ":"))
+
+
 class _BaseSciGraphVerlTool(BaseTool):
     """Shared BaseTool adapter bridging veRL's ToolAgentLoop lifecycle to GraphToolSuite."""
 
@@ -227,18 +240,17 @@ class _BaseSciGraphVerlTool(BaseTool):
         if agent_data is not None and isinstance(getattr(agent_data, "extra_fields", None), dict):
             agent_data.extra_fields["scigraph_trace"] = _serialize_trace(traj)
 
-        meta_payload = json.dumps(
-            {
-                "tool": self.TOOL_NAME,
-                "ok": bool(result.ok),
-                "cost": float(result.cost),
-                "nodes": list(result.accessed_nodes),
-            },
-            ensure_ascii=False,
-            separators=(",", ":"),
-        )
+        # Sign the cumulative trace: truncated earlier observations do not lose steps,
+        # and repeated copies cannot manufacture additional calls or evidence.
+        meta_payload = sign_tool_trace({
+            "request_id": traj_key,
+            "query": traj.query,
+            "trace": _serialize_trace(traj),
+        })
         obs_body = result.observation[:1800]
-        response_text = f"{obs_body}\n[SCIGRAPH_TOOL_META:{meta_payload}]"
+        response_text = obs_body
+        if meta_payload is not None:
+            response_text += f"\n[SCIGRAPH_TOOL_META:{meta_payload}]"
 
         metrics = {
             "ok": result.ok,

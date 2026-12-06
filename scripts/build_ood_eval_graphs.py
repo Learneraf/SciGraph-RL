@@ -276,11 +276,69 @@ def build_paperscope_ood(
     return {"graph_stats": graph.stats(), "test_count": len(sampled), "subtasks": dict(Counter(x["category"] for x in sampled))}
 
 
+
+def build_paperscope_graph_v2(corpus_jsonl: Path) -> SciHeteroGraph:
+    """Unsupervised index: the ONLY input is the corpus title/ID file.
+
+    No evaluation rows, target links, reasoning annotations, or inferred entities
+    enter this function. Title terms occurring in >=2 papers become hubs.
+    """
+    graph = SciHeteroGraph()
+    postings: dict[str, set[str]] = {}
+    stop = set("a an the of for to in on and with by from via towards toward using is are as at into through".split())
+    for line in corpus_jsonl.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        pid, title = str(row["id"]).strip(), str(row["title"]).strip()
+        graph.add_paper_meta(PaperMeta(paper_id=pid, title=title))
+        graph.add_node(GraphNode(f"{pid}::paper", NodeType.PAPER, pid, title=title, text=title))
+        for term in set(re.findall(r"[a-z][a-z0-9]+", title.casefold())) - stop:
+            if len(term) >= 3:
+                postings.setdefault(term, set()).add(pid)
+    for term, pids in sorted(postings.items()):
+        if len(pids) < 2:
+            continue
+        hub = f"hub::title_term::{term}"
+        graph.add_node(GraphNode(hub, NodeType.BENCHMARK, "GLOBAL", title=term,
+                                 text=term, metadata={"source": "corpus_title_term", "document_frequency": len(pids)}))
+        for pid in sorted(pids):
+            graph.add_edge(GraphEdge(f"{pid}::paper", hub, EdgeType.EVALUATES_ON))
+    return graph
+
+
+def build_paperscope_ood_v2(corpus_jsonl: Path, graph_out: Path,
+                          frozen_test: Path, test_out: Path) -> dict[str, Any]:
+    # Finish graph construction before opening the frozen evaluation split.
+    if graph_out.name == "ood_paperscope_graph.json" or test_out.name == "ood_paperscope_test.jsonl":
+        raise ValueError("v2 builder cannot overwrite frozen v1 outputs")
+    graph = build_paperscope_graph_v2(corpus_jsonl)
+    graph.save_json(graph_out)
+    rows = [json.loads(line) for line in frozen_test.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if len(rows) != 40:
+        raise ValueError("Expected exactly 40 frozen PaperScope test items")
+    pids = {p.paper_id for p in graph.list_papers()}
+    if any(set(row["gold_papers"]) - pids for row in rows):
+        raise ValueError("Evaluation targets missing from corpus")
+    test_out.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    return {"graph_stats": graph.stats(), "test_count": len(rows), "graph_source": str(corpus_jsonl),
+            "index_scope": "corpus titles and unsupervised title-term hubs only"}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build OOD evaluation graphs and test splits.")
     parser.add_argument("--data-dir", type=Path, default=Path("/workspace/data"))
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--paperscope-v2", action="store_true", help="Build only leak-free v2 outputs; never write v1 files.")
     args = parser.parse_args()
+    if args.paperscope_v2:
+        info = build_paperscope_ood_v2(
+            args.data_dir / "benchmarks/paperscope/corpus_1.jsonl",
+            args.data_dir / "processed/ood_paperscope_graph_v2.json",
+            args.data_dir / "processed/ood_paperscope_test.jsonl",
+            args.data_dir / "processed/ood_paperscope_test_v2.jsonl")
+        print(json.dumps(info, ensure_ascii=False))
+        return
 
     m3_info = build_m3sciqa_ood(
         val_jsonl=args.data_dir / "benchmarks/m3sciqa/validation.jsonl",

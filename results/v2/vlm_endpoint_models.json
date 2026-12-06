@@ -1,0 +1,30 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen2.5-VL-7B-Instruct",
+      "object": "model",
+      "created": 1796532379,
+      "owned_by": "vllm",
+      "root": "/root/.cache/modelscope/qwen2.5-vl-7b-instruct",
+      "parent": null,
+      "max_model_len": 16384,
+      "permission": [
+        {
+          "id": "modelperm-b88ee3082d37bb94",
+          "object": "model_permission",
+          "created": 1796532379,
+          "allow_create_engine": false,
+          "allow_sampling": true,
+          "allow_logprobs": true,
+          "allow_search_indices": false,
+          "allow_view": true,
+          "allow_fine_tuning": false,
+          "organization": "*",
+          "group": null,
+          "is_blocking": false
+        }
+      ]
+    }
+  ]
+}

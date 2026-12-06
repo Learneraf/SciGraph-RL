@@ -1,72 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="445.0" y="42" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="22" font-weight="bold" fill="#222">SciRoute-MMBench Pareto Frontier: Accuracy vs. Avg VLM Calls</text>
-<line x1="110" y1="565.0" x2="780" y2="565.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="98" y="570.0" text-anchor="end" font-family="DejaVu Sans" font-size="13" fill="#444">0.00</text>
-<line x1="110.0" y1="80" x2="110.0" y2="565" stroke="#e5e7eb" stroke-width="1"/>
-<text x="110.0" y="589" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#444">0.00</text>
-<line x1="110" y1="468.0" x2="780" y2="468.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="98" y="473.0" text-anchor="end" font-family="DejaVu Sans" font-size="13" fill="#444">0.15</text>
-<line x1="244.0" y1="80" x2="244.0" y2="565" stroke="#e5e7eb" stroke-width="1"/>
-<text x="244.0" y="589" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#444">0.69</text>
-<line x1="110" y1="371.0" x2="780" y2="371.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="98" y="376.0" text-anchor="end" font-family="DejaVu Sans" font-size="13" fill="#444">0.30</text>
-<line x1="378.0" y1="80" x2="378.0" y2="565" stroke="#e5e7eb" stroke-width="1"/>
-<text x="378.0" y="589" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#444">1.38</text>
-<line x1="110" y1="274.0" x2="780" y2="274.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="98" y="279.0" text-anchor="end" font-family="DejaVu Sans" font-size="13" fill="#444">0.45</text>
-<line x1="512.0" y1="80" x2="512.0" y2="565" stroke="#e5e7eb" stroke-width="1"/>
-<text x="512.0" y="589" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#444">2.07</text>
-<line x1="110" y1="177.0" x2="780" y2="177.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="98" y="182.0" text-anchor="end" font-family="DejaVu Sans" font-size="13" fill="#444">0.60</text>
-<line x1="646.0" y1="80" x2="646.0" y2="565" stroke="#e5e7eb" stroke-width="1"/>
-<text x="646.0" y="589" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#444">2.76</text>
-<line x1="110" y1="80.0" x2="780" y2="80.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="98" y="85.0" text-anchor="end" font-family="DejaVu Sans" font-size="13" fill="#444">0.75</text>
-<line x1="780.0" y1="80" x2="780.0" y2="565" stroke="#e5e7eb" stroke-width="1"/>
-<text x="780.0" y="589" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#444">3.45</text>
-<rect x="110" y="80" width="670" height="485" fill="none" stroke="#333" stroke-width="1.5"/>
-<text x="445.0" y="636" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#222">Average High-Cost VLM Calls per Query (Lower is Cheaper)</text>
-<text x="32" y="322.5" text-anchor="middle" transform="rotate(-90 32 322.5)" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#222">Answer Accuracy (Higher is Better)</text>
-<path d="M304.2,396.3 L498.4,415.0 L692.6,405.7" fill="none" stroke="#e67e22" stroke-width="2" stroke-dasharray="6,4"/>
-<circle cx="110.0" cy="555.6" r="8" fill="#7f8c8d" stroke="#111" stroke-width="1.4"/>
-<text x="122.0" y="549.6" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">b1</text>
-<circle cx="804" cy="105" r="7" fill="#7f8c8d" stroke="#111" stroke-width="1"/>
-<text x="820" y="110" font-family="DejaVu Sans" font-size="13" fill="#222">B1: Flat Text RAG</text>
-<circle cx="304.2" cy="396.3" r="8" fill="#f39c12" stroke="#111" stroke-width="1.4"/>
-<text x="316.2" y="390.3" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">b2_k1</text>
-<circle cx="804" cy="137" r="7" fill="#f39c12" stroke="#111" stroke-width="1"/>
-<text x="820" y="142" font-family="DejaVu Sans" font-size="13" fill="#222">B2: Static Late-Fusion (k=1)</text>
-<circle cx="498.4" cy="415.0" r="8" fill="#e67e22" stroke="#111" stroke-width="1.4"/>
-<text x="510.4" y="409.0" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">b2_k2</text>
-<circle cx="804" cy="169" r="7" fill="#e67e22" stroke="#111" stroke-width="1"/>
-<text x="820" y="174" font-family="DejaVu Sans" font-size="13" fill="#222">B2: Static Late-Fusion (k=2)</text>
-<circle cx="692.6" cy="405.7" r="8" fill="#d35400" stroke="#111" stroke-width="1.4"/>
-<text x="704.6" y="399.7" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">b2_k3</text>
-<circle cx="804" cy="201" r="7" fill="#d35400" stroke="#111" stroke-width="1"/>
-<text x="820" y="206" font-family="DejaVu Sans" font-size="13" fill="#222">B2: Static Late-Fusion (k=3)</text>
-<circle cx="174.7" cy="443.2" r="8" fill="#8e44ad" stroke="#111" stroke-width="1.4"/>
-<text x="186.7" y="437.2" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">b3</text>
-<circle cx="804" cy="233" r="7" fill="#8e44ad" stroke="#111" stroke-width="1"/>
-<text x="820" y="238" font-family="DejaVu Sans" font-size="13" fill="#222">B3: Prompt ReAct Agent</text>
-<circle cx="177.5" cy="152.6" r="8" fill="#2980b9" stroke="#111" stroke-width="1.4"/>
-<text x="189.5" y="146.6" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">b5_sft</text>
-<circle cx="804" cy="265" r="7" fill="#2980b9" stroke="#111" stroke-width="1"/>
-<text x="820" y="270" font-family="DejaVu Sans" font-size="13" fill="#222">B5: SFT-Only Graph Agent</text>
-<circle cx="177.5" cy="143.3" r="8" fill="#c0392b" stroke="#111" stroke-width="1.4"/>
-<text x="189.5" y="137.3" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">b4_grpo</text>
-<circle cx="804" cy="297" r="7" fill="#c0392b" stroke="#111" stroke-width="1"/>
-<text x="820" y="302" font-family="DejaVu Sans" font-size="13" fill="#222">B4: Uniform-Cost Graph RL</text>
-<circle cx="177.5" cy="152.6" r="10" fill="#16a085" stroke="#111" stroke-width="1.4"/>
-<text x="189.5" y="146.6" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">ours_grpo</text>
-<circle cx="804" cy="329" r="7" fill="#16a085" stroke="#111" stroke-width="1"/>
-<text x="820" y="334" font-family="DejaVu Sans" font-size="13" fill="#222">Ours: SciGraph-RL (gamma=0.5)</text>
-<circle cx="177.5" cy="152.6" r="10" fill="#27ae60" stroke="#111" stroke-width="1.4"/>
-<text x="189.5" y="146.6" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">ours_g12</text>
-<circle cx="804" cy="361" r="7" fill="#27ae60" stroke="#111" stroke-width="1"/>
-<text x="820" y="366" font-family="DejaVu Sans" font-size="13" fill="#222">Ours: SciGraph-RL (gamma=1.2)</text>
-<circle cx="177.5" cy="171.4" r="10" fill="#95a5a6" stroke="#111" stroke-width="1.4"/>
-<text x="189.5" y="165.4" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">ours_no_edges</text>
-<circle cx="804" cy="393" r="7" fill="#95a5a6" stroke="#111" stroke-width="1"/>
-<text x="820" y="398" font-family="DejaVu Sans" font-size="13" fill="#222">Ablation: Ours w/o Structural Edges</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="660">
+<rect width="100%" height="100%" fill="white"/>
+<text x="65.0" y="30.0" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#222222">sciroute: accuracy vs cost</text>
+<path d="M65,410.0H605" stroke="#dddddd"/>
+<text x="10.0" y="414.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.00</text>
+<text x="57.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0</text>
+<path d="M65,323.75H605" stroke="#dddddd"/>
+<text x="10.0" y="327.8" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.26</text>
+<text x="192.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.8525</text>
+<path d="M65,237.5H605" stroke="#dddddd"/>
+<text x="10.0" y="241.5" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.53</text>
+<text x="327.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">1.705</text>
+<path d="M65,151.25H605" stroke="#dddddd"/>
+<text x="10.0" y="155.2" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.79</text>
+<text x="462.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">2.5575</text>
+<path d="M65,65.0H605" stroke="#dddddd"/>
+<text x="10.0" y="69.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">1.05</text>
+<text x="597.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">3.41</text>
+<rect x="65" y="65" width="540" height="345" fill="none" stroke="#333333"/>
+<text x="165.0" y="457.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">Average asymmetric tool cost (lower is cheaper)</text>
+<circle cx="72.9" cy="405.2" r="4" fill="#7f8c8d"/>
+<text x="65.0" y="488.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#7f8c8d">b1 (P2)</text>
+<circle cx="239.2" cy="324.3" r="4" fill="#f39c12"/>
+<text x="335.0" y="488.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#f39c12">b2_k1 (P2)</text>
+<circle cx="397.6" cy="333.8" r="4" fill="#e67e22"/>
+<text x="65.0" y="505.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#e67e22">b2_k2 (P2)</text>
+<circle cx="555.9" cy="329.0" r="4" fill="#d35400"/>
+<text x="335.0" y="505.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#d35400">b2_k3 (P2)</text>
+<circle cx="138.6" cy="348.1" r="4" fill="#8e44ad"/>
+<text x="65.0" y="522.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#8e44ad">b3 (P2)</text>
+<circle cx="129.0" cy="329.0" r="4" fill="#8e44ad"/>
+<text x="335.0" y="522.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#8e44ad">b3_p3 (P3)</text>
+<circle cx="141.0" cy="195.7" r="4" fill="#c0392b"/>
+<text x="65.0" y="539.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#c0392b">b4_grpo (P2)</text>
+<circle cx="106.8" cy="171.9" r="4" fill="#e74c3c"/>
+<text x="335.0" y="539.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#e74c3c">b4_matched_clean (P3)</text>
+<circle cx="127.1" cy="176.7" r="4" fill="#e74c3c"/>
+<text x="65.0" y="556.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#e74c3c">b4_matched_exploratory (P3)</text>
+<circle cx="178.3" cy="167.2" r="4" fill="#2471a3"/>
+<text x="335.0" y="556.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#2471a3">b5_clean (P3)</text>
+<circle cx="210.2" cy="171.9" r="4" fill="#5dade2"/>
+<text x="65.0" y="573.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#5dade2">b5_exploratory (P3)</text>
+<circle cx="141.0" cy="200.5" r="4" fill="#2980b9"/>
+<text x="335.0" y="573.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#2980b9">b5_sft (P2)</text>
+<circle cx="141.0" cy="200.5" r="4" fill="#27ae60"/>
+<text x="65.0" y="590.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#27ae60">ours_g12 (P2)</text>
+<circle cx="92.4" cy="181.4" r="4" fill="#117864"/>
+<text x="335.0" y="590.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#117864">ours_g15_exploratory (P3)</text>
+<circle cx="141.0" cy="200.5" r="4" fill="#16a085"/>
+<text x="65.0" y="607.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#16a085">ours_grpo (P2)</text>
+<circle cx="117.8" cy="167.2" r="4" fill="#16a085"/>
+<text x="335.0" y="607.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#16a085">ours_grpo_clean (P3)</text>
+<circle cx="94.8" cy="176.7" r="4" fill="#16a085"/>
+<text x="65.0" y="624.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#16a085">ours_grpo_exploratory (P3)</text>
+<circle cx="141.0" cy="210.0" r="4" fill="#95a5a6"/>
+<text x="335.0" y="624.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#95a5a6">ours_no_edges (P2)</text>
+<circle cx="136.9" cy="190.9" r="4" fill="#95a5a6"/>
+<text x="65.0" y="641.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#95a5a6">ours_no_edges_clean (P3)</text>
+<polyline points="72.9,405.2 138.6,348.1 141.0,195.7" fill="none" stroke="#444444" stroke-width="2"/>
+<circle cx="72.9" cy="405.2" r="4" fill="#444444"/>
+<circle cx="138.6" cy="348.1" r="4" fill="#444444"/>
+<circle cx="141.0" cy="195.7" r="4" fill="#444444"/>
+<text x="335.0" y="641.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#444444">Pareto: Phase 2 (historical; legacy filename)</text>
+<polyline points="92.4,181.4 94.8,176.7 106.8,171.9 117.8,167.2" fill="none" stroke="#444444" stroke-width="2"/>
+<circle cx="92.4" cy="181.4" r="4" fill="#444444"/>
+<circle cx="94.8" cy="176.7" r="4" fill="#444444"/>
+<circle cx="106.8" cy="171.9" r="4" fill="#444444"/>
+<circle cx="117.8" cy="167.2" r="4" fill="#444444"/>
+<text x="65.0" y="658.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#444444">Pareto: Phase 3 (updated-tool re-run)</text>
 </svg>

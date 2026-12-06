@@ -1,0 +1,25 @@
+\begin{table}[t]
+\caption{Summary of the 7 gold-answer corrections from frozen \textbf{SciRoute v1} to audited \textbf{SciRoute v2}. Frozen v1 files remain untouched on disk.}
+\label{tab:errata}
+\vskip 0.06in
+\begin{center}
+\begin{scriptsize}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Sample ID & v1 Gold & v2 Gold & Root Cause Fixed \\
+\midrule
+\texttt{test\_l2tab\_63} & 2.05 & \textbf{5.6} & Replaced Avg.\ vs.\ MMLU with MMLU vs.\ MMLU \\
+\texttt{test\_l2tab\_64} & 4.1 & \textbf{4.7} & Kept GRIT-7B Reason-query MMLU 74.7 ($|74.7-70.0|$) \\
+\texttt{test\_l2tab\_65} & 11.1 & \textbf{2.8} & Replaced ARC vs.\ MMLU with MMLU vs.\ MMLU \\
+\texttt{test\_tab\_diff\_36} & 3 & \textbf{3.6} & Disambiguated \texttt{Query Type: Reason-query} (74.7 vs.\ 71.1) \\
+\texttt{test\_tab\_diff\_40} & 16.9 & \textbf{10.8} & Disambiguated \texttt{GPT4 Reason-query} condition rows \\
+\texttt{test\_tab\_max\_35} & GRIT-7B & \textbf{ReasonIR} & Expanded \texttt{\textbackslash modelname} $\to$ ReasonIR (MMLU 75.6) \\
+\texttt{test\_tab\_max\_37} & Contriever & \textbf{ReasonIR} & Expanded \texttt{\textbackslash modelname} $\to$ ReasonIR (GPQA 38.4) \\
+\bottomrule
+\end{tabular}%
+}
+\end{scriptsize}
+\end{center}
+\vskip -0.1in
+\end{table}

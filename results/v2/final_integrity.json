@@ -1,0 +1,211 @@
+{
+  "checks": {
+    "frozen": {
+      "\u591a\u6a21\u6001\u79d1\u7814\u6587\u732e\u7efc\u8ff0Agent.pdf": true,
+      "configs/reward_b4_uniform.yaml": true,
+      "data/processed/sciroute_test.jsonl": true,
+      "data/processed/sciroute_graph.json": true,
+      "data/processed/ood_m3sciqa_test.jsonl": true,
+      "data/processed/ood_m3sciqa_graph.json": true,
+      "data/processed/ood_paperscope_test.jsonl": true,
+      "data/processed/ood_paperscope_graph.json": true
+    },
+    "existing_eval_results": {
+      "results/eval_b2_k2.json": true,
+      "results/eval_b1.json": true,
+      "results/eval_ours_grpo_exploratory.json": true,
+      "results/eval_b2_k3.json": true,
+      "results/eval_ours_g15_exploratory.json": true,
+      "results/eval_ours_no_edges.json": true,
+      "results/eval_b4_matched_exploratory.json": true,
+      "results/eval_ours_grpo_clean.json": true,
+      "results/eval_b3.json": true,
+      "results/eval_b4_matched_clean.json": true,
+      "results/eval_ours_no_edges_clean.json": true,
+      "results/eval_b4_grpo.json": true,
+      "results/eval_ours_g12.json": true,
+      "results/eval_ours_grpo.json": true,
+      "results/eval_b2_k1.json": true,
+      "results/eval_b5_clean.json": true,
+      "results/eval_b3_p3.json": true,
+      "results/eval_b5_sft.json": true,
+      "results/eval_b5_exploratory.json": true
+    }
+  },
+  "port_24535_free": true,
+  "gpu2_process_rows": [],
+  "gpu2_utilization_percent": 0,
+  "evaluation_matrix": {
+    "b1": {
+      "checkpoint_path": "/workspace/.cache/modelscope/qwen2.5-7b-instruct",
+      "method": "b1",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "b1_fulltext": {
+      "checkpoint_path": "/workspace/.cache/modelscope/qwen2.5-7b-instruct",
+      "method": "b1_fulltext",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "b3": {
+      "checkpoint_path": "/workspace/.cache/modelscope/qwen2.5-7b-instruct",
+      "method": "b3",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "b5_clean": {
+      "checkpoint_path": "/workspace/checkpoints/qwen2.5-7b-sft-clean-p3-merged",
+      "method": "b5_clean",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "b4_matched_clean": {
+      "checkpoint_path": "/workspace/checkpoints/qwen2.5-7b-grpo-b4-matched-clean-merged",
+      "method": "b4_matched",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "ours_grpo_clean": {
+      "checkpoint_path": "/workspace/checkpoints/qwen2.5-7b-grpo-ours-clean-merged",
+      "method": "ours_grpo",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "ours_no_edges_clean": {
+      "checkpoint_path": "/workspace/checkpoints/qwen2.5-7b-grpo-ours-clean-merged",
+      "method": "ours_no_edges",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "b5_exploratory": {
+      "checkpoint_path": "/workspace/checkpoints/qwen2.5-7b-sft-exp-p3-merged",
+      "method": "b5_exploratory",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "b4_matched_exploratory": {
+      "checkpoint_path": "/workspace/checkpoints/qwen2.5-7b-grpo-b4-matched-exploratory-merged",
+      "method": "b4_matched",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "ours_grpo_exploratory": {
+      "checkpoint_path": "/workspace/checkpoints/qwen2.5-7b-grpo-ours-exploratory-merged",
+      "method": "ours_grpo",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    },
+    "ours_g15_exploratory": {
+      "checkpoint_path": "/workspace/checkpoints/qwen2.5-7b-grpo-ours-g15-exploratory-merged",
+      "method": "ours_g15",
+      "counts": {
+        "sciroute_v2": 69,
+        "sciroute_dual_visual_v2": 19,
+        "sciroute_vision_mandatory_v2": 17,
+        "m3sciqa": 50,
+        "paperscope_v2": 40
+      },
+      "max_turns": 7,
+      "workers": 4,
+      "dataset_hashes_match": true
+    }
+  },
+  "server_lifecycle": {
+    "server_start": 8,
+    "server_stop": 8,
+    "server_ready": 8,
+    "port_free_before_start": 8,
+    "port_free_after_stop": 8
+  },
+  "survey_live_command_verified": true,
+  "survey_live_http_200": true,
+  "survey_verification_passed": false,
+  "survey_stage2_usage": {
+    "prompt_tokens": 2166,
+    "total_tokens": 4113,
+    "completion_tokens": 1947,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  }
+}

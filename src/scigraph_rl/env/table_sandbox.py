@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import ast
 import io
+import json
 import math
-import signal
-import threading
-from contextlib import redirect_stdout
+import multiprocessing
 from typing import Any
 
 import numpy as np
@@ -76,13 +75,37 @@ def validate_table_code(code: str) -> ast.Module:
     except SyntaxError as exc:
         raise UnsafeCodeError(f"SyntaxError: {exc}") from exc
 
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Import, ast.ImportFrom)):
-            raise UnsafeCodeError("Import statements are forbidden in table sandbox.")
-        if isinstance(node, ast.Attribute) and node.attr.startswith("__"):
-            raise UnsafeCodeError(f"Dunder attribute access '{node.attr}' is forbidden.")
+    nodes = list(ast.walk(tree))
+    if len(code) > 16000 or len(nodes) > 2000:
+        raise UnsafeCodeError("Code exceeds sandbox complexity limit.")
+    def depth(node: ast.AST, level: int = 0) -> None:
+        if level > 40:
+            raise UnsafeCodeError("AST nesting is too deep.")
+        for child in ast.iter_child_nodes(node):
+            depth(child, level + 1)
+    depth(tree)
+    # An allowlist closes indirect pandas/numpy I/O and object-introspection paths too.
+    allowed_attrs = set("""loc iloc at iat columns index shape size empty dtype dtypes
+        str strip lower upper contains startswith endswith replace match fullmatch
+        astype apply map dropna fillna isna notna isin between duplicated drop_duplicates
+        idxmax idxmin max min sum mean median count nunique unique value_counts
+        sort_values sort_index head tail copy round abs tolist to_dict items iterrows
+        groupby agg reset_index rename where clip all any isfinite isnan sqrt log exp
+        to_numeric DataFrame Series select_dtypes nlargest nsmallest get values""".split())
+    for node in nodes:
+        if isinstance(node, (ast.Import, ast.ImportFrom, ast.ClassDef, ast.FunctionDef,
+                             ast.AsyncFunctionDef, ast.With, ast.Try, ast.Global, ast.Nonlocal)):
+            raise UnsafeCodeError("Unsupported statement in table sandbox.")
+        if isinstance(node, ast.Attribute) and node.attr not in allowed_attrs:
+            raise UnsafeCodeError(f"Attribute '{node.attr}' is forbidden in table sandbox.")
         if isinstance(node, ast.Name) and (node.id in FORBIDDEN_NAMES or node.id.startswith("__")):
             raise UnsafeCodeError(f"Identifier '{node.id}' is forbidden in table sandbox.")
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+            raise UnsafeCodeError("Exponentiation is forbidden; use bounded numeric operations.")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "pow":
+            raise UnsafeCodeError("pow is forbidden in table sandbox.")
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and abs(node.value) > 1000000:
+            raise UnsafeCodeError("Numeric literal exceeds sandbox limit.")
     return tree
 
 
@@ -134,62 +157,95 @@ def grid_to_dataframe(table_grid: list[list[str]]) -> pd.DataFrame:
     return df
 
 
-def run_table_python(table_grid: list[list[str]], code: str, timeout_sec: float = 2.0) -> dict[str, Any]:
-    """Execute AST-validated Python over `df` built from `table_grid`.
-
-    Returns {'ok': bool, 'stdout': str, 'result': Any, 'columns': list[str], 'error': str | None}.
-    """
+def _table_worker(conn: Any, table_grid: list[list[str]], code: str) -> None:
+    """Child process: all allocations and C-extension calls die with this process."""
     try:
-        tree = validate_table_code(code)
-    except UnsafeCodeError as exc:
-        return {"ok": False, "stdout": "", "result": None, "columns": [], "error": str(exc)}
-
-    df = grid_to_dataframe(table_grid)
-    exec_globals: dict[str, Any] = {
-        "__builtins__": SAFE_BUILTINS,
-        "df": df,
-        "pd": pd,
-        "np": np,
-        "math": math,
-    }
-    exec_locals: dict[str, Any] = {}
-    buf = io.StringIO()
-
-    use_alarm = hasattr(signal, "SIGALRM") and threading.current_thread() is threading.main_thread()
-    old_handler = None
-    if use_alarm and timeout_sec > 0:
-        def _on_timeout(signum: int, frame: Any) -> None:
-            raise TimeoutError(f"Table sandbox execution timed out after {timeout_sec}s.")
-
-        old_handler = signal.signal(signal.SIGALRM, _on_timeout)
-        signal.setitimer(signal.ITIMER_REAL, timeout_sec)
-
-    try:
-        compiled = compile(tree, "<table_sandbox>", "exec")
-        with redirect_stdout(buf):
-            exec(compiled, exec_globals, exec_locals)
-        result = exec_locals.get("result", exec_globals.get("result"))
-        if isinstance(result, (np.generic,)):
+        df = grid_to_dataframe(table_grid)
+        # Limit extra address space as well as time: fast allocations must not
+        # exhaust the rollout worker's host before the parent can terminate us.
+        try:
+            import os
+            import resource
+            with open("/proc/self/statm", encoding="ascii") as statm:
+                current_virtual = int(statm.read().split()[0]) * os.sysconf("SC_PAGE_SIZE")
+            soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+            limit = current_virtual + 256 * 1024 * 1024
+            if soft != resource.RLIM_INFINITY:
+                limit = min(limit, soft)
+            if hard != resource.RLIM_INFINITY:
+                limit = min(limit, hard)
+            resource.setrlimit(resource.RLIMIT_AS, (limit, hard))
+        except (ImportError, OSError, ValueError):
+            pass  # Hard process deadline remains enforced on non-Linux platforms.
+        buf = io.StringIO()
+        def captured_print(*args: Any, **kwargs: Any) -> None:
+            output = io.StringIO()
+            kwargs["file"] = output
+            print(*args, **kwargs)
+            text = output.getvalue()
+            if buf.tell() + len(text) > 64000:
+                raise UnsafeCodeError("stdout limit exceeded.")
+            buf.write(text)
+        builtins = dict(SAFE_BUILTINS, print=captured_print)
+        exec_ns = {"__builtins__": builtins, "df": df, "pd": pd, "np": np, "math": math}
+        conn.send({"ready": True})
+        compiled = compile(validate_table_code(code), "<table_sandbox>", "exec")
+        exec(compiled, exec_ns)
+        result = exec_ns.get("result")
+        if isinstance(result, np.generic):
             result = result.item()
         elif isinstance(result, (pd.Series, pd.DataFrame)):
             result = result.to_dict()
-        return {
-            "ok": True,
-            "stdout": buf.getvalue().strip(),
-            "result": result,
-            "columns": list(df.columns),
-            "error": None,
-        }
+        if len(json.dumps(result, ensure_ascii=False)) > 1000000:
+            raise UnsafeCodeError("Result exceeds sandbox output limit.")
+        conn.send({"ok": True, "stdout": buf.getvalue().strip(), "result": result,
+                   "columns": list(df.columns), "error": None})
     except Exception as exc:
-        return {
-            "ok": False,
-            "stdout": buf.getvalue().strip(),
-            "result": None,
-            "columns": list(df.columns),
-            "error": f"{type(exc).__name__}: {exc}",
-        }
+        conn.send({"ok": False, "stdout": "", "result": None,
+                   "columns": list(df.columns) if "df" in locals() else [],
+                   "error": f"{type(exc).__name__}: {exc}"})
     finally:
-        if use_alarm and timeout_sec > 0:
-            signal.setitimer(signal.ITIMER_REAL, 0)
-            if old_handler is not None:
-                signal.signal(signal.SIGALRM, old_handler)
+        conn.close()
+
+
+def run_table_python(table_grid: list[list[str]], code: str, timeout_sec: float = 2.0) -> dict[str, Any]:
+    """Run in a disposable process, enforcing a hard deadline even from worker threads.
+
+    Spawn avoids forking pandas/Ray locks. The startup handshake excludes interpreter
+    import latency from the execution budget. No process-global signal/stdout changes.
+    """
+    columns = list(grid_to_dataframe(table_grid).columns)
+    def failure(error: str) -> dict[str, Any]:
+        return {"ok": False, "stdout": "", "result": None, "columns": columns, "error": error}
+    try:
+        validate_table_code(code)
+    except (UnsafeCodeError, RecursionError) as exc:
+        return failure(str(exc))
+    if timeout_sec <= 0:
+        return failure("TimeoutError: timeout_sec must be positive.")
+    ctx = multiprocessing.get_context("spawn")
+    parent, child = ctx.Pipe(duplex=False)
+    worker = ctx.Process(target=_table_worker, args=(child, table_grid, code), daemon=True)
+    try:
+        worker.start()
+        child.close()
+        if not parent.poll(10.0):
+            return failure("TimeoutError: table worker startup timed out.")
+        ready = parent.recv()
+        if not ready.get("ready"):
+            return ready
+        if not parent.poll(timeout_sec):
+            return failure(f"TimeoutError: Table sandbox execution timed out after {timeout_sec}s.")
+        return parent.recv()
+    except (EOFError, OSError) as exc:
+        return failure(f"Table worker failed: {exc}")
+    finally:
+        if worker.pid is not None:
+            if worker.is_alive():
+                worker.terminate()
+            worker.join(timeout=1.0)
+            if worker.is_alive():
+                worker.kill()
+                worker.join()
+        parent.close()
+        child.close()

@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import hmac
+from copy import deepcopy
+from dataclasses import replace
 import os
 import re
 import sys
@@ -18,7 +22,7 @@ from scigraph_rl.reward.reward_fn import RewardConfig, compute_trajectory_reward
 from scigraph_rl.rl.verl_tools import TrajectoryStore
 
 
-_TOOL_META_RE = re.compile(r"\[SCIGRAPH_TOOL_META:(\{.*?\})\]")
+_TOOL_META_RE = re.compile(r"\[SCIGRAPH_TOOL_META:")
 
 
 def _trajectory_from_trace_dict(trace: dict[str, Any], query: str = "") -> TrajectoryRecord:
@@ -48,25 +52,43 @@ def _trajectory_from_trace_dict(trace: dict[str, Any], query: str = "") -> Traje
     return traj
 
 
-def _trajectory_from_solution_str(solution_str: str, query: str = "") -> TrajectoryRecord:
-    traj = TrajectoryRecord(query=query)
-    for idx, raw_json in enumerate(_TOOL_META_RE.findall(solution_str), start=1):
+def _trajectory_from_solution_str(
+    solution_str: str, query: str = "", request_id: str | None = None,
+) -> TrajectoryRecord | None:
+    """Verify tool-issued cumulative traces; unsigned/model-authored tags carry no trust."""
+    key = os.environ.get("SCIGRAPH_TRACE_HMAC_KEY")
+    if not key:
+        return None
+    accepted: list[dict[str, Any]] = []
+    for marker in _TOOL_META_RE.finditer(solution_str):
         try:
-            payload = json.loads(raw_json)
-        except json.JSONDecodeError:
+            # raw_decode respects nested arrays/objects and literal brackets in strings.
+            envelope, end = json.JSONDecoder().raw_decode(solution_str[marker.end():marker.end() + 1000000])
+            if solution_str[marker.end() + end:marker.end() + end + 1] != "]":
+                continue
+            if not isinstance(envelope, dict):
+                continue
+            payload = envelope["payload"]
+            canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            expected = hmac.new(key.encode(), canonical.encode(), hashlib.sha256).hexdigest()
+            if not hmac.compare_digest(expected, str(envelope.get("hmac", ""))):
+                continue
+            if request_id is not None and payload.get("request_id") != request_id:
+                continue
+            if payload.get("query") and query and payload["query"] != query:
+                continue
+            if not isinstance(payload.get("trace"), dict):
+                continue
+            accepted.append(payload)
+        except (ValueError, KeyError, TypeError):
             continue
-        traj.record_step(
-            StepRecord(
-                step_idx=idx,
-                tool_name=str(payload.get("tool", "unknown")),
-                arguments={},
-                observation="",
-                ok=bool(payload.get("ok", True)),
-                cost=float(payload.get("cost", 0.0)),
-                accessed_nodes=[str(n) for n in (payload.get("nodes") or [])],
-            )
-        )
-    return traj
+    if not accepted:
+        return None
+    # Refuse to combine steps from different requests, even when each tag is signed.
+    if len({p.get("request_id") for p in accepted}) != 1:
+        return None
+    latest = max(accepted, key=lambda p: len(p["trace"].get("steps", [])))
+    return _trajectory_from_trace_dict(latest["trace"], query=query)
 
 
 def compute_score(
@@ -83,18 +105,22 @@ def compute_score(
     if isinstance(info.get("scigraph_trace"), dict):
         traj = _trajectory_from_trace_dict(info["scigraph_trace"], query=query)
     if traj is None:
-        traj_key = info.get("instance_id") or info.get("request_id")
+        traj_key = info.get("request_id") or info.get("instance_id")
         if traj_key:
             traj = TrajectoryStore.get_trajectory(str(traj_key))
     if traj is None and isinstance(info.get("trajectory"), TrajectoryRecord):
         traj = info["trajectory"]
     if traj is None:
-        traj = _trajectory_from_solution_str(solution_str, query=query)
+        traj = _trajectory_from_solution_str(
+            solution_str, query=query, request_id=str(info["request_id"]) if info.get("request_id") else None,
+        )
+    missing_trace = traj is None
+    traj = deepcopy(traj) if traj is not None else TrajectoryRecord(query=query)
 
     answer, cited_nodes, format_valid = parse_final_response(solution_str)
     traj.final_answer = answer
     traj.cited_nodes = cited_nodes
-    traj.format_valid = format_valid and not traj.malformed_loop
+    traj.format_valid = format_valid and not traj.malformed_loop and not missing_trace
 
     reward_cfg_path = os.environ.get("SCIGRAPH_REWARD_CONFIG") or info.get("reward_config_path")
     if reward_cfg_path:
@@ -109,6 +135,17 @@ def compute_score(
     raw_gold_nodes = gt_dict.get("gold_nodes", [])
     gold_nodes = [str(n) for n in list(raw_gold_nodes)] if raw_gold_nodes is not None else []
     answer_type = str(gt_dict.get("answer_type", "auto"))
+    # Dual-modal tasks accept either complete evidence route. Alternative sets are
+    # trusted ground-truth data; the model cannot add its own evidence alternatives.
+    raw_alternatives = gt_dict.get("alternative_gold_nodes")
+    alternatives = list(raw_alternatives) if raw_alternatives is not None else []
+    if alternatives:
+        candidates = [gold_nodes] + [[str(n) for n in group] for group in alternatives]
+        valid_cited = set(traj.cited_nodes) & traj.visited_nodes
+        gold_nodes = max(candidates, key=lambda group: len(valid_cited & set(group)) / max(len(set(group)), 1))
+
+    if missing_trace:
+        cfg = replace(cfg, w_evid=0.0, w_cost=0.0)
 
     breakdown = compute_trajectory_reward(
         traj=traj,
@@ -117,7 +154,13 @@ def compute_score(
         config=cfg,
         answer_type=answer_type,
     )
+    if missing_trace:
+        breakdown.r_evid = 0.0
+        breakdown.r_cost = 0.0
     return {
+        "missing_trace_rejected": int(missing_trace),
+        "missing_trace_count": int(missing_trace),
+        "format_valid": traj.format_valid,
         "score": breakdown.total,
         "acc": breakdown.r_ans,
         **breakdown.to_dict(),

@@ -1,0 +1,173 @@
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  panel/.style={rectangle, rounded corners=6pt, draw=#1!55!black, fill=#1!3, line width=0.85pt},
+  ptitle/.style={rectangle, rounded corners=3pt, fill=#1!75!black, text=white, font=\sffamily\scriptsize\bfseries, inner xsep=7pt, inner ysep=2.8pt},
+  gnode/.style={rectangle, rounded corners=2.5pt, draw=#1!72!black, fill=#1!14, font=\sffamily\tiny\bfseries, minimum height=0.46cm, inner xsep=4pt, inner ysep=1.5pt},
+  hub/.style={regular polygon, regular polygon sides=6, draw=violet!75!black, fill=violet!15, font=\sffamily\tiny\bfseries, inner sep=1.2pt, align=center},
+  tool/.style={rectangle, rounded corners=4pt, draw=#1!75!black, fill=#1!10, line width=0.8pt, text width=4.42cm, minimum height=0.76cm, align=flush left, inner sep=4.0pt},
+  gate/.style={diamond, aspect=1.95, draw=amber!80!black, fill=amber!14, line width=0.8pt, font=\sffamily\tiny\bfseries, align=center, inner sep=1.2pt},
+  arr/.style={-{Stealth[length=2.1mm, width=1.4mm]}, line width=0.9pt, draw=black!75},
+  thinarr/.style={-{Stealth[length=1.7mm, width=1.1mm]}, line width=0.68pt}
+]
+  \definecolor{amber}{RGB}{194,120,3}
+  \definecolor{slate}{RGB}{51,65,85}
+  \definecolor{emerald}{RGB}{5,150,105}
+  \definecolor{cobalt}{RGB}{37,99,235}
+  \definecolor{coral}{RGB}{220,38,38}
+
+  % ===================== PANEL 1: SciHeteroGraph =====================
+  \draw[panel=cobalt] (0,0) rectangle (5.85,5.78);
+  \node[ptitle=cobalt, anchor=north west] at (0.16,5.64) {1. SciHeteroGraph (Zero-LLM LaTeX / BibTeX)};
+
+  % Paper A container
+  \draw[rounded corners=4pt, draw=cobalt!45, fill=white, line width=0.65pt] (0.22,2.98) rectangle (5.63,5.04);
+  \node[font=\sffamily\tiny\bfseries, text=cobalt!80!black, anchor=north west] at (0.34,4.98) {Paper A (e.g., ReasonIR)};
+
+  \node[gnode=slate] (pa) at (0.90,4.22) {Para};
+  \node[gnode=emerald] (eqa) at (0.90,3.40) {Eq.};
+
+  % Table node with mini grid icon
+  \node[gnode=cobalt, minimum width=1.44cm, minimum height=0.58cm] (taba) at (2.88,4.22) {\hspace{0.38cm}Table};
+  \draw[cobalt!85!black, line width=0.45pt] (2.26,4.08) rectangle (2.57,4.36);
+  \draw[cobalt!85!black, line width=0.35pt] (2.26,4.25) -- (2.57,4.25) (2.40,4.08) -- (2.40,4.36);
+
+  % Figure node with mini chart icon
+  \node[gnode=coral, minimum width=1.44cm, minimum height=0.58cm] (figa) at (4.74,4.22) {\hspace{0.38cm}Figure};
+  \draw[coral!85!black, line width=0.45pt] (4.12,4.08) rectangle (4.43,4.36);
+  \draw[coral!90!black, line width=0.6pt] (4.15,4.12) -- (4.24,4.24) -- (4.32,4.18) -- (4.40,4.32);
+
+  % Second paragraph offset to x=3.82 so Table->Hub vertical arrow is completely unobstructed
+  \node[gnode=slate] (pa2) at (3.82,3.40) {Para};
+  \draw[thinarr, draw=cobalt!85!black] (pa.east) -- node[above, font=\sffamily\tiny\bfseries, text=cobalt!85!black, yshift=-1pt] {REF} (taba.west);
+  \draw[thinarr, draw=coral!85!black] (pa2.east) -| node[below, pos=0.35, font=\sffamily\tiny\bfseries, text=coral!85!black] {REF} (figa.south);
+  \draw[thinarr, draw=slate!70] (pa.south) -- (eqa.north);
+  \draw[thinarr, draw=slate!70] (pa.south east) -- (pa2.west);
+
+  % Benchmark Hub cleanly aligned vertically with both Tables
+  \node[hub] (hub) at (2.88,2.30) {Bench\\Hub};
+  \node[font=\sffamily\tiny, text=violet!75!black, anchor=west] at (3.46,2.30) {(MMLU, GPQA, \dots)};
+
+  % Paper B container
+  \draw[rounded corners=4pt, draw=cobalt!45, fill=white, line width=0.65pt] (0.22,0.56) rectangle (5.63,1.56);
+  \node[font=\sffamily\tiny\bfseries, text=cobalt!80!black, anchor=north west] at (0.34,1.50) {Paper B (Cited / Peer)};
+  \node[gnode=slate] (pb) at (1.12,0.92) {Paper / Para};
+  \node[gnode=cobalt] (tabb) at (2.88,0.92) {Table};
+  \node[gnode=coral] (figb) at (4.74,0.92) {Figure};
+  \draw[thinarr, draw=cobalt!80!black] (pb.east) -- (tabb.west);
+  \draw[thinarr, draw=coral!80!black] (tabb.east) -- (figb.west);
+
+  % Cross-paper edges (clean, straight, zero label overlap)
+  \draw[thinarr, draw=amber!85!black, dashed, line width=0.85pt] (0.90,2.98) -- node[right, font=\sffamily\tiny\bfseries, text=amber!85!black] {CITES} (0.90,1.56);
+  \draw[thinarr, draw=violet!85!black, line width=0.8pt] (taba.south) -- (hub.north);
+  \draw[thinarr, draw=violet!85!black, line width=0.8pt] (tabb.north) -- node[right, pos=0.72, font=\sffamily\tiny\bfseries, text=violet!85!black] {EVAL\_ON} (hub.south);
+
+  % Bottom graph stats strip
+  \node[font=\sffamily\tiny, text=slate, anchor=south] at (2.92,0.14) {40 papers (28 train / 9 test) $\cdot$ 5,746 nodes $\cdot$ 10,343 edges};
+
+  % ===================== PANEL 2: Cost-Asymmetric Router =====================
+  \draw[panel=amber] (6.35,0) rectangle (13.25,5.78);
+  \node[ptitle=amber, anchor=north west] at (6.51,5.64) {2. Cost-Asymmetric Multi-Turn Tool Routing};
+
+  % Policy Node (strictly 2 lines, generous gap below title bar)
+  \node[rectangle, rounded corners=4pt, draw=slate!85!black, fill=slate!10, line width=0.95pt,
+        text width=5.25cm, minimum height=0.68cm, align=center, inner sep=3.5pt] (pol) at (9.28,4.52)
+        {\scriptsize\textbf{7B Policy Agent} (\texttt{Qwen2.5-7B} + LoRA)\\[1.5pt]\tiny Query + Obs.\ History $\longrightarrow$ Tool Call or Final Answer};
+
+  % 3 tiered cost tools (strictly 2 lines each, generous vertical gap)
+  \node[tool=emerald, anchor=west] (t1) at (7.00,3.44)
+    {\textbf{\scriptsize Graph Navigation}\hfill\colorbox{emerald!75!black}{\textcolor{white}{\tiny\textbf{c=0.05 (1$\times$)}}}\\[2pt]
+     \tiny\texttt{search\_nodes}, \texttt{jump\_ref}, \texttt{expand\_graph}};
+
+  \node[tool=cobalt, anchor=west] (t2) at (7.00,2.36)
+    {\textbf{\scriptsize Table Sandbox}\hfill\colorbox{cobalt!75!black}{\textcolor{white}{\tiny\textbf{c=0.10 (2$\times$)}}}\\[2pt]
+     \tiny\texttt{query\_table\_python} (AST sandbox, 2s cap)};
+
+  \node[tool=coral, anchor=west] (t3) at (7.00,1.28)
+    {\textbf{\scriptsize VLM Figure Reader}\hfill\colorbox{coral!80!black}{\textcolor{white}{\tiny\textbf{c=1.00 (20$\times$)}}}\\[2pt]
+     \tiny\texttt{inspect\_figure\_vlm} (7B VLM, pixel-only)};
+
+  % Clean dedicated left routing bus directly from Policy bottom
+  \coordinate (bus_x) at (6.68,0);
+  \draw[line width=0.9pt, draw=slate!75] (pol.south -| bus_x) -- (6.68,1.28);
+  \draw[arr, draw=emerald!85!black] (6.68,3.44) -- (t1.west);
+  \draw[arr, draw=cobalt!85!black] (6.68,2.36) -- (t2.west);
+  \draw[arr, draw=coral!85!black] (6.68,1.28) -- (t3.west);
+
+  % HMAC Trace box cleanly placed on right of Panel 2
+  \node[rectangle, rounded corners=4pt, draw=slate!75!black, fill=white, line width=0.8pt,
+        minimum width=0.98cm, minimum height=2.92cm, align=center, font=\sffamily\tiny] (hmac) at (12.56,2.36)
+        {\textbf{HMAC}\\[1pt]\textbf{Signed}\\[1pt]\textbf{Trace}\\[6pt]$V_{\text{vis}}$\\[4pt]$\sum c(a_t)$};
+
+  \draw[thinarr, draw=emerald!85!black] (t1.east) -- (hmac.west |- t1.east);
+  \draw[thinarr, draw=cobalt!85!black] (t2.east) -- (hmac.west |- t2.east);
+  \draw[thinarr, draw=coral!85!black] (t3.east) -- (hmac.west |- t3.east);
+
+  % Multi-turn loop arrow cleanly up right margin to Policy east
+  \draw[arr, draw=slate!80!black] (hmac.north) |- (pol.east);
+  \node[font=\sffamily\tiny, text=slate, anchor=south] at (9.80,0.14) {Multi-turn rollout ($\le 7$ turns) on 28-paper train subgraph ($0/167$ test hits)};
+
+  % ===================== PANEL 3: Gated GRPO & Outputs =====================
+  \draw[panel=emerald] (13.75,0) rectangle (20.50,5.78);
+  \node[ptitle=emerald, anchor=north west] at (13.91,5.64) {3. Gated GRPO \& Grounded Outputs};
+
+  % Top sub-block: Reward & Gate (spacious layout)
+  \node[rectangle, rounded corners=3.5pt, draw=emerald!65!black, fill=white, line width=0.75pt,
+        text width=2.62cm, minimum height=0.74cm, align=center, font=\sffamily\tiny] (rbase) at (15.32,4.60)
+        {\textbf{Format + Ans + Evid.}\\[1.5pt]$R_{\text{fmt}} + R_{\text{ans}} + 0.5\,R_{\text{evid}}(V_{\text{vis}})$};
+
+  \node[gate] (gt) at (18.82,4.60) {$R_{\text{ans}}\!\ge\!.8$\\[-1pt]$\land\text{Rec}\!\ge\!.5$};
+
+  \node[rectangle, rounded corners=3.5pt, draw=coral!75!black, fill=coral!10, line width=0.75pt,
+        text width=2.55cm, minimum height=0.68cm, align=center, font=\sffamily\tiny] (rcost) at (18.82,3.28)
+        {\textbf{Cost Bonus} ($w=0.4$)\\[1.5pt]$e^{-\gamma \sum c(a_t)}$ if pass else $0$};
+
+  \node[rectangle, rounded corners=4pt, draw=emerald!85!black, fill=emerald!16, line width=0.9pt,
+        text width=2.62cm, minimum height=0.68cm, align=center, font=\sffamily\tiny] (grpo) at (15.32,3.28)
+        {\textbf{GRPO Policy Update}\\[1.5pt]Group $N=4$, $\beta_{\text{KL}}=0.01$};
+
+  \draw[arr, draw=emerald!80!black] (rbase.south) -- (grpo.north);
+  \draw[arr, draw=amber!85!black] (rbase.east) -- (gt.west);
+  \draw[arr, draw=coral!85!black] (gt.south) -- node[right, font=\sffamily\tiny\bfseries, text=emerald!80!black] {open} (rcost.north);
+  \draw[arr, draw=emerald!80!black] (rcost.west) -- (grpo.east);
+
+  % Divider line inside Panel 3
+  \draw[dashed, emerald!50, line width=0.65pt] (13.98,2.66) -- (20.28,2.66);
+  \node[font=\sffamily\tiny\bfseries, text=emerald!80!black, anchor=west] at (13.98,2.44) {Inference: Audited Benchmarks \& Literature Review};
+
+  % Bottom sub-block: Outputs (non-wrapping bullets, generous margins above & below)
+  \node[rectangle, rounded corners=3.5pt, draw=violet!70!black, fill=violet!9, line width=0.75pt,
+        text width=2.84cm, minimum height=1.30cm, align=flush left, font=\sffamily\tiny, inner sep=4.2pt] (qaout) at (15.44,1.36)
+        {\textbf{Audited v2 Suite:}\\[1.5pt]
+         $\bullet$ SciRoute v2 ($N=69$)\\
+         $\bullet$ Dual-Visual v2 ($N=19$)\\
+         $\bullet$ Vision-Mand.\ v2 ($N=17$)\\
+         $\bullet$ M3SciQA \& PaperScope};
+
+  \node[rectangle, rounded corners=3.5pt, draw=cobalt!70!black, fill=cobalt!9, line width=0.75pt,
+        text width=2.84cm, minimum height=1.30cm, align=flush left, font=\sffamily\tiny, inner sep=4.2pt] (surv) at (18.80,1.36)
+        {\textbf{Two-Stage Survey:}\\[1.5pt]
+         1.\ Policy Evidence Cards\\
+         2.\ Compact Synthesis\\
+         3.\ Lexical / Numeric\\
+         \hspace{0.22cm}Claim Verifier};
+
+  \node[font=\sffamily\tiny, text=slate, anchor=south] at (17.12,0.14) {Measured wall-clock latency, server tokens \& multi-seed CIs};
+
+  % ===================== INTER-PANEL CONNECTIONS =====================
+  \draw[arr, draw=cobalt!85!black, line width=1.1pt] (5.85,4.52) -- node[above, font=\sffamily\tiny\bfseries, text=cobalt!85!black] {Query} (6.35,4.52);
+  \draw[arr, draw=slate!85!black, line width=1.1pt] (13.25,4.60) -- node[above, font=\sffamily\tiny\bfseries, text=slate] {Trace} (13.75,4.60);
+
+  % Clean overhead GRPO gradient feedback arrow (completely clear of all boxes!)
+  \draw[arr, dashed, draw=emerald!80!black, line width=1.0pt]
+    (17.12,5.78) -- (17.12,6.18) -- node[above, font=\sffamily\tiny\bfseries, text=emerald!80!black, yshift=-1pt] {GRPO Policy Gradient $\nabla_\theta$ (Training Only)} (9.80,6.18) -- (9.80,5.78);
+
+\end{tikzpicture}%
+}
+\vskip -0.06in
+\caption{Overview of \textbf{SciGraph-RL}. \textbf{(1)} \textbf{SciHeteroGraph} deterministically parses arXiv LaTeX and BibTeX sources into a 7-node-type, 5-edge-type scientific graph without LLM indexing. \textbf{(2)} A 7B policy executes multi-turn tool routing over three cost tiers ($0.05$ graph navigation, $0.10$ sandboxed table Python, $1.00$ VLM inspection), with HMAC-SHA256 trace authentication recording visited nodes $V_{\text{vis}}$ and cumulative cost. \textbf{(3)} Multi-turn GRPO optimizes a four-term gated reward that unlocks exponential cost bonuses only after answer accuracy and verified evidence recall pass strict gates; at inference, the policy serves audited v2 benchmarks and a two-stage verified literature survey pipeline.}
+\label{fig:architecture}
+\vskip -0.1in
+\end{figure*}

@@ -1,0 +1,9 @@
+{
+  "preexisting_process_pid_container": 276017,
+  "command": "bash background monitor: mx-smi >> /workspace/results/logs/dryrun_p3_vram.log every 5 seconds",
+  "path": "results/logs/dryrun_p3_vram.log",
+  "baseline_sha256": "3d807c32b749343a943a5bb008b1c4927997cbec053a38a01362c8872c1a83c4",
+  "size_bytes": 116377470,
+  "mtime_ns": 1796536405319467485,
+  "action": "left untouched; external writes tracked separately"
+}

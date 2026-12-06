@@ -1,0 +1,66 @@
+\section{Experimental Results}
+\label{sec:results}
+
+Across $11$ main configurations and $2$ independent seed-$101$ replications, we evaluate $2{,}535$ predictions with complete wall-clock latency and server-reported token accounting ($13.2\text{M}$ tokens on the $11$-model matrix).
+
+\input{tables/tab_main_sciroute_v2}
+\input{figures/fig2_pareto_v2}
+
+\subsection{Main Results on SciRoute-MMBench v2}
+\label{subsec:main_results}
+
+Table~\ref{tab:main_sciroute_v2} and Figure~\ref{fig:pareto_v2} summarize results on audited \textbf{SciRoute v2} ($N=69$, $9$ held-out papers).
+
+\paragraph{Gains Over Flat RAG and Zero-Shot Prompting.}
+Indexing tables, equations, and captions in flat RAG (\texttt{B1\_fulltext}) raises accuracy from $2.9\%$ (\texttt{B1}) to $23.2\%$ and Evidence F1 from $0.000$ to $0.498$, confirming that paragraph-only \texttt{B1} understated flat-text RAG. Zero-shot \texttt{B3} reaches $26.1\%$ accuracy at high latency ($8.28\text{s/Q}$) and poor format compliance ($21.7\%$). Fine-tuned graph agents reach $60.9\%$--$66.7\%$ accuracy and $0.884$--$0.923$ Evidence F1, with \texttt{Ours (clean)} achieving $65.2\%$ accuracy, $0.908$ Evidence F1, and $94.2\%$ format compliance.
+
+\paragraph{GRPO Cuts Real Latency and Tokens Over SFT.}
+Compared to their SFT starting points, GRPO policies substantially improve inference efficiency without claiming a broad accuracy gain:
+\begin{itemize}
+  \item Under \texttt{clean} init, \texttt{Ours} matches \texttt{B5\_clean} within bootstrap noise ($-1.45$ pp, 95\% CI $[-5.48, +3.45]$) while cutting VLM calls by $59.0\%$ ($-0.333$, CI $[-0.492, -0.198]$), \textbf{wall-clock latency by $24.2\%$} ($-1.59\text{s/Q}$, CI $[-2.25, -1.00]$), and \textbf{tokens by $24.8\%$} ($-2{,}022$/Q, CI $[-2{,}932, -1{,}176]$), while raising format compliance from $73.9\%$ to $94.2\%$.
+  \item Under \texttt{exploratory} init ($s=42$), \texttt{Ours} saves \textbf{$35.1\%$ latency} ($-2.23\text{s/Q}$, CI $[-2.86, -1.66]$), \textbf{$31.1\%$ tokens} ($-2{,}554$/Q, CI $[-3{,}046, -2{,}105]$), and $86.0\%$ VLM calls ($0.826 \to 0.116$), with a modest accuracy drop ($-2.90$ pp, CI $[-5.97, 0.00]$).
+\end{itemize}
+
+\paragraph{Initialization-Dependent Separation vs.\ Uniform-Cost RL.}
+Head-to-head comparison against reward-matched uniform-cost \texttt{B4\_matched} reveals clear initialization dependence:
+\begin{itemize}
+  \item Under \texttt{exploratory} init ($s=42$), \texttt{Ours} cuts VLM calls by $53.0\%$ ($-0.130$, CI $[-0.229, -0.047]$), real latency by $11.8\%$ ($-0.55\text{s/Q}$, CI $[-0.99, -0.26]$), and tokens by $5.9\%$ ($-355$/Q, CI $[-694, -93]$) at similar accuracy ($62.3\%$ vs.\ $63.8\%$, CI $[-6.15, +3.17]$ pp) and slightly lower Evidence F1 ($0.884$ vs.\ $0.908$). Raising $\gamma$ from $0.5$ to $1.5$ further reduces VLM calls ($0.116 \to 0.044$), latency ($4.13 \to 3.82\text{s}$), and tokens ($5{,}646 \to 5{,}350$) at identical $62.3\%$ accuracy.
+  \item Under \texttt{clean} init (where SFT already avoids non-figure VLM calls), \texttt{Ours} obtains higher point accuracy ($65.2\%$ vs.\ $60.9\%$, $+4.35$ pp, CI $[0.00, +9.72]$) and Evidence F1 ($0.908$ vs.\ $0.884$), but consumes slightly more VLM calls ($0.232$ vs.\ $0.174$) and latency ($4.97\text{s}$ vs.\ $4.73\text{s}$). Cost-asymmetric RL therefore provides its clearest efficiency win over uniform-cost RL when pruning exploratory policies.
+\end{itemize}
+
+\paragraph{Structural Graph Edge Ablation.}
+Stripping \texttt{REFERS\_TO}, \texttt{CITES}, and \texttt{EVALUATES\_ON} from \texttt{Ours (clean)} lowers accuracy by $7.25$ points ($65.2\% \to 58.0\%$) and Evidence F1 by $0.217$ ($0.908 \to 0.691$) while increasing VLM calls ($0.232 \to 0.319$) and tokens ($6{,}122 \to 6{,}492$), confirming the utility of explicit scientific graph topology.
+
+\subsection{Multi-Seed Stability and Periodic Validation}
+\label{subsec:multiseed}
+
+We replicate the primary \texttt{exploratory} comparison (\texttt{Ours} vs.\ \texttt{B4\_matched}) with independent seed $s=101$ and periodic validation on $20$ validation queries at steps $0, 12, 24, 36$.
+
+\input{tables/tab_multiseed}
+\input{figures/fig4_multiseed_validation}
+
+As shown in Figure~\ref{fig:multiseed} and Table~\ref{tab:multiseed}, validation tracking on $s=101$ shows smooth optimization: \texttt{Ours} drops validation proxy cost from $0.790$ (step 0) to $0.133$ (step 36) while raising validation accuracy ($65\% \to 70\%$) and Evidence F1 ($0.867 \to 0.933$), whereas \texttt{B4\_matched} ends at $0.563$ cost ($65\%$ accuracy, $0.900$ Evidence F1). On held-out \textbf{SciRoute v2}, $s=101$ closely replicates $s=42$: \texttt{Ours} ties \texttt{B4\_matched} at $63.8\%$ accuracy while cutting VLM calls by $58.8\%$ ($0.246 \to 0.101$), proxy cost by $38.7\%$ ($0.376 \to 0.230$), wall-clock latency by $10.4\%$ ($4.76\text{s} \to 4.26\text{s}$), and tokens by $7.2\%$ ($6{,}079 \to 5{,}642$). Across both seeds, \texttt{Ours} averages \textbf{$-55.9\%$ VLM calls}, \textbf{$-36.5\%$ proxy cost}, \textbf{$-11.1\%$ latency}, and \textbf{$-6.6\%$ tokens} at near-identical accuracy ($63.0\%$ vs.\ $63.8\%$), trading off $0.029$ Evidence F1 ($0.891$ vs.\ $0.920$).
+
+\subsection{Bidirectional Routing and OOD Diagnostics}
+\label{subsec:routing_ood}
+
+\input{tables/tab_routing_ood}
+\input{figures/fig3_routing_diagnostics}
+
+Table~\ref{tab:routing_ood} and Figure~\ref{fig:routing_diag} summarize our routing and OOD benchmarks:
+
+\paragraph{Selective Routing Without Collapse.}
+On pixel-only \textbf{Vision-Mandatory v2} ($N=17$), text-only \texttt{B1} and \texttt{B1\_fulltext} score $23.5\%$, confirming non-leakage. Crucially, \textbf{every fine-tuned policy---including \texttt{Ours} ($\gamma=1.5$)---calls the VLM on $100\%$ of Vision-Mandatory questions}, whereas \texttt{Ours} (\texttt{exploratory}, both seeds) calls the VLM on \textbf{$0\%$} of table-solvable \textbf{Dual-Visual v2} questions, confirming selective modality routing rather than collapse to a zero-VLM policy.
+
+\paragraph{Training-Distribution Gaps Exposed by v2.}
+Accuracy diagnostics pinpoint two specific limitations of the current training set: (1) on \textbf{Dual-Visual v2} ($N=19$), \texttt{B1\_fulltext} achieves $94.7\%$ by reading macro-expanded tables directly, whereas fine-tuned policies score $26.3\%$--$36.8\%$ because their single-column pandas scripts ignore the composite \texttt{Query Type} filter; and (2) on \textbf{Vision-Mandatory v2} ($N=17$), zero-shot \texttt{B3} achieves $82.4\%$ while fine-tuned policies score $35.3\%$--$52.9\%$, since training trajectories contained only figure-ID grounding rather than pixel-based VQA.
+
+\paragraph{Out-of-Domain Retrieval.}
+On \textbf{M3SciQA} ($N=50$), \texttt{Ours (clean)} leads Exact Match ($15.0\%$) with $0.567$ chronological \texttt{ref\_MRR}, but trails \texttt{B1\_fulltext} on open Token F1 ($0.287$ vs.\ $0.461$) and \texttt{ref\_MRR} ($0.720$). On leak-free \textbf{PaperScope v2} ($N=40$), removing test-link leakage lowers fine-tuned recall to $0.005$--$0.030$, below zero-shot \texttt{B3} ($0.139$ recall, $0.357$ visit-only MRR), revealing structural overfitting to rich LaTeX schemas when transferring zero-shot to sparse title-only indices.
+
+\subsection{Live Two-Stage Survey Synthesis Diagnostics}
+\label{subsec:survey_results}
+
+Evaluating the two-stage survey pipeline with \texttt{Ours (clean)} across all $9$ held-out papers completes \textbf{Stage 1} with $9/9$ paper coverage in $18$ steps ($9$ graph searches + $9$ table executions + $0$ VLM calls, proxy cost $1.35$, zero unvisited citations). Evidence compaction ($268.5\text{ KB} \to 5.3\text{ KB}$) enables live \textbf{Stage 2} synthesis within the 16K context budget ($2{,}166$--$2{,}172$ prompt tokens, $11.8$--$29.5\text{s}$).
+
+However, our deterministic verifier honestly rejects the 7B writer's free-form output: under the initial prompt it emitted nested bullet lists with trailing citations (leaving $50/61$ claims uncited), and under a revised flat-prose prompt it still omitted inline citations and miscomputed an arithmetic difference ($0.098$ instead of $0.431 - 0.343 = 0.088$; case study in Appendix~\ref{app:repro}). Thus, strict verification effectively catches real 7B errors, while reliable end-to-end prose synthesis requires a stronger writer or verifier-guided regeneration.

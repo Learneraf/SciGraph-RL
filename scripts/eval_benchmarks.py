@@ -5,6 +5,11 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import hashlib
+import subprocess
+import sys
+import shlex
+from datetime import datetime, timezone
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -13,14 +18,14 @@ from typing import Any
 from scigraph_rl.baselines.b1_text_rag import FlatTextRAGBaseline
 from scigraph_rl.baselines.b2_late_fusion import StaticMultimodalLateFusionBaseline
 from scigraph_rl.baselines.b3_react_agent import PromptReActGraphAgent
-from scigraph_rl.baselines.llm_client import OpenAICompatibleChatClient
+from scigraph_rl.baselines.llm_client import OpenAICompatibleChatClient, MeteredVLMClient, track_usage
 from scigraph_rl.benchmarks.m3sciqa_loader import BenchmarkSample, evaluate_m3sciqa_retrieval
 from scigraph_rl.benchmarks.paperscope_loader import evaluate_paperscope
 from scigraph_rl.env.graph_env import SciGraphEnv, TrajectoryRecord
 from scigraph_rl.env.tools import GraphToolSuite
 from scigraph_rl.env.vlm_client import DiskCachedVLMClient, OpenAICompatibleVLMClient
 from scigraph_rl.graph.retriever import HybridNodeRetriever
-from scigraph_rl.graph.schema import EdgeType
+from scigraph_rl.graph.schema import EdgeType, NodeType
 from scigraph_rl.graph.store import SciHeteroGraph
 from scigraph_rl.reward.answer_verifier import verify_answer
 from scigraph_rl.reward.reward_fn import RewardConfig, compute_trajectory_reward
@@ -41,7 +46,12 @@ def _load_jsonl(path: Path) -> list[dict[str, Any]]:
 def _extract_ranked_papers(traj: TrajectoryRecord) -> list[str]:
     ranked: list[str] = []
     seen: set[str] = set()
-    for nid in list(traj.cited_nodes) + sorted(traj.visited_nodes):
+    # Old serialized trajectories may lack the new field; recover order from
+    # recorded retrieval observations, never from unordered set iteration.
+    ordered = list(traj.visited_nodes_ordered)
+    if not ordered:
+        ordered = [nid for step in traj.steps if step.ok for nid in step.accessed_nodes]
+    for nid in list(traj.cited_nodes) + ordered:
         pid = nid.split("::", 1)[0] if "::" in nid else nid
         if pid and pid != "GLOBAL" and pid not in seen:
             seen.add(pid)
@@ -49,7 +59,7 @@ def _extract_ranked_papers(traj: TrajectoryRecord) -> list[str]:
     return ranked
 
 
-def _run_one_item(
+def _run_one_item_unmetered(
     method: str,
     graph: SciHeteroGraph,
     retriever: HybridNodeRetriever,
@@ -59,8 +69,8 @@ def _run_one_item(
     max_turns: int,
 ) -> tuple[dict[str, Any], TrajectoryRecord]:
     query = item["question"]
-    if method == "b1":
-        agent = FlatTextRAGBaseline(graph=graph, chat_fn=chat_client, retriever=retriever, top_k=6)
+    if method in {"b1", "b1_fulltext"}:
+        agent = FlatTextRAGBaseline(graph=graph, chat_fn=chat_client, retriever=retriever, top_k=6, fulltext=method == "b1_fulltext")
         traj = agent.run(query)
     elif method.startswith("b2_k"):
         k_fig = int(method.split("b2_k", 1)[1])
@@ -81,6 +91,49 @@ def _run_one_item(
     return item, traj
 
 
+
+def _run_one_item(method, graph, retriever, vlm_client, chat_client, item, max_turns):
+    start = time.perf_counter()
+    with track_usage() as usage:
+        result, traj = _run_one_item_unmetered(
+            method, graph, retriever, MeteredVLMClient(vlm_client), chat_client, item, max_turns)
+    traj.latency_sec = time.perf_counter() - start
+    traj.vlm_latency_sec = usage.vlm_latency_sec
+    traj.token_usage_complete = usage.complete
+    for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        setattr(traj, key, getattr(usage, key) if usage.complete else None)
+    return result, traj
+
+
+def m3sciqa_answer_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
+    exact = [r for r in records if r["answer_type"] == "exact"]
+    opened = [r for r in records if r["answer_type"] == "token_f1"]
+    average = lambda rows, key: round(sum(r[key] for r in rows) / len(rows), 4) if rows else None
+    mixed = average(records, "acc")
+    return {"mixed_answer_score": mixed, "accuracy": mixed,
+            "exact_match_acc": average(exact, "exact_match"), "exact_count": len(exact),
+            "token_f1_open": average(opened, "token_f1"), "token_f1_count": len(opened),
+            "token_f1": average(records, "token_f1")}
+
+
+def build_provenance(args, dataset_paths: dict[str, Path]) -> dict[str, Any]:
+    root = Path(__file__).resolve().parents[1]
+    def git(*arguments):
+        try:
+            return subprocess.check_output(["git", "-C", str(root), *arguments], text=True).strip()
+        except (OSError, subprocess.CalledProcessError):
+            return None
+    status = git("status", "--porcelain")
+    return {"git_commit": git("rev-parse", "HEAD"), "git_dirty": bool(status) if status is not None else None,
+            "command": shlex.join([sys.executable, *sys.argv]),
+            "checkpoint_path": str(args.checkpoint_path) if args.checkpoint_path else None,
+            "model": args.model, "reward_config": str(args.reward_config),
+            "reward_config_sha256": hashlib.sha256(args.reward_config.read_bytes()).hexdigest(),
+            "max_turns": args.max_turns, "workers": args.workers,
+            "dataset_sha256": {name: hashlib.sha256(path.read_bytes()).hexdigest()
+                               for name, path in sorted(dataset_paths.items())},
+            "timestamp_utc": datetime.now(timezone.utc).isoformat()}
+
 def _eval_dataset(
     dataset_name: str,
     method: str,
@@ -93,7 +146,9 @@ def _eval_dataset(
     workers: int,
 ) -> dict[str, Any]:
     t0 = time.time()
-    retriever = HybridNodeRetriever(graph)
+    fulltext_types = [NodeType.PAPER, NodeType.SECTION, NodeType.PARAGRAPH,
+                      NodeType.TABLE, NodeType.EQUATION, NodeType.FIGURE]
+    retriever = HybridNodeRetriever(graph, index_node_types=fulltext_types if method == "b1_fulltext" else None)
     results: list[tuple[dict[str, Any], TrajectoryRecord]] = [None] * len(items)  # type: ignore[list-item]
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
@@ -115,6 +170,10 @@ def _eval_dataset(
     for item, traj in results:
         gold_ans = item["answer"]
         gold_nodes = item.get("gold_nodes", [])
+        if item.get("alternative_gold_nodes"):
+            valid = set(traj.cited_nodes) & traj.visited_nodes
+            gold_nodes = max([gold_nodes] + item["alternative_gold_nodes"],
+                             key=lambda group: len(valid & set(group)) / max(len(set(group)), 1))
         ans_type = item.get("answer_type", "auto")
         bd = compute_trajectory_reward(
             traj=traj,
@@ -131,7 +190,16 @@ def _eval_dataset(
             "pred_answer": traj.final_answer,
             "gold_answer": gold_ans,
             "cited_nodes": traj.cited_nodes,
-            "visited_nodes": sorted(traj.visited_nodes),
+            "visited_nodes": list(traj.visited_nodes_ordered),
+            "visited_nodes_ordered": list(traj.visited_nodes_ordered),
+            "answer_type": ans_type,
+            "exact_match": verify_answer(traj.final_answer, gold_ans, answer_type="exact"),
+            "latency_sec": traj.latency_sec,
+            "vlm_latency_sec": traj.vlm_latency_sec,
+            "prompt_tokens": traj.prompt_tokens,
+            "completion_tokens": traj.completion_tokens,
+            "total_tokens": traj.total_tokens,
+            "token_usage_complete": traj.token_usage_complete,
             "ranked_papers": ranked_papers,
             "steps": len(traj.steps),
             "graph_calls": traj.graph_calls,
@@ -165,6 +233,11 @@ def _eval_dataset(
         "avg_reward_ours": round(sum(r["reward_ours"] for r in per_item) / n, 4),
         "by_category": {},
     }
+    for key in ("latency_sec", "vlm_latency_sec", "prompt_tokens", "completion_tokens", "total_tokens"):
+        known = [r[key] for r in per_item if r[key] is not None]
+        summary[f"avg_{key}"] = sum(known) / len(known) if known else None
+        summary[f"{key}_count"] = len(known)
+    summary["token_usage_complete"] = all(r["token_usage_complete"] for r in per_item)
     for cat, rows in sorted(agg_cat.items()):
         m = len(rows)
         summary["by_category"][cat] = {
@@ -178,6 +251,7 @@ def _eval_dataset(
 
     # Add dataset-specific retrieval metrics for M3SciQA / PaperScope
     if dataset_name == "m3sciqa":
+        summary.update(m3sciqa_answer_metrics(per_item))
         samples = [
             BenchmarkSample(
                 sample_id=it["sample_id"],
@@ -187,12 +261,13 @@ def _eval_dataset(
                 answer=it["answer"],
                 gold_papers=it.get("gold_papers", []),
                 gold_nodes=it.get("gold_nodes", []),
+                anchor_paper=it.get("anchor_paper", ""),
             )
             for it in items
         ]
         ret = evaluate_m3sciqa_retrieval([r["ranked_papers"] for r in per_item], samples, ks=(1, 3, 5))
         summary.update(ret)
-    elif dataset_name == "paperscope":
+    elif dataset_name in {"paperscope", "paperscope_v2"}:
         samples = [
             BenchmarkSample(
                 sample_id=it["sample_id"],
@@ -210,6 +285,8 @@ def _eval_dataset(
             samples,
         )
         summary.update(ps_metrics)
+        summary["index_scope"] = ("corpus titles + unsupervised title-term hubs only" if dataset_name == "paperscope_v2"
+                                  else "restricted title + concept hubs; multi-document retrieval, not full-text QA")
 
     return {"summary": summary, "predictions": per_item}
 
@@ -219,7 +296,7 @@ def main() -> None:
     parser.add_argument(
         "--method",
         required=True,
-        choices=["b1", "b2_k1", "b2_k2", "b2_k3", "b3", "b5_sft", "b4_grpo", "ours_grpo", "ours_g12", "ours_no_edges"],
+        choices=["b1", "b1_fulltext", "b2_k1", "b2_k2", "b2_k3", "b3", "b5_sft", "b4_grpo", "ours_grpo", "ours_g12", "ours_no_edges", "b4_matched", "b4_simplified", "b5_clean", "b5_exploratory", "ours_g15"],
     )
     parser.add_argument("--base-url", type=str, default="http://127.0.0.1:24535/v1")
     parser.add_argument("--model", type=str, default="policy")
@@ -228,6 +305,8 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("/workspace/data/processed"))
     parser.add_argument("--reward-config", type=Path, default=Path("/workspace/configs/reward_ours.yaml"))
     parser.add_argument("--datasets", type=str, default="sciroute")
+    parser.add_argument("--checkpoint-path", type=Path, default=None,
+                        help="Checkpoint actually served by the policy endpoint; recorded for provenance.")
     parser.add_argument("--max-turns", type=int, default=6)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--out-path", type=Path, default=None)
@@ -254,28 +333,44 @@ def main() -> None:
         "datasets": {},
     }
 
-    if "sciroute" in selected:
-        g_sci = SciHeteroGraph.load_json(args.data_dir / "sciroute_graph.json")
+    dataset_files = {
+        "sciroute": ("sciroute_graph.json", "sciroute_test.jsonl"),
+        "sciroute_dual_visual": ("sciroute_graph.json", "sciroute_test_dual_visual.jsonl"),
+        "sciroute_v2": ("sciroute_graph.json", "sciroute_test_v2.jsonl"),
+        "sciroute_dual_visual_v2": ("sciroute_graph.json", "sciroute_test_dual_visual_v2.jsonl"),
+        "sciroute_vision_mandatory_v2": ("sciroute_graph.json", "sciroute_test_vision_mandatory_v2.jsonl"),
+        "m3sciqa": ("ood_m3sciqa_graph.json", "ood_m3sciqa_test.jsonl"),
+        "paperscope": ("ood_paperscope_graph.json", "ood_paperscope_test.jsonl"),
+        "paperscope_v2": ("ood_paperscope_graph_v2.json", "ood_paperscope_test_v2.jsonl"),
+    }
+    unknown = set(selected) - dataset_files.keys()
+    if unknown:
+        parser.error(f"Unknown datasets: {sorted(unknown)}")
+    paths = {}
+    for name in selected:
+        graph_file, test_file = dataset_files[name]
+        paths[f"{name}:graph"] = args.data_dir / graph_file
+        paths[f"{name}:test"] = args.data_dir / test_file
+    output["provenance"] = build_provenance(args, paths)
+    for name in selected:
+        graph_file, test_file = dataset_files[name]
+        graph = SciHeteroGraph.load_json(args.data_dir / graph_file)
+        if name.endswith("v2") and name.startswith("sciroute"):
+            # Expand evidence in memory for v2; the frozen graph is never rewritten.
+            from scigraph_rl.graph.latex_macros import expanded_grid, clean_expanded, paper_macros
+            for node in graph.iter_nodes():
+                macros = paper_macros(node.paper_id)
+                node.text = clean_expanded(node.text, macros)
+                if node.metadata.get("parsed_grid"):
+                    node.metadata["parsed_grid"] = expanded_grid(node)
+                for key in ("markdown", "caption"):
+                    if key in node.metadata:
+                        node.metadata[key] = clean_expanded(node.metadata[key], macros)
         if args.method == "ours_no_edges":
-            g_sci = _strip_structural_edges(g_sci)
-        items_sci = _load_jsonl(args.data_dir / "sciroute_test.jsonl")
-        output["datasets"]["sciroute"] = _eval_dataset(
-            "sciroute", args.method, g_sci, items_sci, vlm_client, chat_client, reward_cfg, args.max_turns, args.workers
-        )
-
-    if "m3sciqa" in selected:
-        g_m3 = SciHeteroGraph.load_json(args.data_dir / "ood_m3sciqa_graph.json")
-        items_m3 = _load_jsonl(args.data_dir / "ood_m3sciqa_test.jsonl")
-        output["datasets"]["m3sciqa"] = _eval_dataset(
-            "m3sciqa", args.method, g_m3, items_m3, vlm_client, chat_client, reward_cfg, args.max_turns, args.workers
-        )
-
-    if "paperscope" in selected:
-        g_ps = SciHeteroGraph.load_json(args.data_dir / "ood_paperscope_graph.json")
-        items_ps = _load_jsonl(args.data_dir / "ood_paperscope_test.jsonl")
-        output["datasets"]["paperscope"] = _eval_dataset(
-            "paperscope", args.method, g_ps, items_ps, vlm_client, chat_client, reward_cfg, args.max_turns, args.workers
-        )
+            graph = _strip_structural_edges(graph)
+        output["datasets"][name] = _eval_dataset(
+            name, args.method, graph, _load_jsonl(args.data_dir / test_file),
+            vlm_client, chat_client, reward_cfg, args.max_turns, args.workers)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")

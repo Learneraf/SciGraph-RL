@@ -1,0 +1,52 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=r1,
+  ybar, bar width=4.8pt,
+  width=0.48\textwidth, height=4.3cm,
+  symbolic x coords={B1f,B3,B5c,B4c,Oc,B5e,B4e,Oe,Og15},
+  xtick=data,
+  ymin=0, ymax=118,
+  ylabel={Questions Calling VLM (\%)},
+  title={(a) Bidirectional VLM Invocation Rate},
+  grid=major, grid style={dotted, gray!50},
+  x tick label style={font=\scriptsize, rotate=25, anchor=east},
+  y tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries, yshift=-3pt},
+  legend style={at={(0.02,0.97)}, anchor=north west, font=\tiny, draw=none, fill=white, fill opacity=0.85},
+]
+  \addplot[fill=blue!35, draw=blue!80!black] coordinates {(B1f,0.0) (B3,36.8) (B5c,57.9) (B4c,0.0) (Oc,15.8) (B5e,89.5) (B4e,0.0) (Oe,0.0) (Og15,0.0)};
+  \addplot[fill=red!35, draw=red!80!black] coordinates {(B1f,0.0) (B3,100.0) (B5c,100.0) (B4c,100.0) (Oc,100.0) (B5e,100.0) (B4e,100.0) (Oe,100.0) (Og15,100.0)};
+  \legend{Dual-Visual v2 (table-solvable), Vision-Mandatory v2 (pixel-only)}
+\end{axis}
+
+\begin{axis}[
+  name=r2,
+  at={($(r1.east)+(1.15cm,0)$)},
+  anchor=west,
+  ybar, bar width=4.8pt,
+  width=0.48\textwidth, height=4.3cm,
+  symbolic x coords={B1f,B3,B5c,B4c,Oc,B5e,B4e,Oe,Og15},
+  xtick=data,
+  ymin=0, ymax=115,
+  ylabel={Answer Accuracy (\%)},
+  title={(b) Accuracy Exposes Training-Distribution Gaps},
+  grid=major, grid style={dotted, gray!50},
+  x tick label style={font=\scriptsize, rotate=25, anchor=east},
+  y tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries, yshift=-3pt},
+  legend style={at={(0.98,0.97)}, anchor=north east, font=\tiny, draw=none, fill=white, fill opacity=0.85},
+]
+  \addplot[fill=blue!65, draw=blue!90!black] coordinates {(B1f,94.7) (B3,15.8) (B5c,26.3) (B4c,36.8) (Oc,26.3) (B5e,52.6) (B4e,36.8) (Oe,36.8) (Og15,36.8)};
+  \addplot[fill=red!65, draw=red!90!black] coordinates {(B1f,23.5) (B3,82.3) (B5c,58.8) (B4c,52.9) (Oc,52.9) (B5e,64.7) (B4e,52.9) (Oe,35.3) (Og15,52.9)};
+  \legend{Dual-Visual v2 Acc ($N=19$), Vision-Mandatory v2 Acc ($N=17$)}
+\end{axis}
+\end{tikzpicture}
+\vskip -0.08in
+\caption{Bidirectional routing diagnostics across \texttt{B1\_fulltext} (B1f), \texttt{B3}, \texttt{B5} (B5c/e), \texttt{B4\_matched} (B4c/e), \texttt{Ours} (Oc/Oe), and \texttt{Ours} $\gamma=1.5$ (Og15). \textbf{(a)} All fine-tuned policies invoke VLM on \textbf{100\%} of pixel-only \textbf{Vision-Mandatory v2} tasks while \texttt{Ours} (\texttt{expl.}) invokes VLM on \textbf{0\%} of table-solvable \textbf{Dual-Visual v2} tasks, ruling out collapse to a never-VLM policy. \textbf{(b)} Accuracy reveals two gaps: \texttt{B1\_fulltext} leads Dual-Visual v2 (94.7\%) and zero-shot \texttt{B3} leads Vision-Mandatory v2 (82.4\%).}
+\label{fig:routing_diag}
+\vskip -0.1in
+\end{figure*}

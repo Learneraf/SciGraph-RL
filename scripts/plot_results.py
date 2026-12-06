@@ -1,448 +1,477 @@
-"""Aggregate evaluation JSONs and GRPO logs into summary Markdown tables and Pareto/training plots."""
-
+"""Read real evaluation/GRPO artifacts and report provenance-aware clustered statistics."""
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
+from html import escape
 import json
-import re
+import math
 from pathlib import Path
+import random
+import re
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
-
-METHOD_LABELS: dict[str, str] = {
-    "b1": "B1: Flat Text RAG",
-    "b2_k1": "B2: Static Late-Fusion (k=1)",
-    "b2_k2": "B2: Static Late-Fusion (k=2)",
-    "b2_k3": "B2: Static Late-Fusion (k=3)",
-    "b3": "B3: Prompt ReAct Agent",
-    "b5_sft": "B5: SFT-Only Graph Agent",
-    "b4_grpo": "B4: Uniform-Cost Graph RL",
-    "ours_grpo": "Ours: SciGraph-RL (gamma=0.5)",
-    "ours_g12": "Ours: SciGraph-RL (gamma=1.2)",
-    "ours_no_edges": "Ablation: Ours w/o Structural Edges",
+ROOT = Path(__file__).resolve().parents[1]
+METHOD_LABELS = {
+    "b1": "B1: Flat Text RAG", "b2_k1": "B2 (k=1)", "b2_k2": "B2 (k=2)", "b2_k3": "B2 (k=3)",
+    "b3": "B3: Prompt ReAct", "b5_sft": "B5: SFT", "b5_clean": "B5_clean", "b5_exploratory": "B5_exploratory",
+    "b4_grpo": "B4_simplified (historical b4_grpo)", "b4_simplified": "B4_simplified", "b4_matched": "B4_matched",
+    "ours_grpo": "Ours (gamma=0.5)", "ours_g12": "Ours (gamma=1.2)", "ours_g15": "Ours (gamma=1.5)",
+    "ours_no_edges": "Ours w/o edges",
 }
-
-METHOD_COLORS: dict[str, str] = {
-    "b1": "#7f8c8d",
-    "b2_k1": "#f39c12",
-    "b2_k2": "#e67e22",
-    "b2_k3": "#d35400",
-    "b3": "#8e44ad",
-    "b5_sft": "#2980b9",
-    "b4_grpo": "#c0392b",
-    "ours_grpo": "#16a085",
-    "ours_g12": "#27ae60",
-    "ours_no_edges": "#95a5a6",
-}
+METHOD_COLORS = {key: color for key, color in zip(METHOD_LABELS, [
+    "#7f8c8d", "#f39c12", "#e67e22", "#d35400", "#8e44ad", "#2980b9", "#2471a3", "#5dade2",
+    "#c0392b", "#a93226", "#e74c3c", "#16a085", "#27ae60", "#117864", "#95a5a6"])}
 
 
-def _hex_to_rgb(hx: str) -> tuple[int, int, int]:
-    hx = hx.lstrip("#")
-    return int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16)
+def _canonical_method(label: str, payload: dict | None = None) -> str:
+    for candidate in (label, str((payload or {}).get("method", ""))):
+        for method in sorted(METHOD_LABELS, key=len, reverse=True):
+            if candidate == method or candidate.startswith(method + "_") or candidate.startswith(method + "-"):
+                return method
+    return label
+
+
+def _read_json(path: Path) -> dict:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError):
+        return {}
 
 
 def _load_eval_results(results_dir: Path) -> dict[str, dict[str, Any]]:
-    order = ["b1", "b2_k1", "b2_k2", "b2_k3", "b3", "b5_sft", "b4_grpo", "ours_grpo", "ours_g12", "ours_no_edges"]
-    loaded: dict[str, dict[str, Any]] = {}
-    for m in order:
-        p = results_dir / f"eval_{m}.json"
-        if p.exists():
-            loaded[m] = json.loads(p.read_text(encoding="utf-8"))
+    loaded = {}
+    for path in sorted(results_dir.glob("eval_*.json")):
+        payload = _read_json(path)
+        if isinstance(payload.get("datasets"), dict):
+            for dataset in payload["datasets"].values():
+                if isinstance(dataset, dict):
+                    if not isinstance(dataset.get("summary"), dict):
+                        dataset["summary"] = {}
+                    if not isinstance(dataset.get("predictions"), list):
+                        dataset["predictions"] = []
+            loaded[path.stem.removeprefix("eval_")] = payload
     return loaded
+
+
+def _jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            row = json.loads(line)
+            if isinstance(row, dict):
+                rows.append(row)
+        except ValueError:
+            # Interrupted writers may leave a partial final line.
+            continue
+    return rows
+
+
+def _float(value: Any) -> float | None:
+    try:
+        result = float(value)
+        return result if math.isfinite(result) else None
+    except (TypeError, ValueError):
+        return None
 
 
 def _parse_verl_log(log_path: Path) -> list[dict[str, float]]:
     if not log_path.exists():
         return []
-    rows: list[dict[str, float]] = []
-    for line in log_path.read_text(encoding="utf-8", errors="ignore").splitlines():
-        if "step:" not in line or "critic/score/mean:" not in line:
+    rows = {}
+    number = r"([-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?)"
+    for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        metrics = {key: float(value) for key, value in re.findall(r"([\w/@.\-]+):\s*" + number, line)}
+        step = metrics.get("step", metrics.get("training/global_step"))
+        if step is None or not 1 <= step <= 36:
             continue
-        m_step = re.search(r"step:(\d+)", line)
-        m_rew = re.search(r"critic/score/mean:([-+]?\d*\.?\d+)", line)
-        m_acc = re.search(r"(?:critic/rewards/mean|acc|reward):([-+]?\d*\.?\d+)", line)
-        m_tc = re.search(r"num_tool_calls/mean:([-+]?\d*\.?\d+)", line)
-        if m_step and m_rew:
-            rows.append(
-                {
-                    "step": float(m_step.group(1)),
-                    "reward_mean": float(m_rew.group(1)),
-                    "tool_calls_mean": float(m_tc.group(1)) if m_tc else 0.0,
-                    "alt_metric": float(m_acc.group(1)) if m_acc else 0.0,
-                }
-            )
-    return rows
+        row = {"step": step}
+        for target, sources in {
+            "reward_mean": ("critic/score/mean", "reward_mean"),
+            "acc_mean": ("reward_extra_info/acc/mean", "reward_extra_info/r_ans/mean", "reward_extra_info/acc", "reward_extra_info/r_ans", "train/acc", "acc", "r_ans"),
+            "vlm_mean": ("reward_extra_info/vlm_calls/mean", "reward_extra_info/vlm_calls", "train/vlm_calls", "vlm_calls/mean", "vlm_calls"),
+        }.items():
+            for source in sources:
+                if source in metrics:
+                    row[target] = metrics[source]
+                    break
+        if len(row) > 1:
+            rows[step] = row
+    return [rows[key] for key in sorted(rows)]
 
 
 def _parse_rollout_vlm_curve(rollout_dir: Path) -> list[dict[str, float]]:
+    points = []
     if not rollout_dir.exists():
-        return []
-    pts: list[dict[str, float]] = []
-    files = sorted(rollout_dir.glob("*.jsonl"), key=lambda p: int(re.sub(r"\D+", "", p.stem) or "0"))
-    for fp in files:
-        step = int(re.sub(r"\D+", "", fp.stem) or "0")
-        lines = [json.loads(l) for l in fp.read_text(encoding="utf-8").splitlines() if l.strip()]
-        if not lines:
+        return points
+    for path in sorted(rollout_dir.glob("*.jsonl")):
+        match = re.search(r"(\d+)$", path.stem)
+        if not match or not 1 <= int(match[1]) <= 36:
             continue
-        vlm = []
-        acc = []
-        rew = []
-        f1s = []
-        for r in lines:
-            if "vlm_calls" in r:
-                vlm.append(float(r["vlm_calls"]))
-            if "acc" in r:
-                acc.append(float(r["acc"]))
-            elif "r_ans" in r:
-                acc.append(float(r["r_ans"]))
-            if "score" in r:
-                rew.append(float(r["score"]))
-            if "evid_f1_valid" in r:
-                f1s.append(float(r["evid_f1_valid"]))
-        n = len(lines)
-        pts.append(
-            {
-                "step": float(step),
-                "vlm_mean": sum(vlm) / max(len(vlm), 1),
-                "acc_mean": sum(acc) / max(len(acc), 1),
-                "score_mean": sum(rew) / max(len(rew), 1),
-                "evid_f1_mean": sum(f1s) / max(len(f1s), 1),
-                "n": float(n),
-            }
-        )
-    return pts
+        records = _jsonl(path)
+        point = {"step": float(match[1]), "n": float(len(records))}
+        for dest, sources in {"vlm_mean": ("vlm_calls",), "acc_mean": ("acc", "r_ans"),
+                              "reward_mean": ("score", "total", "reward_ours"), "evid_f1_mean": ("evid_f1_valid",)}.items():
+            values = []
+            for record in records:
+                for source in sources:
+                    value = _float(record.get(source))
+                    if value is not None:
+                        values.append(value)
+                        break
+            if values:
+                point[dest] = sum(values) / len(values)
+        if len(point) > 2:
+            points.append(point)
+    return sorted(points, key=lambda p: p["step"])
 
 
-def _draw_scatter_chart(
-    points: list[dict[str, Any]],
-    x_key: str,
-    y_key: str,
-    title: str,
-    x_label: str,
-    y_label: str,
-    out_svg: Path,
-    out_png: Path,
-) -> None:
-    if not points:
-        return
-    w, h = 1100, 660
-    pad_l, pad_r, pad_t, pad_b = 110, 320, 80, 95
-    pw, ph = w - pad_l - pad_r, h - pad_t - pad_b
-
-    xs = [float(p[x_key]) for p in points]
-    ys = [float(p[y_key]) for p in points]
-    x_min = 0.0
-    x_max = max(max(xs) * 1.15, 0.5)
-    y_min = 0.0
-    y_max = min(1.05, max(max(ys) * 1.15, 0.5))
-
-    def _px(x: float) -> float:
-        return pad_l + ((x - x_min) / max(x_max - x_min, 1e-6)) * pw
-
-    def _py(y: float) -> float:
-        return pad_t + ph - ((y - y_min) / max(y_max - y_min, 1e-6)) * ph
-
-    # SVG generation
-    svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
-        '<rect width="100%" height="100%" fill="#ffffff"/>',
-        f'<text x="{pad_l + pw / 2}" y="42" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="22" font-weight="bold" fill="#222">{title}</text>',
-    ]
-    for g in range(6):
-        yg = y_min + g * (y_max - y_min) / 5
-        py = _py(yg)
-        svg_parts.append(f'<line x1="{pad_l}" y1="{py:.1f}" x2="{pad_l + pw}" y2="{py:.1f}" stroke="#e5e7eb" stroke-width="1"/>')
-        svg_parts.append(f'<text x="{pad_l - 12}" y="{py + 5:.1f}" text-anchor="end" font-family="DejaVu Sans" font-size="13" fill="#444">{yg:.2f}</text>')
-        xg = x_min + g * (x_max - x_min) / 5
-        px = _px(xg)
-        svg_parts.append(f'<line x1="{px:.1f}" y1="{pad_t}" x2="{px:.1f}" y2="{pad_t + ph}" stroke="#e5e7eb" stroke-width="1"/>')
-        svg_parts.append(f'<text x="{px:.1f}" y="{pad_t + ph + 24}" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#444">{xg:.2f}</text>')
-
-    svg_parts.append(f'<rect x="{pad_l}" y="{pad_t}" width="{pw}" height="{ph}" fill="none" stroke="#333" stroke-width="1.5"/>')
-    svg_parts.append(f'<text x="{pad_l + pw / 2}" y="{h - 24}" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#222">{x_label}</text>')
-    svg_parts.append(f'<text x="32" y="{pad_t + ph / 2}" text-anchor="middle" transform="rotate(-90 32 {pad_t + ph / 2})" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#222">{y_label}</text>')
-
-    # Draw B2 dashed frontier if >= 2 B2 points exist
-    b2_pts = sorted([p for p in points if p["method"].startswith("b2_")], key=lambda z: z[x_key])
-    if len(b2_pts) >= 2:
-        d_str = " ".join(
-            f"{'M' if i == 0 else 'L'}{_px(p[x_key]):.1f},{_py(p[y_key]):.1f}" for i, p in enumerate(b2_pts)
-        )
-        svg_parts.append(f'<path d="{d_str}" fill="none" stroke="#e67e22" stroke-width="2" stroke-dasharray="6,4"/>')
-
-    # Draw points + legend
-    for idx, p in enumerate(points):
-        px, py = _px(p[x_key]), _py(p[y_key])
-        color = p["color"]
-        r = 10 if p["method"].startswith("ours_") else 8
-        svg_parts.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{color}" stroke="#111" stroke-width="1.4"/>')
-        short = p["short_label"]
-        svg_parts.append(f'<text x="{px + 12:.1f}" y="{py - 6:.1f}" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#111">{short}</text>')
-        ly = pad_t + 25 + idx * 32
-        lx = pad_l + pw + 24
-        svg_parts.append(f'<circle cx="{lx}" cy="{ly}" r="7" fill="{color}" stroke="#111" stroke-width="1"/>')
-        svg_parts.append(f'<text x="{lx + 16}" y="{ly + 5}" font-family="DejaVu Sans" font-size="13" fill="#222">{p["label"]}</text>')
-
-    svg_parts.append("</svg>")
-    out_svg.write_text("\n".join(svg_parts), encoding="utf-8")
-
-    # PIL PNG version (2x supersampled)
-    scale = 2
-    img = Image.new("RGB", (w * scale, h * scale), (255, 255, 255))
-    draw = ImageDraw.Draw(img)
-    font_sm = ImageFont.load_default()
-    draw.rectangle([pad_l * scale, pad_t * scale, (pad_l + pw) * scale, (pad_t + ph) * scale], outline=(40, 40, 40), width=3)
-    draw.text((pad_l * scale, 24 * scale), title, fill=(20, 20, 20), font=font_sm)
-    for g in range(6):
-        yg = y_min + g * (y_max - y_min) / 5
-        py = int(_py(yg) * scale)
-        draw.line([(pad_l * scale, py), ((pad_l + pw) * scale, py)], fill=(225, 228, 232), width=2)
-        draw.text((35 * scale, py - 8), f"{yg:.2f}", fill=(60, 60, 60), font=font_sm)
-        xg = x_min + g * (x_max - x_min) / 5
-        px = int(_px(xg) * scale)
-        draw.line([(px, pad_t * scale), (px, (pad_t + ph) * scale)], fill=(225, 228, 232), width=2)
-        draw.text((px - 15, (pad_t + ph + 16) * scale), f"{xg:.2f}", fill=(60, 60, 60), font=font_sm)
-
-    if len(b2_pts) >= 2:
-        coords = [(_px(p[x_key]) * scale, _py(p[y_key]) * scale) for p in b2_pts]
-        draw.line(coords, fill=_hex_to_rgb("#e67e22"), width=4)
-
-    for idx, p in enumerate(points):
-        px, py = int(_px(p[x_key]) * scale), int(_py(p[y_key]) * scale)
-        rgb = _hex_to_rgb(p["color"])
-        r = (11 if p["method"].startswith("ours_") else 8) * scale
-        draw.ellipse([px - r, py - r, px + r, py + r], fill=rgb, outline=(20, 20, 20), width=3)
-        draw.text((px + r + 8, py - 12), f"{p['short_label']} ({p[x_key]:.2f}, {p[y_key]:.2f})", fill=(20, 20, 20), font=font_sm)
-        lx, ly = (pad_l + pw + 24) * scale, (pad_t + 25 + idx * 32) * scale
-        draw.ellipse([lx - 12, ly - 12, lx + 12, ly + 12], fill=rgb, outline=(20, 20, 20), width=2)
-        draw.text((lx + 24, ly - 10), p["label"], fill=(30, 30, 30), font=font_sm)
-
-    draw.text(((pad_l + pw // 3) * scale, (h - 40) * scale), x_label, fill=(20, 20, 20), font=font_sm)
-    img_small = img.resize((w, h), Image.Resampling.LANCZOS)
-    img_small.save(out_png)
-
-
-def _draw_training_curves(
-    b4_rows: list[dict[str, float]],
-    ours_rows: list[dict[str, float]],
-    b4_vlm: list[dict[str, float]],
-    ours_vlm: list[dict[str, float]],
-    out_svg: Path,
-    out_png: Path,
-) -> None:
-    if not b4_rows and not ours_rows:
-        return
-    w, h = 1100, 560
-    pad_l, pad_r, pad_t, pad_b = 90, 50, 70, 80
-    panel_w = 430
-    gap = 90
-    ph = h - pad_t - pad_b
-
-    all_steps = [r["step"] for r in b4_rows + ours_rows + b4_vlm + ours_vlm] or [1.0]
-    max_step = max(all_steps)
-
-    svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
-        '<rect width="100%" height="100%" fill="#ffffff"/>',
-        '<text x="550" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#222">GRPO Training Dynamics: Ours (Cost-Asymmetric) vs B4 (Uniform-Cost)</text>',
-    ]
-
-    def _draw_panel(x0: int, panel_title: str, s1: list[tuple[float, float]], s2: list[tuple[float, float]], y_label: str, y_lo: float, y_hi: float) -> None:
-        svg_parts.append(f'<text x="{x0 + panel_w/2}" y="{pad_t - 14}" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#222">{panel_title}</text>')
-        svg_parts.append(f'<rect x="{x0}" y="{pad_t}" width="{panel_w}" height="{ph}" fill="none" stroke="#333" stroke-width="1.3"/>')
-        for g in range(5):
-            yv = y_lo + g * (y_hi - y_lo) / 4
-            py = pad_t + ph - ((yv - y_lo) / max(y_hi - y_lo, 1e-6)) * ph
-            svg_parts.append(f'<line x1="{x0}" y1="{py:.1f}" x2="{x0 + panel_w}" y2="{py:.1f}" stroke="#eee" stroke-width="1"/>')
-            svg_parts.append(f'<text x="{x0 - 8}" y="{py + 4:.1f}" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#444">{yv:.2f}</text>')
-        for pts, col in ((s1, "#c0392b"), (s2, "#16a085")):
-            if len(pts) >= 2:
-                d = " ".join(
-                    f"{'M' if i == 0 else 'L'}{x0 + (sx / max(max_step, 1.0)) * panel_w:.1f},{pad_t + ph - ((sy - y_lo) / max(y_hi - y_lo, 1e-6)) * ph:.1f}"
-                    for i, (sx, sy) in enumerate(pts)
-                )
-                svg_parts.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.5"/>')
-        svg_parts.append(f'<text x="{x0 + panel_w/2}" y="{h - 24}" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#333">GRPO Step (1..{int(max_step)}) | {y_label}</text>')
-
-    rew_vals = [r["reward_mean"] for r in b4_rows + ours_rows] or [0.0, 2.0]
-    _draw_panel(
-        pad_l,
-        "Mean Trajectory Reward (critic/score/mean)",
-        [(r["step"], r["reward_mean"]) for r in b4_rows],
-        [(r["step"], r["reward_mean"]) for r in ours_rows],
-        "Red=B4 Uniform, Teal=Ours",
-        min(0.0, min(rew_vals) - 0.1),
-        max(1.8, max(rew_vals) + 0.15),
-    )
-    vlm_vals = [r["vlm_mean"] for r in b4_vlm + ours_vlm] or [0.0, 1.5]
-    _draw_panel(
-        pad_l + panel_w + gap,
-        "Mean VLM Calls per Rollout Trajectory",
-        [(r["step"], r["vlm_mean"]) for r in b4_vlm],
-        [(r["step"], r["vlm_mean"]) for r in ours_vlm],
-        "Red=B4 Uniform, Teal=Ours",
-        0.0,
-        max(1.0, max(vlm_vals) * 1.15),
-    )
-    svg_parts.append("</svg>")
-    out_svg.write_text("\n".join(svg_parts), encoding="utf-8")
-
-    # Simple crisp PIL PNG
-    img = Image.new("RGB", (w * 2, h * 2), (255, 255, 255))
-    draw = ImageDraw.Draw(img)
-    font = ImageFont.load_default()
-    draw.text((280, 40), "GRPO Training Dynamics (Teal=Ours, Red=B4 Uniform-Cost)", fill=(20, 20, 20), font=font)
-    for idx_p, (x0, title_p, s1, s2, y_lo, y_hi) in enumerate(
-        [
-            (pad_l, "Mean Reward", [(r["step"], r["reward_mean"]) for r in b4_rows], [(r["step"], r["reward_mean"]) for r in ours_rows], min(0.0, min(rew_vals) - 0.1), max(1.8, max(rew_vals) + 0.15)),
-            (pad_l + panel_w + gap, "Mean VLM Calls", [(r["step"], r["vlm_mean"]) for r in b4_vlm], [(r["step"], r["vlm_mean"]) for r in ours_vlm], 0.0, max(1.0, max(vlm_vals) * 1.15)),
-        ]
-    ):
-        draw.rectangle([x0 * 2, pad_t * 2, (x0 + panel_w) * 2, (pad_t + ph) * 2], outline=(40, 40, 40), width=3)
-        draw.text(((x0 + 80) * 2, (pad_t - 20) * 2), title_p, fill=(20, 20, 20), font=font)
-        for pts, col in ((s1, (192, 57, 43)), (s2, (22, 160, 133))):
-            if len(pts) >= 2:
-                coords = [
-                    (
-                        (x0 + (sx / max(max_step, 1.0)) * panel_w) * 2,
-                        (pad_t + ph - ((sy - y_lo) / max(y_hi - y_lo, 1e-6)) * ph) * 2,
-                    )
-                    for sx, sy in pts
-                ]
-                draw.line(coords, fill=col, width=5)
-    img.resize((w, h), Image.Resampling.LANCZOS).save(out_png)
-
-
-def _group_sciroute_categories(by_cat: dict[str, dict[str, Any]]) -> dict[str, float]:
-    def _wavg(keys: list[str], field: str) -> float:
-        tot_n = sum(by_cat[k]["count"] for k in keys if k in by_cat)
-        if tot_n == 0:
-            return 0.0
-        return sum(by_cat[k][field] * by_cat[k]["count"] for k in keys if k in by_cat) / tot_n
-
-    return {
-        "table_acc": _wavg(["L1_table_argmax", "L1_table_diff"], "accuracy"),
-        "fig_acc": _wavg(["L1_figure_grounding"], "accuracy"),
-        "eq_acc": _wavg(["L1_equation_lookup"], "accuracy"),
-        "l2_acc": _wavg(["L2_cross_paper_table", "L2_citation_hop"], "accuracy"),
-    }
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Aggregate SciGraph-RL experiment metrics and plots.")
-    parser.add_argument("--results-dir", type=Path, default=Path("/workspace/results"))
-    args = parser.parse_args()
-
-    evals = _load_eval_results(args.results_dir)
-    md: list[str] = ["# SciGraph-RL Experimental Evaluation Summary\n"]
-
-    # Table 1: Main SciRoute-MMBench Comparison (69 held-out items from 9 unseen papers)
-    md.append("## 1. Main Comparison on `SciRoute-MMBench` Held-Out Test (N=69, 9 Unseen Papers)\n")
-    md.append("| Method | Accuracy | Evid F1 | Table Acc | Fig Acc | Eq Acc | L2 Acc | Avg VLM Calls | Avg Cost | Avg Steps | Format OK |")
-    md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
-
-    scatter_pts: list[dict[str, Any]] = []
-    for m, payload in evals.items():
-        sci = payload.get("datasets", {}).get("sciroute")
-        if not sci:
+def _training_series(results_dir: Path) -> dict[str, list[dict]]:
+    series = {}
+    for path in sorted((results_dir / "logs").glob("*.log")):
+        rows = _parse_verl_log(path)
+        if rows:
+            series[path.stem] = {r["step"]: r for r in rows}
+    for path in sorted(results_dir.glob("rollouts_*")):
+        if not path.is_dir():
             continue
-        s = sci["summary"]
-        g = _group_sciroute_categories(s.get("by_category", {}))
-        label = METHOD_LABELS.get(m, m)
-        md.append(
-            f"| {label} | {s['accuracy']:.3f} | {s['evid_f1']:.3f} | {g['table_acc']:.3f} | {g['fig_acc']:.3f} | "
-            f"{g['eq_acc']:.3f} | {g['l2_acc']:.3f} | {s['avg_vlm_calls']:.2f} | {s['avg_cost']:.3f} | "
-            f"{s['avg_steps']:.2f} | {s['format_valid_rate']:.3f} |"
-        )
-        scatter_pts.append(
-            {
-                "method": m,
-                "label": label,
-                "short_label": m,
-                "color": METHOD_COLORS.get(m, "#333333"),
-                "avg_vlm_calls": s["avg_vlm_calls"],
-                "avg_cost": s["avg_cost"],
-                "accuracy": s["accuracy"],
-                "evid_f1": s["evid_f1"],
-            }
-        )
+        label = re.sub(r"^rollouts_(?:grpo_)?", "", path.name)
+        points = _parse_rollout_vlm_curve(path)
+        if points:
+            target = series.setdefault(label, {})
+            for point in points:
+                target.setdefault(point["step"], {"step": point["step"]}).update(point)
+    return {key: [rows[s] for s in sorted(rows)] for key, rows in series.items()}
 
-    # Table 2: M3SciQA OOD Evaluation (N=50 balanced 25 table / 25 figure)
-    has_m3 = any("m3sciqa" in p.get("datasets", {}) for p in evals.values())
-    if has_m3:
-        md.append("\n## 2. Out-of-Domain Generalization on `M3SciQA` Validation Sample (N=50: 25 Table / 25 Figure)\n")
-        md.append("| Method | Ans Acc | Token F1 | MRR | Recall@3 | Evid F1 | VLM (Table) | VLM (Figure) | Avg VLM |")
-        md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
-        for m, payload in evals.items():
-            m3 = payload.get("datasets", {}).get("m3sciqa")
-            if not m3:
+
+def _phase(label: str, payload: dict, phase3_labels: set[str]) -> str:
+    meta = payload.get("metadata") or {}
+    explicit = str(payload.get("phase", meta.get("phase", ""))).lower()
+    if label in phase3_labels or explicit in {"3", "phase3", "phase 3", "p3"}:
+        return "Phase 3 (updated-tool re-run)"
+    if explicit in {"2", "phase2", "phase 2", "p2"}:
+        return "Phase 2 (historical)"
+    method = _canonical_method(label, payload)
+    if label == method and method not in {"b4_matched", "b4_simplified", "b5_clean", "b5_exploratory", "ours_g15"}:
+        return "Phase 2 (historical; legacy filename)"
+    return "Phase 3 candidate (updated-tool re-run unconfirmed)"
+
+
+def _initialization(label: str, payload: dict) -> str:
+    value = payload.get("initialization", (payload.get("metadata") or {}).get("initialization"))
+    if value:
+        return str(value)
+    if "exploratory" in label:
+        return "exploratory"
+    if "clean" in label:
+        return "clean"
+    canonical = _canonical_method(label, payload)
+    suffix = label[len(canonical):].strip("_-") if label.startswith(canonical) else ""
+    return suffix or "unspecified"
+
+
+def _paper_map(data_dir: Path, dataset: str) -> dict[str, str]:
+    filename = "sciroute_test.jsonl" if dataset == "sciroute" else "sciroute_test_dual_visual.jsonl"
+    result = {}
+    for row in _jsonl(data_dir / filename):
+        papers = row.get("paper_ids", [])
+        if papers:
+            result[str(row["sample_id"])] = str(papers[0])
+    return result
+
+
+def _cluster_rows(dataset: dict, paper_map: dict[str, str]) -> tuple[dict[str, dict], int]:
+    rows = {}
+    missing = 0
+    for row in dataset.get("predictions", []):
+        if not isinstance(row, dict):
+            missing += 1
+            continue
+        sid = str(row.get("sample_id", ""))
+        papers = row.get("paper_ids", [])
+        paper = paper_map.get(sid) or row.get("paper_id") or (papers[0] if papers else None)
+        if not sid or not paper or sid in rows:
+            missing += 1
+            continue
+        rows[sid] = dict(row, cluster=str(paper))
+    return rows, missing
+
+
+def _bootstrap(rows: list[dict], field: str, iterations: int = 2000) -> dict | None:
+    if not rows or any(_float(row.get(field)) is None for row in rows):
+        return None
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["cluster"]].append(float(row[field]))
+    clusters = sorted(groups)
+    # A single observed paper cannot estimate between-paper uncertainty.
+    if len(clusters) < 2:
+        return None
+    aggregates = [(sum(groups[c]), len(groups[c])) for c in clusters]
+    rng = random.Random(42)
+    samples = []
+    for _ in range(iterations):
+        chosen = rng.choices(aggregates, k=len(clusters))
+        samples.append(sum(s for s, n in chosen) / sum(n for s, n in chosen))
+    samples.sort()
+    estimate = sum(float(row[field]) for row in rows) / len(rows)
+    return {"mean": estimate, "low": samples[int(0.025 * iterations)],
+            "high": samples[min(iterations - 1, int(0.975 * iterations))],
+            "clusters": len(clusters), "n": len(rows),
+            "probability_positive": sum(x > 0 for x in samples) / iterations}
+
+
+def _ci_text(value: Any, interval: dict | None) -> str:
+    numeric = _float(value)
+    if numeric is None:
+        return "N/A"
+    if interval is None:
+        return f"{numeric:.3f} [CI unavailable]"
+    return f"{numeric:.3f} [{interval['low']:.3f}, {interval['high']:.3f}]"
+
+
+def _metric(value: Any) -> str:
+    number = _float(value)
+    return "N/A" if number is None else f"{number:.3f}"
+
+
+def _display(label: str, payload: dict) -> str:
+    canonical = _canonical_method(label, payload)
+    name = str(payload.get("label") or METHOD_LABELS.get(canonical, label))
+    return name if label == canonical else f"{name} ({label})"
+
+
+def _draw_plot(panels: list[dict], out_svg: Path, out_png: Path) -> None:
+    """One renderer for Pareto/training panels; no plotting-library dependency."""
+    width, height = 650 * len(panels), 660
+    image = Image.new("RGB", (width, height), "white")
+    draw = ImageDraw.Draw(image)
+    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    try:
+        font = ImageFont.truetype(font_path, 12)
+    except OSError:
+        font = ImageFont.load_default()
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">', '<rect width="100%" height="100%" fill="white"/>']
+    def text(x, y, value, size=12, color="#222222"):
+        svg.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="DejaVu Sans, sans-serif" font-size="{size}" fill="{color}">{escape(str(value))}</text>')
+        draw.text((x, y - size), str(value), fill=color, font=font)
+    for i, panel in enumerate(panels):
+        left, top, pw, ph = 650 * i + 65, 65, 540, 345
+        all_points = [p for s in panel["series"] for p in s["points"]]
+        xs = [p[0] for p in all_points] or [0, 1]
+        ys = [p[1] for p in all_points] or [0, 1]
+        xmin, xmax = panel.get("xlim", (0, max(0.5, max(xs) * 1.1)))
+        ymin, ymax = panel.get("ylim", (min(0, min(ys)), max(0.5, max(ys) * 1.1)))
+        if ymax == ymin:
+            ymax = ymin + 1
+        def xy(point):
+            return (left + (point[0] - xmin) / (xmax - xmin) * pw,
+                    top + ph - (point[1] - ymin) / (ymax - ymin) * ph)
+        text(left, 30, panel["title"], 17)
+        for tick in range(5):
+            value = ymin + (ymax - ymin) * tick / 4
+            yy = top + ph - ph * tick / 4
+            svg.append(f'<path d="M{left},{yy}H{left+pw}" stroke="#dddddd"/>')
+            draw.line((left, yy, left + pw, yy), fill="#dddddd")
+            text(left - 55, yy + 4, f"{value:.2f}")
+            value = xmin + (xmax - xmin) * tick / 4
+            text(left + pw * tick / 4 - 8, top + ph + 24, f"{value:g}")
+        svg.append(f'<rect x="{left}" y="{top}" width="{pw}" height="{ph}" fill="none" stroke="#333333"/>')
+        draw.rectangle((left, top, left + pw, top + ph), outline="#333333")
+        text(left + 100, top + ph + 47, panel["xlabel"])
+        if not all_points:
+            text(left + 130, top + 160, "No observations available")
+        for j, series in enumerate(panel["series"]):
+            color = series["color"]
+            coords = [xy(p) for p in series["points"]]
+            if series.get("line") and len(coords) > 1:
+                svg.append('<polyline points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in coords) + f'" fill="none" stroke="{color}" stroke-width="2"/>')
+                draw.line(coords, fill=color, width=2)
+            for x, y in coords:
+                svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{color}"/>')
+                draw.ellipse((x - 4, y - 4, x + 4, y + 4), fill=color)
+            # Two-column legend for incremental experiments.
+            text(left + (j % 2) * 270, top + ph + 78 + (j // 2) * 17, series["label"], 11, color)
+    svg.append("</svg>")
+    out_svg.write_text("\n".join(svg), encoding="utf-8")
+    image.save(out_png)
+
+
+def _pareto_series(points: list[dict]) -> list[dict]:
+    series = []
+    for point in points:
+        series.append({"label": point["label"], "color": point["color"], "points": [(point["cost"], point["accuracy"])]})
+    # Connect only non-dominated points, separately within each provenance cohort.
+    for phase in sorted({p["phase"] for p in points}):
+        group = [p for p in points if p["phase"] == phase]
+        frontier = [p for p in group if not any(q["cost"] <= p["cost"] and q["accuracy"] >= p["accuracy"]
+                    and (q["cost"] < p["cost"] or q["accuracy"] > p["accuracy"]) for q in group)]
+        if len(frontier) > 1:
+            series.append({"label": f"Pareto: {phase}", "color": "#444444", "line": True,
+                           "points": [(p["cost"], p["accuracy"]) for p in sorted(frontier, key=lambda p: p["cost"])]})
+    return series
+
+
+def generate_report(results_dir: Path, data_dir: Path = ROOT / "data/processed", phase3_labels: set[str] | None = None,
+                    out_dir: Path | None = None) -> Path:
+    out_dir = out_dir or results_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    evals = _load_eval_results(results_dir)
+    phase3_labels = phase3_labels or set()
+    md = ["# SciGraph-RL Evaluation Summary", "",
+          "Phase 2 (historical) and Phase 3 (updated-tool re-run) are reported separately. "
+          "Legacy filenames default to historical; explicit JSON phase metadata or --phase3-methods marks re-runs. "
+          "New/custom filenames without provenance are unconfirmed candidates, not certified updated-tool runs.", "",
+          "95% percentile bootstrap CIs use 2,000 deterministic draws (seed 42), resampling primary-anchor paper clusters "
+          "with replacement and retaining all questions in each drawn cluster. Multi-paper questions use their first "
+          "dataset paper_id as anchor. Predictions are joined to dataset items by sample_id, never by predicted/cited papers. "
+          "The target is nine unseen papers; partial coverage is labeled k/9. Missing cluster mappings or fewer than "
+          "two observed clusters make CIs unavailable. Intervals describe the observed run, not variation over training seeds.", ""]
+    for dataset_name, heading in (("sciroute", "SciRoute-MMBench (N=69; 9 unseen papers)"),
+                                  ("sciroute_dual_visual", "sciroute_dual_visual (independent supplemental evaluation; 9 unseen papers)")):
+        md.extend([f"## {heading}", "", "| Method | Phase | Init | N | Papers | Accuracy [95% CI] | Evidence F1 [95% CI] | Avg cost [95% CI] | VLM calls [95% CI] | Steps | Format OK |",
+                   "| :--- | :--- | :--- | ---: | :--- | :--- | :--- | :--- | :--- | ---: | ---: |"])
+        mapped = {}
+        paper_map = _paper_map(data_dir, dataset_name)
+        points = []
+        for label, payload in evals.items():
+            dataset = payload["datasets"].get(dataset_name)
+            if not isinstance(dataset, dict):
                 continue
-            s = m3["summary"]
-            bc = s.get("by_category", {})
-            vlm_tab = bc.get("m3sciqa_table", {}).get("avg_vlm_calls", 0.0)
-            vlm_fig = bc.get("m3sciqa_figure", {}).get("avg_vlm_calls", 0.0)
-            md.append(
-                f"| {METHOD_LABELS.get(m, m)} | {s['accuracy']:.3f} | {s['token_f1']:.3f} | {s.get('mrr', 0.0):.3f} | "
-                f"{s.get('recall@3', 0.0):.3f} | {s['evid_f1']:.3f} | {vlm_tab:.2f} | {vlm_fig:.2f} | {s['avg_vlm_calls']:.2f} |"
-            )
-
-    # Table 3: PaperScope OOD Evaluation (N=40)
-    has_ps = any("paperscope" in p.get("datasets", {}) for p in evals.values())
-    if has_ps:
-        md.append("\n## 3. Out-of-Domain Generalization on `PaperScope` Corpus-1 Reasoning Sample (N=40, 4 Subtasks)\n")
-        md.append("| Method | Paper Recall | Paper F1 | Token F1 | EM | Avg Steps | Avg VLM Calls | Avg Cost |")
-        md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
-        for m, payload in evals.items():
-            ps = payload.get("datasets", {}).get("paperscope")
-            if not ps:
+            summary = dataset.get("summary", {})
+            rows, missing = _cluster_rows(dataset, paper_map)
+            mapped[label] = (rows, missing)
+            phase = _phase(label, payload, phase3_labels)
+            init = _initialization(label, payload)
+            intervals = {field: _bootstrap(list(rows.values()), field) if not missing else None
+                         for field in ("acc", "evid_f1", "total_cost", "vlm_calls")}
+            cells = []
+            for field, key in (("acc", "accuracy"), ("evid_f1", "evid_f1"), ("total_cost", "avg_cost"), ("vlm_calls", "avg_vlm_calls")):
+                interval = intervals[field]
+                # Never display an aggregate next to a CI for a different mean.
+                cells.append(_ci_text(interval["mean"] if interval else summary.get(key), interval))
+            clusters = len({r["cluster"] for r in rows.values()})
+            coverage = f"{clusters}/9" + (f"; {missing} unmapped" if missing else "")
+            md.append(f"| {_display(label, payload)} | {phase} | {init} | {summary.get('num_samples', len(rows))} | {coverage} | " + " | ".join(cells)
+                      + f" | {_metric(summary.get('avg_steps'))} | {_metric(summary.get('format_valid_rate'))} |")
+            cost, acc = _float(summary.get("avg_cost")), _float(summary.get("accuracy"))
+            if cost is not None and acc is not None:
+                points.append({"label": f"{label} ({'P2' if phase.startswith('Phase 2') else 'P3' if 'unconfirmed' not in phase else 'unconfirmed'})",
+                               "color": METHOD_COLORS.get(_canonical_method(label, payload), "#555555"),
+                               "cost": cost, "accuracy": acc, "phase": phase})
+        if not mapped:
+            md.append("\nNo evaluation artifacts available for this dataset.")
+        else:
+            category_names = set()
+            for payload in evals.values():
+                dataset = payload["datasets"].get(dataset_name)
+                if isinstance(dataset, dict):
+                    category_names.update(dataset["summary"].get("by_category") or {})
+            categories = sorted(category_names)
+            if categories:
+                md.extend(["", "### Category accuracy", "",
+                           "| Method | " + " | ".join(categories) + " |",
+                           "| :--- | " + " | ".join("---:" for _ in categories) + " |"])
+                for label, payload in evals.items():
+                    dataset = payload["datasets"].get(dataset_name)
+                    if isinstance(dataset, dict):
+                        by_category = dataset.get("summary", {}).get("by_category") or {}
+                        md.append(f"| {_display(label, payload)} | " + " | ".join(
+                            _metric((by_category.get(category) or {}).get("accuracy")) for category in categories) + " |")
+        md.extend(["", "### Paired comparisons (Ours minus comparator)", "",
+                   "Only identical sample_id sets, paper assignments, provenance cohorts and initialization labels are paired. "
+                   "No unmatched questions or historical/current cohorts are silently pooled. Positive cost/VLM differences mean higher cost.", "",
+                   "| Pair | Metric | Difference [95% CI] | P(bootstrap difference > 0) | N | Papers |",
+                   "| :--- | :--- | :--- | ---: | ---: | ---: |"])
+        comparisons = 0
+        for ours, (left, left_missing) in mapped.items():
+            if not _canonical_method(ours, evals[ours]).startswith("ours_"):
                 continue
-            s = ps["summary"]
-            md.append(
-                f"| {METHOD_LABELS.get(m, m)} | {s.get('paper_recall', 0.0):.3f} | {s.get('paper_f1', 0.0):.3f} | "
-                f"{s.get('token_f1', 0.0):.3f} | {s.get('em', 0.0):.3f} | {s['avg_steps']:.2f} | "
-                f"{s['avg_vlm_calls']:.2f} | {s['avg_cost']:.3f} |"
-            )
+            for other, (right, right_missing) in mapped.items():
+                canonical = _canonical_method(other, evals[other])
+                if canonical not in {"b4_matched", "b5_sft", "b5_clean", "b5_exploratory"}:
+                    continue
+                if (_phase(ours, evals[ours], phase3_labels) != _phase(other, evals[other], phase3_labels)
+                    or _initialization(ours, evals[ours]) != _initialization(other, evals[other])
+                    or left_missing or right_missing or not left or left.keys() != right.keys()
+                    or any(left[s]["cluster"] != right[s]["cluster"] for s in left)):
+                    continue
+                for metric in ("acc", "evid_f1", "total_cost", "vlm_calls"):
+                    if any(_float(left[s].get(metric)) is None or _float(right[s].get(metric)) is None for s in left):
+                        continue
+                    differences = [{"cluster": left[s]["cluster"], "delta": float(left[s][metric]) - float(right[s][metric])} for s in sorted(left)]
+                    ci = _bootstrap(differences, "delta")
+                    if ci:
+                        md.append(f"| {ours} vs {other} | {metric} | {_ci_text(ci['mean'], ci)} | {ci['probability_positive']:.3f} | {ci['n']} | {ci['clusters']}/9 |")
+                        comparisons += 1
+        if not comparisons:
+            md.append("\nPaired statistics unavailable: no compatible complete prediction pairs with at least two paper clusters.")
+        md.append("")
+        basename = "pareto_frontier" if dataset_name == "sciroute" else "pareto_frontier_dual_visual"
+        _draw_plot([{"title": f"{dataset_name}: accuracy vs cost", "xlabel": "Average asymmetric tool cost (lower is cheaper)",
+                     "ylim": (0, 1.05), "series": _pareto_series(points)}], out_dir / f"{basename}.svg", out_dir / f"{basename}.png")
+    md.extend(["## M3SciQA (N=50 target)", "", "| Method | Phase | N | Accuracy | Token F1 | MRR | reference_only_mrr | joint_paper_recall | Recall@3 | Evidence F1 | Avg VLM |",
+               "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
+    for label, payload in evals.items():
+        dataset = payload["datasets"].get("m3sciqa")
+        if not isinstance(dataset, dict):
+            continue
+        summary = dataset.get("summary", {})
+        fields = ("accuracy", "token_f1", "mrr", "reference_only_mrr", "joint_paper_recall", "recall@3", "evid_f1", "avg_vlm_calls")
+        md.append(f"| {_display(label, payload)} | {_phase(label, payload, phase3_labels)} | {summary.get('num_samples', 'N/A')} | " + " | ".join(_metric(summary.get(f)) for f in fields) + " |")
+    md.extend(["", "Missing historical metrics are N/A, never zero-filled.", "", "## PaperScope (N=40 target)", "",
+               "Restricted-index / anchor-scope disclaimer: this benchmark searches a restricted index of titles and concept hubs, "
+               "within the supplied corpus/anchor scope. These are multi-document retrieval metrics, not full-text QA or unrestricted scientific search.", "",
+               "| Method | Phase | N | Paper recall | Paper F1 | MRR | Token F1 | EM | Avg cost |",
+               "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
+    for label, payload in evals.items():
+        dataset = payload["datasets"].get("paperscope")
+        if not isinstance(dataset, dict):
+            continue
+        summary = dataset.get("summary", {})
+        fields = ("paper_recall", "paper_f1", "mrr", "token_f1", "em", "avg_cost")
+        md.append(f"| {_display(label, payload)} | {_phase(label, payload, phase3_labels)} | {summary.get('num_samples', 'N/A')} | " + " | ".join(_metric(summary.get(f)) for f in fields) + " |")
+    training = _training_series(results_dir)
+    md.extend(["", "## GRPO training (steps 1..36)", "",
+               "Only observed steps are plotted; missing metrics/steps remain absent. Accuracy uses acc/r_ans, "
+               "never critic/rewards/mean. Rollout metrics take precedence over matching log metrics. "
+               "Training filenames are retained as run labels; filenames alone do not certify Phase 3 provenance.", ""])
+    panels = []
+    for metric, title in (("reward_mean", "Reward"), ("acc_mean", "Accuracy"), ("vlm_mean", "VLM calls")):
+        series = []
+        for i, (label, rows) in enumerate(training.items()):
+            points = [(r["step"], r[metric]) for r in rows if metric in r]
+            if points:
+                color = list(METHOD_COLORS.values())[i % len(METHOD_COLORS)]
+                series.append({"label": label, "color": color, "points": points, "line": True})
+        panel = {"title": f"GRPO {title}", "xlabel": "GRPO step (1..36)", "xlim": (1, 36), "series": series}
+        if metric == "acc_mean":
+            panel["ylim"] = (0, 1.05)
+        panels.append(panel)
+    _draw_plot(panels, out_dir / "training_curves.svg", out_dir / "training_curves.png")
+    if not training:
+        md.append("No training logs/rollouts available.")
+    for label, rows in training.items():
+        md.append(f"- {label}: {len(rows)} observed steps ({int(rows[0]['step'])}..{int(rows[-1]['step'])}).")
+    output = out_dir / "eval_summary.md"
+    output.write_text("\n".join(md) + "\n", encoding="utf-8")
+    return output
 
-    # Plot Pareto frontier & Training curves
-    _draw_scatter_chart(
-        scatter_pts,
-        x_key="avg_vlm_calls",
-        y_key="accuracy",
-        title="SciRoute-MMBench Pareto Frontier: Accuracy vs. Avg VLM Calls",
-        x_label="Average High-Cost VLM Calls per Query (Lower is Cheaper)",
-        y_label="Answer Accuracy (Higher is Better)",
-        out_svg=args.results_dir / "pareto_frontier.svg",
-        out_png=args.results_dir / "pareto_frontier.png",
-    )
 
-    b4_log = _parse_verl_log(args.results_dir / "logs/b4_uniform.log")
-    ours_log = _parse_verl_log(args.results_dir / "logs/ours_g05.log")
-    b4_vlm = _parse_rollout_vlm_curve(args.results_dir / "rollouts_grpo_b4_uniform")
-    ours_vlm = _parse_rollout_vlm_curve(args.results_dir / "rollouts_grpo_ours_g05")
-    _draw_training_curves(
-        b4_log,
-        ours_log,
-        b4_vlm,
-        ours_vlm,
-        out_svg=args.results_dir / "training_curves.svg",
-        out_png=args.results_dir / "training_curves.png",
-    )
-
-    if b4_log or ours_log:
-        md.append("\n## 4. GRPO Training Trajectory Summary\n")
-        if b4_log:
-            md.append(f"- **B4 Uniform-Cost GRPO** (`{len(b4_log)}` steps): initial reward `{b4_log[0]['reward_mean']:.4f}` -> final `{b4_log[-1]['reward_mean']:.4f}`")
-        if ours_log:
-            md.append(f"- **Ours Cost-Asymmetric GRPO (`gamma=0.5`)** (`{len(ours_log)}` steps): initial reward `{ours_log[0]['reward_mean']:.4f}` -> final `{ours_log[-1]['reward_mean']:.4f}`")
-        if b4_vlm and ours_vlm:
-            md.append(f"- **Final Rollout Avg VLM Calls**: B4=`{b4_vlm[-1]['vlm_mean']:.3f}` vs. Ours=`{ours_vlm[-1]['vlm_mean']:.3f}`")
-
-    out_md = args.results_dir / "eval_summary.md"
-    out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"Saved summary report -> {out_md}")
-    print(f"Saved plots -> {args.results_dir / 'pareto_frontier.png'} & {args.results_dir / 'training_curves.png'}")
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results-dir", type=Path, default=ROOT / "results")
+    parser.add_argument("--out-dir", type=Path, default=None, help="Optional separate output directory for read-only result inputs.")
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data/processed")
+    parser.add_argument("--phase3-methods", default="", help="Comma-separated eval filename labels explicitly confirmed as updated-tool re-runs.")
+    args = parser.parse_args(argv)
+    labels = {label.strip() for label in args.phase3_methods.split(",") if label.strip()}
+    print(f"Saved summary report -> {generate_report(args.results_dir, args.data_dir, labels, args.out_dir)}")
 
 
 if __name__ == "__main__":

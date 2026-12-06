@@ -1,0 +1,10 @@
+{
+  "original_payload_bytes": 268532,
+  "compact_payload_bytes": 5285,
+  "prompt_token_upper_bound": 5925,
+  "bound_method": "UTF-8 byte count + chat framing; conservative byte-level tokenizer bound",
+  "papers": 9,
+  "cards": 13,
+  "max_completion_tokens": 4096,
+  "live_inference_executed": false
+}

@@ -1,0 +1,68 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=m1,
+  width=0.41\textwidth, height=4.4cm,
+  xlabel={GRPO Step (seed=101)},
+  ylabel={Validation Accuracy (\%)},
+  title={(a) Periodic Validation (\texttt{sciroute\_val}, $N=20$)},
+  xtick={0,12,24,36},
+  ymin=52, ymax=82,
+  grid=major, grid style={dotted, gray!50},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries, yshift=-3pt},
+  legend style={at={(0.02,0.03)}, anchor=south west, font=\tiny, draw=gray!50, fill=white},
+]
+  \addplot[color=red!80!black, mark=*, line width=1.1pt] coordinates {(0,65.0) (12,75.0) (24,60.0) (36,70.0)};
+  \addplot[color=blue!75!black, mark=square*, dashed, line width=1.0pt] coordinates {(0,65.0) (12,65.0) (24,60.0) (36,65.0)};
+  \legend{\texttt{Ours} Acc, \texttt{B4\_matched} Acc}
+\end{axis}
+\begin{axis}[
+  at={(m1.south west)}, anchor=south west,
+  width=0.41\textwidth, height=4.4cm,
+  axis y line*=right, axis x line=none,
+  ylabel={Validation Proxy Cost},
+  ymin=0.0, ymax=0.95,
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  legend style={at={(0.98,0.97)}, anchor=north east, font=\tiny, draw=gray!50, fill=white},
+]
+  \addplot[color=red!55, mark=triangle*, line width=0.9pt] coordinates {(0,0.790) (12,0.635) (24,0.125) (36,0.133)};
+  \addplot[color=blue!45, mark=diamond*, dashed, line width=0.9pt] coordinates {(0,0.812) (12,0.750) (24,0.562) (36,0.562)};
+  \legend{\texttt{Ours} Cost, \texttt{B4\_matched} Cost}
+\end{axis}
+
+\begin{axis}[
+  name=m2,
+  at={($(m1.east)+(2.65cm,0)$)},
+  anchor=west,
+  ybar=4pt, bar width=9.2pt,
+  width=0.41\textwidth, height=4.4cm,
+  symbolic x coords={VLM,Cost,Lat,Tok},
+  xtick=data,
+  enlarge x limits=0.22,
+  xticklabels={VLM Calls, Proxy Cost, Latency, Tokens},
+  ymin=-70, ymax=6,
+  ylabel={\texttt{Ours} vs.\ \texttt{B4\_matched} (\%)},
+  title={(b) Paired Multi-Seed Savings (SciRoute v2)},
+  grid=major, grid style={dotted, gray!50},
+  nodes near coords={\pgfmathprintnumber[fixed,precision=0]{\pgfplotspointmeta}\%},
+  every node near coord/.append style={font=\tiny, yshift=-9pt, color=black},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries, yshift=-3pt},
+  legend style={at={(0.98,0.03)}, anchor=south east, font=\scriptsize, draw=gray!50, fill=white},
+]
+  \addplot[fill=red!35, draw=red!80!black] coordinates {(VLM,-53.0) (Cost,-34.3) (Lat,-11.8) (Tok,-5.9)};
+  \addplot[fill=red!75!black, draw=red!95!black] coordinates {(VLM,-58.8) (Cost,-38.7) (Lat,-10.4) (Tok,-7.2)};
+  \draw[black, line width=0.6pt] (axis cs:VLM,0) -- (axis cs:Tok,0);
+  \legend{Seed 42, Seed 101}
+\end{axis}
+\end{tikzpicture}
+\vskip -0.08in
+\caption{Multi-seed training stability under \texttt{exploratory} initialization. \textbf{(a)} On \texttt{sciroute\_val} ($N=20$, seed 101), \texttt{Ours} cuts validation proxy cost from $0.790 \to 0.133$ while reaching $70\%$ accuracy ($0.933$ Evidence F1), whereas \texttt{B4\_matched} remains at $0.563$ proxy cost ($65\%$ accuracy). \textbf{(b)} On \textbf{SciRoute v2}, both independent seeds ($s=42, 101$) consistently reduce VLM calls ($-53.0\%$ / $-58.8\%$), proxy cost ($-34.3\%$ / $-38.7\%$), wall-clock latency ($-11.8\%$ / $-10.4\%$), and tokens ($-5.9\%$ / $-7.2\%$).}
+\label{fig:multiseed}
+\vskip -0.1in
+\end{figure*}

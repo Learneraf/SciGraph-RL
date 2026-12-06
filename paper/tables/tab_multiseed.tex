@@ -1,0 +1,25 @@
+\begin{table}[t]
+\caption{Multi-seed stability on \textbf{SciRoute v2} (\texttt{exploratory} init, seeds 42 \& 101). Both seeds reproduce lower VLM calls, proxy cost, wall-clock latency, and tokens for \texttt{Ours} vs.\ \texttt{B4\_matched}.}
+\label{tab:multiseed}
+\vskip 0.06in
+\begin{center}
+\begin{scriptsize}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Method & Seed & Acc & Evid F1 & Cost & VLM/Q & Lat(s) & Tok/Q \\
+\midrule
+\texttt{B4\_matched} & 42 & 63.8\% & 0.908 & 0.374 & 0.246 & 4.68 & 6,001 \\
+\texttt{Ours} ($\gamma=0.5$) & 42 & 62.3\% & 0.884 & 0.246 & 0.116 & 4.13 & 5,646 \\
+\texttt{B4\_matched} & 101 & 63.8\% & 0.932 & 0.376 & 0.246 & 4.76 & 6,079 \\
+\texttt{Ours} ($\gamma=0.5$) & 101 & 63.8\% & 0.899 & 0.230 & 0.101 & 4.26 & 5,642 \\
+\midrule
+\texttt{B4\_matched} & Mean & 63.8\% & 0.920 & 0.375 & 0.246 & 4.72 & 6,040 \\
+\textbf{\texttt{Ours}} & \textbf{Mean} & \textbf{63.0\%} & 0.891 & \textbf{0.238} & \textbf{0.109} & \textbf{4.20} & \textbf{5,644} \\
+\bottomrule
+\end{tabular}%
+}
+\end{scriptsize}
+\end{center}
+\vskip -0.1in
+\end{table}

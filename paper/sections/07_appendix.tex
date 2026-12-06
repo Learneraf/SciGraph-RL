@@ -1,0 +1,49 @@
+\section{v1 to v2 Benchmark Errata Summary}
+\label{app:errata}
+
+Table~\ref{tab:errata} lists all $7$ gold-answer corrections between the historical \texttt{v1} split and audited \textbf{SciRoute v2}. The original v1 benchmark files remain immutable for historical comparison, and all $56$ audited change records are archived with the benchmark release.
+
+\input{tables/tab_errata}
+
+\section{Training and Evaluation Hyperparameters}
+\label{app:hyperparams}
+
+Table~\ref{tab:hyperparams} summarizes the SFT, stabilized GRPO, and inference settings used across all experiments on a single 64\,GB GPU, with a separate dedicated 7B VLM service handling figure queries.
+
+\begin{table}[h]
+\caption{Training and evaluation hyperparameters.}
+\label{tab:hyperparams}
+\vskip 0.06in
+\begin{center}
+\begin{small}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+Component & Configuration \\
+\midrule
+Policy / VLM Backbones & \texttt{Qwen2.5-7B-Instruct} (\texttt{bfloat16}) / \texttt{Qwen2.5-VL-7B-Instruct} (16K context) \\
+SFT Cold-Start (\texttt{B5}) & 1 epoch, LoRA $r=16, \alpha=32$, $\text{lr}=10^{-4}$, grad accum 4, max len 4,608 ($100\%$ retention), $N=167$ \\
+Multi-Turn GRPO & veRL 0.8.0, Hermes tool format, max 7 turns, 36 steps, LoRA $r=24, \alpha=48$ (\texttt{all-linear}) \\
+GRPO Optimization & batch size 8, group size $N=4$, $\text{lr}=1.5\times 10^{-5}$, $\beta_{\text{KL}}=0.01$, max prompt 1,536, max response 4,096 \\
+Multi-Seed \& Validation & Seeds $s \in \{42, 101\}$; $s=101$ validated at steps $0, 12, 24, 36$ on $20$ held-in validation items \\
+Reward Weights & $w_{\text{ans}}=1.0, w_{\text{evid}}=0.5, w_{\text{cost}}=0.4, \gamma \in \{0.5, 1.5\}$, gates $(\tau_{\text{ans}}, \tau_{\text{rec}})=(0.8, 0.5)$ \\
+Tool Proxy Costs & \texttt{Ours}: $(0.05, 0.05, 0.05, 0.10, 1.00)$; \texttt{B4\_matched}: uniform $0.25$ across all 5 tools \\
+Inference Serving & vLLM (\texttt{bfloat16}, eager mode, max model len 12,288, temperature $0.0$, 4 concurrent workers) \\
+\bottomrule
+\end{tabular}%
+}
+\end{small}
+\end{center}
+\end{table}
+
+\paragraph{KL Stability Diagnostic.}
+An initial GRPO run at $\text{lr}=5\times 10^{-5}$ and $\beta_{\text{KL}}=0.0005$ diverged at step 6 ($\text{KL}: 0.0094 \to 0.232$) due to the high initial entropy ($0.383$) of 1-epoch SFT. Lowering the learning rate to $1.5\times 10^{-5}$ with $\beta_{\text{KL}}=0.01$ kept KL within $0.005$--$0.044$ across all seven 36-step runs with verified non-zero merged LoRA weight updates ($\max |\Delta W| \in [1.22, 2.44]\times 10^{-4}$).
+
+\section{Verification Suite and Stage-2 Survey Case Study}
+\label{app:repro}
+
+\paragraph{Automated Testing.}
+Core components---table sandbox isolation, HMAC trace verification, zero-leakage subgraph induction, macro expansion, pixel-verified non-leakage checks, chronological ranking, split M3SciQA metrics, \texttt{B1\_fulltext}, token/latency accounting, and Stage-2 prompt budgets---are verified by $53$ passing automated unit tests ($0$ failures).
+
+\paragraph{Live Stage-2 Failure Example.}
+Given compacted 9-paper evidence cards ($2{,}172$ prompt tokens), \texttt{Qwen2.5-VL-7B-Instruct} generated: \textit{``Search-R1 with masking performs better than Search-R1 without masking for all datasets except Musique, with an average improvement of 0.098.''} Our deterministic verifier rejected this sentence on three grounds: (1) missing inline \texttt{[2503.09516::tab:loss-mask]} citation; (2) ungrounded comparative wording (\textit{``better''}); and (3) ungrounded arithmetic ($0.098$, miscomputing $0.431 - 0.343 = 0.088$), illustrating why deterministic claim verification is essential for scientific literature agents.

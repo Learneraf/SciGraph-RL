@@ -1,0 +1,8 @@
+{
+  "installed_version": "0.8.0.dev",
+  "data.seed": 42,
+  "actor_rollout_ref.actor.data_loader_seed": 42,
+  "trainer.val_before_train": true,
+  "trainer.test_freq": 12,
+  "validation": "Hydra composed successfully; no training/model/GPU operation executed"
+}

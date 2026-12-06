@@ -1,19 +1,36 @@
-# Multimodal Literature Survey: Cost-Aware LLM Routing and Reasoning-Intensive Retrieval (Held-Out Unseen Papers)
+# Grounded Multimodal Literature Survey
 
-## 1. RL-Trained Routing & Search Agents (2506.09033, 2503.09516)
+## Evidence comparison
 
-["2506.09033::p:24", "2506.09033::p:45", "2506.09033::p:55", "2506.09033::p:61", "2506.09033::p:37", "2503.09516::p:42", "2503.09516::p:7", "2503.09516::p:33", "2503.09516::p:71", "2503.09516::p:57"] [Zhang 2025 | PARAGRAPH: Experimental Setup [¶24]] [Zhang 2025 | PARAGRAPH: Experimental Details [¶45]] [Zhang 2025 | PARAGRAPH: More Experimental Results [¶55]] [Zhang 2025 | PARAGRAPH: Extensive Analysis of Cost Rewards [¶61]] [Zhang 2025 | PARAGRAPH: Analysis of Cost Rewards [¶37]] [Jin 2025 | PARAGRAPH: Conclusions [¶42]] [Jin 2025 | PARAGRAPH: Introduction [¶7]] [Jin 2025 | PARAGRAPH: Experimental Setup [¶33]] [Jin 2025 | PARAGRAPH: Comparison between R1 and \Ours: A Case Study [¶71]] [Jin 2025 | PARAGRAPH: Experimental Settings [¶57]]
+| Reported evidence | Source |
+| :--- | :--- |
+| Model: WizardLM-13b; Epoch: 2.50; Avg.: 57.92; MMLU: 52.50; ARC: 56.83; HellaSwag: 78.63; TruthfulQA: 49.72; HumanEval: 22.8; GSM8k: 35.81; AlpacaEval: 74.09; MT-Bench: 6.27; WizardEval: 88.2 | [2304.12244::tab:ablatio_ckpt] |
+| Models: SFT; v.s; SFT: $0.5$; v.s; $\eta=0.1$: 0.121; v.s; $\eta=0.5$: 0.205; v.s; $\eta=1.0$: 0.231; AlpacaEval2: 4.63 | [2402.07314::tab:ipo_search] |
+| Alignment Methods: PPO \citep{schulman2017proximal}; Multi-objective Rewards: \ding{55}; Preference Arithmetic: \ding{55}; Single Model: \ding{51}; Feasibility Guarantee: \ding{51} | [2402.18571::tab:comp] |
+| : GCN; {Instagram}: 63.79; {Pubmed}: 78.98; {ogbn-arxiv}: 71.82 | [2410.12096::tab:TAGs] |
+| Method: \Ours w; mask; NQ: 0.480; TriviaQA: 0.638; PopQA: 0.457; HotpotQA: 0.433; 2wiki: 0.382; Musique: 0.196; Bamboogle: 0.432; Avg.: 0.431 | [2503.09516::tab:loss-mask] |
+| : ; StackExchange: Bio.; : Earth.; : Econ.; : Psy.; : Rob.; : Stack.; : Sus.; Coding: Leet.; : Pony; Theorem-based: AoPS; : TheoQ.; : TheoT.; Avg.:  | [2504.20595::tab:abl_data] |
+| \rowcolor{white} Methods: \rowcolor{white}; General QA: NQ$^\dagger$; : TriviaQA; : PopQA; Multi-Hop QA: HpQA$^\dagger$; : 2wiki; : Musique; : Bamb; : \makecell(c){Avg.} | [2506.09033::tab:exp_more_exp] |
+| \makecell(l){Methods}: Modeling}; \makecell(c){Quality: \makecell(c){Cost; : ; : ; : ; :  | [2608.14575::tab:related_work] |
+| Predictor Variant: Structured path only; MAE: 0.0967; $\Delta$ MAE: +0.0247 | [2608.25992::tab:ablation_predictor] |
 
-## 2. Hardware-Aware & Online Quality-Cost Routing (2608.14575, 2608.25992)
+## Paper findings
 
-HW-Router introduced a novel hardware-aware routing framework for multi-LLM serving, predicting actual serving latency using real-time system signals. It outperformed existing methods regarding quality-cost tradeoffs. ProgRouter demonstrated superior performance compared to baselines, especially regarding energy efficiency and long-term cost-effectiveness. [Kabir 2026 | PARAGRAPH: Conclusion [¶48]] [Kabir 2026 | PARAGRAPH: LLM Routing [¶13]] [Kabir 2026 | PARAGRAPH: RQ3: Balanced Load Distribution [¶44]] [Kabir 2026 | PARAGRAPH: LLM Routing [¶15]] [Kabir 2026 | PARAGRAPH: Evaluation [¶40]] [Li 2026 | TABLE: tab:ablation_routing]
+Table (tab:ablatio_ckpt) [2304.12244::tab:ablatio_ckpt]
 
-## 3. Reasoning-Intensive Retrieval & Multi-Objective Alignment (2504.20595, 2402.18571)
+Table (tab:ipo_search) [2402.07314::tab:ipo_search]
 
-Verify these regarding reported retrieval and alignment findings: [Shao 2025 | TABLE: tab:main_bright] [Shao 2025 | TABLE: tab:main_nlp] [Shao 2025 | TABLE: tab:retrieval_candidates] [Shao 2025 | TABLE: tab:recall_bright] [Shao 2025 | TABLE: tab:oracle_bright] [Wang 2024 | TABLE: tab:comp]
+Table (tab:comp) [2402.18571::tab:comp]
 
-## Exploration & Cost Trace
+Table (tab:TAGs) [2410.12096::tab:TAGs]
 
-- Total MDP Steps: **10** (Graph=8, Table-Code=2, VLM-Figure=0)
-- Total Asymmetric Cost: **0.60**
-- Hallucination/Ungrounded Citations Filtered: **0**
+Table (tab:loss-mask) [2503.09516::tab:loss-mask]
+
+Table (tab:abl_data) [2504.20595::tab:abl_data]
+
+Table (tab:exp_more_exp) [2506.09033::tab:exp_more_exp]
+
+Table (tab:related_work) [2608.14575::tab:related_work]
+
+Table (tab:ablation_predictor) [2608.25992::tab:ablation_predictor]
+

@@ -1,0 +1,1 @@
+{"graph_stats": {"num_papers": 500, "num_nodes": 1073, "num_edges": 2795, "node_types": {"BENCHMARK": 573, "PAPER": 500}, "edge_types": {"EVALUATES_ON": 2795}}, "test_count": 40, "graph_source": "/home/metax/agent/data/benchmarks/paperscope/corpus_1.jsonl", "index_scope": "corpus titles and unsupervised title-term hubs only"}

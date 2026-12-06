@@ -14,6 +14,11 @@ from typing import Any, Callable, Iterable
 
 import requests
 
+def record_usage(usage):
+    # Lazy import avoids env -> baselines -> env package initialization cycle.
+    from scigraph_rl.baselines.llm_client import record_usage as record
+    record(usage)
+
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _PDFIUM_LOCK = threading.Lock()
 
@@ -39,7 +44,7 @@ class BaseVLMClient(ABC):
     """Abstract interface for visual figure inspection."""
 
     @abstractmethod
-    def inspect_figure(self, image_paths: list[str], caption: str, query: str) -> str:
+    def inspect_figure(self, image_paths: list[str], caption: str, query: str) -> str | dict[str, Any]:
         """Inspect figure images and return an extracted visual observation."""
 
 
@@ -140,7 +145,14 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
         self.timeout_sec = timeout_sec
         self.max_tokens = max_tokens
 
-    def inspect_figure(self, image_paths: list[str], caption: str, query: str) -> str:
+    def inspect_figure(self, image_paths: list[str], caption: str, query: str) -> str | dict[str, Any]:
+        try:
+            return self._inspect_figure(image_paths, caption, query)
+        except (requests.RequestException, TimeoutError) as exc:
+            record_usage(None)
+            return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+
+    def _inspect_figure(self, image_paths: list[str], caption: str, query: str) -> str | dict[str, Any]:
         prompt_text = (
             "You are a precise scientific figure reader. Answer strictly based on the visual "
             "axes, legends, curves, bars, and caption. Do not guess values you cannot read.\n"
@@ -157,7 +169,7 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
                 content.append({"type": "image_url", "image_url": {"url": data_url}})
                 attached += 1
         if attached == 0:
-            return f"[VLM fallback - image files missing ({image_paths})] Caption: {caption}"
+            return {"ok": False, "error": f"Image files missing: {image_paths}"}
 
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         payload = {
@@ -173,6 +185,7 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
             timeout=self.timeout_sec,
         )
         if resp.status_code == 400:
+            record_usage(None)  # Failed HTTP request has no reported usage.
             # Retry safely with single compact image before falling back
             small_url = _encode_image_data_url(selected_paths[0], max_side=640)
             if small_url is not None:
@@ -189,9 +202,11 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
                     timeout=self.timeout_sec,
                 )
         if resp.status_code >= 400:
-            return f"[VLM fallback - HTTP {resp.status_code}] Caption: {caption[:400]}"
+            record_usage(None)
+            return {"ok": False, "error": f"HTTP {resp.status_code}"}
         resp.raise_for_status()
         data = resp.json()
+        record_usage(data.get("usage"))
         return data["choices"][0]["message"]["content"].strip()
 
 
@@ -207,7 +222,7 @@ class MockVLMClient(BaseVLMClient):
         self.handler = handler
         self.calls: list[dict] = []
 
-    def inspect_figure(self, image_paths: list[str], caption: str, query: str) -> str:
+    def inspect_figure(self, image_paths: list[str], caption: str, query: str) -> str | dict[str, Any]:
         self.calls.append({"image_paths": list(image_paths), "caption": caption, "query": query})
         if self.handler is not None:
             return self.handler(image_paths, caption, query)
@@ -263,7 +278,7 @@ class DiskCachedVLMClient(BaseVLMClient):
         )
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
-    def inspect_figure(self, image_paths: list[str], caption: str, query: str) -> str:
+    def inspect_figure(self, image_paths: list[str], caption: str, query: str) -> str | dict[str, Any]:
         key = self._make_key(image_paths, caption, query)
         with self._lock:
             if key in self._cache:
@@ -271,6 +286,8 @@ class DiskCachedVLMClient(BaseVLMClient):
                 return self._cache[key]
 
         response = self.inner.inspect_figure(image_paths, caption, query)
+        if isinstance(response, dict) and response.get("ok") is False:
+            return response
 
         with self._lock:
             # Double-check in case another thread populated while waiting

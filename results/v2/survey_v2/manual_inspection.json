@@ -1,0 +1,24 @@
+{
+  "stage2_http_status": 200,
+  "prompt_tokens": 2166,
+  "completion_tokens": 1947,
+  "total_tokens": 4113,
+  "context_limit": 16384,
+  "context_overflow": false,
+  "genuine_comparative_prose": false,
+  "comparison_table_rows": 0,
+  "non_list_prose_lines": [],
+  "substantive_claims_reported": 61,
+  "heading_count": 11,
+  "nonempty_claims": 50,
+  "nonempty_claims_failed": 50,
+  "empty_citation_only_claims": 11,
+  "empty_citation_only_passed": 11,
+  "error_counts": {
+    "missing_citation": 50,
+    "ungrounded_number": 45,
+    "ungrounded_tokens": 50,
+    "ungrounded_numeric_context": 45
+  },
+  "assessment": "Failed. Numeric bullet-list transcription, no comparative prose or comparison table. All 50 nonempty claims lack inline citations. Eleven empty citation-only lines pass the lexical verifier and falsely satisfy substantive paper coverage. Stage 1 is live and covers all nine papers; Stage 2 is live, HTTP 200, and has no context overflow or exception. No fallback used."
+}

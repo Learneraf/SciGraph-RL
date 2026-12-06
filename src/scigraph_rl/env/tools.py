@@ -6,11 +6,13 @@ import json
 from dataclasses import dataclass, field
 from typing import Any
 
+import requests
+
 from scigraph_rl.graph.retriever import HybridNodeRetriever
 from scigraph_rl.graph.schema import GraphNode, NodeType
 from scigraph_rl.graph.store import SciHeteroGraph
 
-from .table_sandbox import run_table_python
+from .table_sandbox import grid_to_dataframe, run_table_python
 from .vlm_client import BaseVLMClient, MockVLMClient
 
 
@@ -87,15 +89,20 @@ class GraphToolSuite:
             return ToolResult(
                 ok=True,
                 tool_name="search_nodes",
-                observation="No matching nodes found.",
+                observation=("No matching nodes found. " +
+                             ("Retry without paper_id or broaden node_types filters." if paper_id or node_types else "Try broader query terms.")),
                 accessed_nodes=[],
                 cost=cost,
                 meta={"num_hits": 0},
             )
-        lines = [
-            f"- {h['node_id']} ({h['node_type']}, paper={h['paper_id']}, score={h['score']}): {h['snippet']}"
-            for h in hits
-        ]
+        lines = []
+        for h in hits:
+            line = f"- {h['node_id']} ({h['node_type']}, paper={h['paper_id']}, score={h['score']}): {h['snippet']}"
+            node = self.graph.get_node(h["node_id"])
+            if node is not None and node.node_type == NodeType.TABLE:
+                df = grid_to_dataframe(node.metadata.get("parsed_grid") or [])
+                line += f"\ncolumns={list(df.columns)}\npreview (first 2 rows):\n{df.head(2).to_string(index=False)[:900]}"
+            lines.append(line)
         return ToolResult(
             ok=True,
             tool_name="search_nodes",
@@ -239,13 +246,16 @@ class GraphToolSuite:
 
         exec_out = run_table_python(grid, python_code, timeout_sec=self.table_timeout_sec)
         if not exec_out["ok"]:
+            df = grid_to_dataframe(grid)
+            preview = f"columns={list(df.columns)} | dtypes={df.dtypes.astype(str).to_dict()}\ndf.head(3):\n{df.head(3).to_string(index=False)[:1200]}"
             return ToolResult(
                 ok=False,
                 tool_name="query_table_python",
-                observation=f"Table Python execution error: {exec_out['error']} | columns={exec_out['columns']}",
+                observation=f"Table Python execution error: {exec_out['error']}\n{preview}",
                 accessed_nodes=[table_node_id],
                 cost=cost,
-                meta={"error": exec_out["error"]},
+                meta={"error": exec_out["error"], "columns": list(df.columns),
+                      "dtypes": df.dtypes.astype(str).to_dict(), "head": df.head(3).to_dict(orient="records")},
             )
 
         obs_parts = [f"Table [{table_node_id}] columns={exec_out['columns']}"]
@@ -287,7 +297,14 @@ class GraphToolSuite:
 
         image_paths = list(node.metadata.get("image_paths", []))
         caption = str(node.metadata.get("caption", node.text))
-        answer = self.vlm_client.inspect_figure(image_paths=image_paths, caption=caption, query=question)
+        try:
+            answer = self.vlm_client.inspect_figure(image_paths=image_paths, caption=caption, query=question)
+        except (requests.RequestException, TimeoutError) as exc:
+            answer = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        if isinstance(answer, dict) and answer.get("ok") is False:
+            return ToolResult(ok=False, tool_name="inspect_figure_vlm",
+                              observation=f"VLM inspection failed: {answer.get('error')}",
+                              accessed_nodes=[figure_node_id], cost=cost, meta=answer)
         return ToolResult(
             ok=True,
             tool_name="inspect_figure_vlm",
@@ -334,6 +351,10 @@ class GraphToolSuite:
                 cost=0.05,
                 meta={"error": "unknown_tool"},
             )
+        except (requests.RequestException, TimeoutError) as exc:
+            return ToolResult(ok=False, tool_name=tool_name,
+                              observation=f"Tool request failed: {type(exc).__name__}: {exc}",
+                              cost=self.get_cost(tool_name), meta={"error": "network_error"})
         except (KeyError, TypeError, ValueError) as exc:
             return ToolResult(
                 ok=False,

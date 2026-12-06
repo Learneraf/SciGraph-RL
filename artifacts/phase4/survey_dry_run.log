@@ -1,0 +1,11 @@
+[Stage 1] 2304.12244: steps=2, citations=5
+[Stage 1] 2402.07314: steps=2, citations=5
+[Stage 1] 2402.18571: steps=2, citations=5
+[Stage 1] 2410.12096: steps=2, citations=6
+[Stage 1] 2503.09516: steps=2, citations=6
+[Stage 1] 2504.20595: steps=2, citations=5
+[Stage 1] 2506.09033: steps=2, citations=5
+[Stage 1] 2608.14575: steps=2, citations=5
+[Stage 1] 2608.25992: steps=2, citations=5
+Stage 1: passed; claim verification: passed
+Saved demo artifacts -> /home/metax/agent/artifacts/phase4/survey

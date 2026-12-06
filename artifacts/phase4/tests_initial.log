@@ -1,0 +1,114 @@
+test_disk_cached_vlm_client_persists_hits (test_env_and_tools.TestEnvAndTools) ... ok
+test_env_tools_verl_lifecycle_and_survey (test_env_and_tools.TestEnvAndTools) ... ok
+test_table_sandbox_safety_and_math (test_env_and_tools.TestEnvAndTools) ... ok
+test_hybrid_retriever_bm25_and_rrf (test_graph_builder.TestGraphBuilder) ... ok
+test_latex_extraction_links_and_roundtrip (test_graph_builder.TestGraphBuilder) ... ok
+test_empty_results_directory_generates_incremental_report (test_phase3.TestModuleDResults) ... ok
+test_summary_clustered_pairs_all_methods_partial_files_and_training (test_phase3.TestModuleDResults) ... ok
+test_all_nine_papers_offline_two_stage_real_graph (test_phase3.TestModuleDSurvey) ... [Stage 1] 2304.12244: steps=2, citations=5
+[Stage 1] 2402.07314: steps=2, citations=5
+[Stage 1] 2402.18571: steps=2, citations=5
+[Stage 1] 2410.12096: steps=2, citations=6
+[Stage 1] 2503.09516: steps=2, citations=6
+[Stage 1] 2504.20595: steps=2, citations=5
+[Stage 1] 2506.09033: steps=2, citations=5
+[Stage 1] 2608.14575: steps=2, citations=5
+ok
+test_claim_verifier_grounding_units_context_and_unvisited_citations (test_phase3.TestModuleDSurvey) ... ok
+test_local_endpoint_stage2_defaults_overrides_and_failure_enforcement (test_phase3.TestModuleDSurvey) ... [Stage 1] 2608.25992: steps=2, citations=5
+Stage 1: passed; claim verification: passed
+Saved demo artifacts -> /home/metax/agent/tests/tmpu441sb9s
+[Stage 1] 2304.12244: steps=1, citations=1
+[Stage 1] 2402.07314: steps=1, citations=1
+[Stage 1] 2402.18571: steps=1, citations=1
+[Stage 1] 2410.12096: steps=1, citations=1
+[Stage 1] 2503.09516: steps=1, citations=1
+[Stage 1] 2504.20595: steps=1, citations=1
+[Stage 1] 2506.09033: steps=1, citations=1
+[Stage 1] 2608.14575: steps=1, citations=1
+[Stage 1] 2608.25992: steps=1, citations=1
+Stage 1: passed; claim verification: passed
+Saved demo artifacts -> /home/metax/agent/tests/tmpcx65phom
+[Stage 1] 2304.12244: steps=1, citations=1
+[Stage 1] 2402.07314: steps=1, citations=1
+[Stage 1] 2402.18571: steps=1, citations=1
+[Stage 1] 2410.12096: steps=1, citations=1
+[Stage 1] 2503.09516: steps=1, citations=1
+[Stage 1] 2504.20595: steps=1, citations=1
+[Stage 1] 2506.09033: steps=1, citations=1
+[Stage 1] 2608.14575: steps=1, citations=1
+[Stage 1] 2608.25992: steps=1, citations=1
+Stage 1: passed; claim verification: passed
+Saved demo artifacts -> /home/metax/agent/tests/tmpcx65phom
+[Stage 1] 2304.12244: steps=1, citations=1
+[Stage 1] 2402.07314: steps=1, citations=1
+[Stage 1] 2402.18571: steps=1, citations=1
+[Stage 1] 2410.12096: steps=1, citations=1
+[Stage 1] 2503.09516: steps=1, citations=1
+[Stage 1] 2504.20595: steps=1, citations=1
+[Stage 1] 2506.09033: steps=1, citations=1
+[Stage 1] 2608.14575: steps=1, citations=1
+[Stage 1] 2608.25992: steps=1, citations=1
+Stage 1: passed; claim verification: passed
+Saved demo artifacts -> /home/metax/agent/tests/tmpcx65phom
+[Stage 1] 2304.12244: steps=1, citations=1
+[Stage 1] 2402.07314: steps=1, citations=1
+[Stage 1] 2402.18571: steps=1, citations=1
+[Stage 1] 2410.12096: steps=1, citations=1
+[Stage 1] 2503.09516: steps=1, citations=1
+[Stage 1] 2504.20595: steps=1, citations=1
+[Stage 1] 2506.09033: steps=1, citations=1
+[Stage 1] 2608.14575: steps=1, citations=1
+[Stage 1] 2608.25992: steps=1, citations=1
+Stage 1: passed; claim verification: failed
+Saved demo artifacts -> /home/metax/agent/tests/tmpcx65phom
+[Stage 1] 2304.12244: steps=1, citations=2
+[Stage 1] 2402.07314: steps=1, citations=2
+[Stage 1] 2402.18571: steps=1, citations=2
+[Stage 1] 2410.12096: steps=1, citations=2
+[Stage 1] 2503.09516: steps=1, citations=2
+[Stage 1] 2504.20595: steps=1, citations=2
+[Stage 1] 2506.09033: steps=1, citations=2
+[Stage 1] 2608.14575: steps=1, citations=2
+ok
+test_observations_linked_and_merged_without_changing_existing_fields (test_phase3.TestModuleDSurvey) ... ok
+test_paperscope_retrieval_mrr (test_phase3.TestOODMetrics) ... ok
+test_reference_only_and_joint_retrieval (test_phase3.TestOODMetrics) ... ok
+test_cross_environment_image_path_resolution (test_phase3.TestSFTAdmission) ... ok
+test_exploratory_uses_related_real_figure_clean_has_none (test_phase3.TestSFTAdmission) ... [Stage 1] 2608.25992: steps=1, citations=2
+Stage 1: failed; claim verification: failed
+Saved demo artifacts -> /home/metax/agent/tests/tmpcx65phom
+ok
+test_failed_and_wrong_table_results_rejected (test_phase3.TestSFTAdmission) ... ok
+test_open_search_deterministic_and_dual_metadata_survives (test_phase3.TestSFTAdmission) ... ok
+test_tail_batch_uses_actual_count (test_phase3.TestSFTGradientAccumulation) ... ok
+test_argmax_cleaning_matches_builder (test_phase3.TestTableSandboxPhase3) ... ok
+test_pandas_io_and_expensive_operations_blocked (test_phase3.TestTableSandboxPhase3) ... ok
+test_single_namespace_lambda_and_comprehension (test_phase3.TestTableSandboxPhase3) ... ok
+test_worker_thread_timeout_and_concurrent_stdout (test_phase3.TestTableSandboxPhase3) ... ok
+test_b4_matched_only_changes_tool_costs (test_phase3.TestToolRecoveryAndControls) ... ok
+test_empty_search_and_table_error_preview (test_phase3.TestToolRecoveryAndControls) ... ok
+test_network_errors_structured_and_not_cached (test_phase3.TestToolRecoveryAndControls) ... ok
+test_dual_modal_evidence_route_is_accepted (test_phase3.TestTraceAuthentication) ... ok
+test_signed_cumulative_trace_and_backend_trace_equivalent (test_phase3.TestTraceAuthentication) ... ok
+test_tool_adapter_issues_signed_trace (test_phase3.TestTraceAuthentication) ... ok
+test_unsigned_and_forged_tags_have_zero_tool_score (test_phase3.TestTraceAuthentication) ... ok
+test_freeze_export_expanded_l2_and_independent_dual_eval (test_phase3.TestTrainingIsolation) ... FAIL
+test_induced_graph_and_hub_observations_have_no_heldout_content (test_phase3.TestTrainingIsolation) ... ok
+test_real_frozen_split_read_only (test_phase3.TestTrainingIsolation) ... ok
+test_answer_verifier_modes (test_reward_fn.TestRewardFn) ... ok
+test_five_scenario_ordering_and_gates (test_reward_fn.TestRewardFn) ... ok
+test_parse_final_response (test_reward_fn.TestRewardFn) ... ok
+
+======================================================================
+FAIL: test_freeze_export_expanded_l2_and_independent_dual_eval (test_phase3.TestTrainingIsolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/metax/agent/tests/test_phase3.py", line 238, in test_freeze_export_expanded_l2_and_independent_dual_eval
+    self.assertGreaterEqual(ratio, 0.20)
+AssertionError: 0.15384615384615385 not greater than or equal to 0.2
+
+----------------------------------------------------------------------
+Ran 35 tests in 46.652s
+
+FAILED (failures=1)

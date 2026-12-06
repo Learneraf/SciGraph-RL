@@ -1,0 +1,2443 @@
+{
+  "bootstrap_iterations": 10000,
+  "bootstrap_seed": 42,
+  "methods": {
+    "b1": {
+      "acc": {
+        "mean": 0.028985507246376812,
+        "low": 0.0,
+        "high": 0.08333333333333333,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.6606
+      },
+      "evid_f1": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      },
+      "vlm_calls": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      },
+      "latency_sec": {
+        "mean": 1.099784440698399,
+        "low": 0.9371222306312208,
+        "high": 1.2697226507758552,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 747.7826086956521,
+        "low": 730.4057971014493,
+        "high": 766.8382352941177,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.6706666666666666,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.025,
+        "paper_f1": 0.022727272727272724,
+        "mrr": 0.061250000000000006
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 12,
+        "sciroute_dual_visual_v2": 0,
+        "sciroute_vision_mandatory_v2": 13,
+        "m3sciqa": 8,
+        "paperscope_v2": 12
+      }
+    },
+    "b1_fulltext": {
+      "acc": {
+        "mean": 0.2318840579710145,
+        "low": 0.12280701754385964,
+        "high": 0.34285714285714286,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.49758456521739136,
+        "low": 0.3333333492063492,
+        "high": 0.6126126351351352,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "vlm_calls": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      },
+      "latency_sec": {
+        "mean": 1.1541436006301555,
+        "low": 0.9823807453503832,
+        "high": 1.3359023612489302,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 1696.2173913043478,
+        "low": 1541.3108108108108,
+        "high": 1835.2878787878788,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.6706666666666666,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.03625,
+        "paper_f1": 0.03227272727272727,
+        "mrr": 0.09375
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 0,
+        "sciroute_dual_visual_v2": 0,
+        "sciroute_vision_mandatory_v2": 0,
+        "m3sciqa": 8,
+        "paperscope_v2": 11
+      }
+    },
+    "b3": {
+      "acc": {
+        "mean": 0.2608695652173913,
+        "low": 0.17142857142857143,
+        "high": 0.34545454545454546,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.028985507246376812,
+        "low": 0.0,
+        "high": 0.07936507936507936,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.8973
+      },
+      "vlm_calls": {
+        "mean": 0.36231884057971014,
+        "low": 0.1891891891891892,
+        "high": 0.5833333333333334,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "latency_sec": {
+        "mean": 8.276794883112112,
+        "low": 5.633580019573371,
+        "high": 10.61963949884687,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 5411.608695652174,
+        "low": 4411.443181818182,
+        "high": 6429.101265822785,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.4698333333333333,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.13875000000000004,
+        "paper_f1": 0.12279007756948934,
+        "mrr": 0.3569444444444444
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 16,
+        "sciroute_dual_visual_v2": 4,
+        "sciroute_vision_mandatory_v2": 2,
+        "m3sciqa": 14,
+        "paperscope_v2": 23
+      }
+    },
+    "b5_clean": {
+      "acc": {
+        "mean": 0.6666666666666666,
+        "low": 0.5675675675675675,
+        "high": 0.7735849056603774,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.9178744057971013,
+        "low": 0.843750015625,
+        "high": 0.9837398414634146,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "vlm_calls": {
+        "mean": 0.5652173913043478,
+        "low": 0.4473684210526316,
+        "high": 0.7096774193548387,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "latency_sec": {
+        "mean": 6.557953264105363,
+        "low": 5.76362083163408,
+        "high": 7.214289534464479,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 8144.565217391304,
+        "low": 7230.945945945946,
+        "high": 9098.208333333334,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.4453333333333333,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.01,
+        "paper_f1": 0.006805555555555556,
+        "mrr": 0.015
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 0,
+        "sciroute_dual_visual_v2": 0,
+        "sciroute_vision_mandatory_v2": 0,
+        "m3sciqa": 10,
+        "paperscope_v2": 36
+      }
+    },
+    "b4_matched_clean": {
+      "acc": {
+        "mean": 0.6086956521739131,
+        "low": 0.46774193548387094,
+        "high": 0.7692307692307693,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.8840579855072463,
+        "low": 0.7987421698113208,
+        "high": 0.9471544756097562,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "vlm_calls": {
+        "mean": 0.17391304347826086,
+        "low": 0.09090909090909091,
+        "high": 0.26666666666666666,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.9997
+      },
+      "latency_sec": {
+        "mean": 4.734841812294031,
+        "low": 4.037888085977598,
+        "high": 5.269581996848886,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 5978.579710144928,
+        "low": 5615.683333333333,
+        "high": 6368.0344827586205,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.4858571428571428,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.01125,
+        "paper_f1": 0.011805555555555555,
+        "mrr": 0.014583333333333332
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 1,
+        "sciroute_dual_visual_v2": 0,
+        "sciroute_vision_mandatory_v2": 4,
+        "m3sciqa": 9,
+        "paperscope_v2": 34
+      }
+    },
+    "ours_grpo_clean": {
+      "acc": {
+        "mean": 0.6521739130434783,
+        "low": 0.5285714285714286,
+        "high": 0.7843137254901961,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.9082125797101448,
+        "low": 0.8135593559322033,
+        "high": 0.971014507246377,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "vlm_calls": {
+        "mean": 0.2318840579710145,
+        "low": 0.13924050632911392,
+        "high": 0.34328358208955223,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "latency_sec": {
+        "mean": 4.9702421270472845,
+        "low": 4.301489797346294,
+        "high": 5.488531270945394,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 6122.376811594203,
+        "low": 5742.403225806452,
+        "high": 6524.6463414634145,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.5106666666666666,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.02,
+        "paper_f1": 0.021388888888888888,
+        "mrr": 0.053125
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 2,
+        "sciroute_dual_visual_v2": 3,
+        "sciroute_vision_mandatory_v2": 3,
+        "m3sciqa": 5,
+        "paperscope_v2": 32
+      }
+    },
+    "ours_no_edges_clean": {
+      "acc": {
+        "mean": 0.5797101449275363,
+        "low": 0.4605263157894737,
+        "high": 0.6901408450704225,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.6908212753623187,
+        "low": 0.502924,
+        "high": 0.821969715909091,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "vlm_calls": {
+        "mean": 0.3188405797101449,
+        "low": 0.22972972972972974,
+        "high": 0.43103448275862066,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "latency_sec": {
+        "mean": 4.688918384520904,
+        "low": 4.170469703744092,
+        "high": 5.121848877595916,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 6491.826086956522,
+        "low": 6047.746987951808,
+        "high": 7077.929824561404,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.49066666666666664,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.015000000000000003,
+        "paper_f1": 0.018055555555555554,
+        "mrr": 0.05
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 15,
+        "sciroute_dual_visual_v2": 3,
+        "sciroute_vision_mandatory_v2": 3,
+        "m3sciqa": 3,
+        "paperscope_v2": 32
+      }
+    },
+    "b5_exploratory": {
+      "acc": {
+        "mean": 0.6521739130434783,
+        "low": 0.5254237288135594,
+        "high": 0.7931034482758621,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.9227053333333333,
+        "low": 0.8690476250000001,
+        "high": 0.9661835942028986,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "vlm_calls": {
+        "mean": 0.8260869565217391,
+        "low": 0.6375,
+        "high": 1.0545454545454545,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "latency_sec": {
+        "mean": 6.359780155392229,
+        "low": 5.775841216358249,
+        "high": 6.947284813766202,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 8200.072463768116,
+        "low": 7483.3432835820895,
+        "high": 9012.28125,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.4089999999999999,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.005,
+        "paper_f1": 0.004545454545454545,
+        "mrr": 0.008333333333333333
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 2,
+        "sciroute_dual_visual_v2": 0,
+        "sciroute_vision_mandatory_v2": 0,
+        "m3sciqa": 14,
+        "paperscope_v2": 38
+      }
+    },
+    "b4_matched_exploratory": {
+      "acc": {
+        "mean": 0.6376811594202898,
+        "low": 0.49230769230769234,
+        "high": 0.8,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.9082125797101448,
+        "low": 0.8490566226415094,
+        "high": 0.9571428714285714,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "vlm_calls": {
+        "mean": 0.2463768115942029,
+        "low": 0.12987012987012986,
+        "high": 0.39285714285714285,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "latency_sec": {
+        "mean": 4.68042446187009,
+        "low": 4.2650447103041635,
+        "high": 5.062593895225571,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 6000.811594202899,
+        "low": 5569.506493506494,
+        "high": 6547.950819672131,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.5766666666666667,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.015000000000000003,
+        "paper_f1": 0.002496392496392496,
+        "mrr": 0.006944444444444445
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 1,
+        "sciroute_dual_visual_v2": 0,
+        "sciroute_vision_mandatory_v2": 11,
+        "m3sciqa": 5,
+        "paperscope_v2": 30
+      }
+    },
+    "ours_grpo_exploratory": {
+      "acc": {
+        "mean": 0.6231884057971014,
+        "low": 0.5063291139240507,
+        "high": 0.7586206896551724,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.8840579855072463,
+        "low": 0.7929293030303032,
+        "high": 0.954023011494253,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "vlm_calls": {
+        "mean": 0.11594202898550725,
+        "low": 0.05333333333333334,
+        "high": 0.19402985074626866,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.9999
+      },
+      "latency_sec": {
+        "mean": 4.128511271722939,
+        "low": 3.698929142817084,
+        "high": 4.491270020127114,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 5646.217391304348,
+        "low": 5298.319444444444,
+        "high": 6097.755102040816,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.4983333333333333,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.03,
+        "paper_f1": 0.020690018744142454,
+        "mrr": 0.04027777777777777
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 1,
+        "sciroute_dual_visual_v2": 0,
+        "sciroute_vision_mandatory_v2": 12,
+        "m3sciqa": 4,
+        "paperscope_v2": 34
+      }
+    },
+    "ours_g15_exploratory": {
+      "acc": {
+        "mean": 0.6231884057971014,
+        "low": 0.5063291139240507,
+        "high": 0.7586206896551724,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "evid_f1": {
+        "mean": 0.8937198260869564,
+        "low": 0.8142076721311475,
+        "high": 0.9538461692307691,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "vlm_calls": {
+        "mean": 0.043478260869565216,
+        "low": 0.0,
+        "high": 0.10294117647058823,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.8987
+      },
+      "latency_sec": {
+        "mean": 3.818944058043585,
+        "low": 3.2392190221958517,
+        "high": 4.271136050334289,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "total_tokens": {
+        "mean": 5349.869565217391,
+        "low": 5104.958904109589,
+        "high": 5626.089743589743,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 1.0
+      },
+      "m3sciqa_visit_order_only_reference_mrr": 0.5333333333333333,
+      "paperscope_visit_order_only": {
+        "paper_recall": 0.02,
+        "paper_f1": 0.014087301587301588,
+        "mrr": 0.02777777777777778
+      },
+      "unvisited_citation_item_counts": {
+        "sciroute_v2": 2,
+        "sciroute_dual_visual_v2": 0,
+        "sciroute_vision_mandatory_v2": 11,
+        "m3sciqa": 4,
+        "paperscope_v2": 33
+      }
+    }
+  },
+  "paired": {
+    "ours_grpo_clean minus b4_matched_clean": {
+      "acc": {
+        "mean": 0.043478260869565216,
+        "low": 0.0,
+        "high": 0.09722222222222222,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.8967
+      },
+      "evid_f1": {
+        "mean": 0.02415459420289855,
+        "low": 0.0,
+        "high": 0.04888890666666666,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.9014
+      },
+      "vlm_calls": {
+        "mean": 0.057971014492753624,
+        "low": 0.016666666666666666,
+        "high": 0.1,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.9953
+      },
+      "latency_sec": {
+        "mean": 0.23540031475325426,
+        "low": 0.06746142212364634,
+        "high": 0.4103182248239006,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.9966
+      },
+      "total_tokens": {
+        "mean": 143.79710144927537,
+        "low": -24.551724137931036,
+        "high": 308.0983606557377,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.9557
+      }
+    },
+    "ours_grpo_clean minus b5_clean": {
+      "acc": {
+        "mean": -0.014492753623188406,
+        "low": -0.0547945205479452,
+        "high": 0.034482758620689655,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.1821
+      },
+      "evid_f1": {
+        "mean": -0.009661826086956522,
+        "low": -0.07999998000000001,
+        "high": 0.06222222666666667,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.3795
+      },
+      "vlm_calls": {
+        "mean": -0.3333333333333333,
+        "low": -0.49230769230769234,
+        "high": -0.19753086419753085,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      },
+      "latency_sec": {
+        "mean": -1.5877111370580783,
+        "low": -2.2472924434712955,
+        "high": -0.9996622093505674,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      },
+      "total_tokens": {
+        "mean": -2022.1884057971015,
+        "low": -2931.5344827586205,
+        "high": -1176.4905660377358,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      }
+    },
+    "ours_grpo_exploratory minus b4_matched_exploratory": {
+      "acc": {
+        "mean": -0.014492753623188406,
+        "low": -0.06153846153846154,
+        "high": 0.031746031746031744,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.1877
+      },
+      "evid_f1": {
+        "mean": -0.02415459420289855,
+        "low": -0.07272727272727272,
+        "high": 0.008771921052631578,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0789
+      },
+      "vlm_calls": {
+        "mean": -0.13043478260869565,
+        "low": -0.22916666666666666,
+        "high": -0.046875,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0011
+      },
+      "latency_sec": {
+        "mean": -0.5519131901471511,
+        "low": -0.9941037725948263,
+        "high": -0.258947221859497,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      },
+      "total_tokens": {
+        "mean": -354.59420289855075,
+        "low": -694.2307692307693,
+        "high": -93.18666666666667,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0034
+      }
+    },
+    "ours_grpo_exploratory minus b5_exploratory": {
+      "acc": {
+        "mean": -0.028985507246376812,
+        "low": -0.05970149253731343,
+        "high": 0.0,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      },
+      "evid_f1": {
+        "mean": -0.038647347826086954,
+        "low": -0.0919540172413793,
+        "high": 0.007092170212765957,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0412
+      },
+      "vlm_calls": {
+        "mean": -0.7101449275362319,
+        "low": -0.9122807017543859,
+        "high": -0.5454545454545454,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      },
+      "latency_sec": {
+        "mean": -2.2312688836692898,
+        "low": -2.864904341972707,
+        "high": -1.6553414679026301,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      },
+      "total_tokens": {
+        "mean": -2553.855072463768,
+        "low": -3046.3278688524592,
+        "high": -2105.4,
+        "n": 69,
+        "clusters": 9,
+        "probability_positive": 0.0
+      }
+    }
+  },
+  "http_audit": {
+    "b1": {
+      "requests": 195,
+      "errors": [],
+      "length_limited": 0,
+      "requests_by_model": {
+        "policy": 195
+      },
+      "syntax_warning_count": 0,
+      "length_limited_by_model": {},
+      "http_reported_total_tokens": 139335,
+      "prediction_known_total_tokens": 139335,
+      "empty_answers": 5,
+      "invalid_format": 1,
+      "incomplete_usage_items": 0
+    },
+    "b1_fulltext": {
+      "requests": 195,
+      "errors": [],
+      "length_limited": 0,
+      "requests_by_model": {
+        "policy": 195
+      },
+      "syntax_warning_count": 0,
+      "length_limited_by_model": {},
+      "http_reported_total_tokens": 239726,
+      "prediction_known_total_tokens": 239726,
+      "empty_answers": 4,
+      "invalid_format": 1,
+      "incomplete_usage_items": 0
+    },
+    "b3": {
+      "requests": 803,
+      "errors": [],
+      "length_limited": 29,
+      "requests_by_model": {
+        "policy": 759,
+        "Qwen2.5-VL-7B-Instruct": 44
+      },
+      "syntax_warning_count": 0,
+      "length_limited_by_model": {
+        "policy": 29
+      },
+      "http_reported_total_tokens": 1428372,
+      "prediction_known_total_tokens": 1428372,
+      "empty_answers": 0,
+      "invalid_format": 163,
+      "incomplete_usage_items": 0
+    },
+    "b5_clean": {
+      "requests": 1159,
+      "errors": [],
+      "length_limited": 3,
+      "requests_by_model": {
+        "policy": 1113,
+        "Qwen2.5-VL-7B-Instruct": 46
+      },
+      "syntax_warning_count": 26,
+      "length_limited_by_model": {
+        "Qwen2.5-VL-7B-Instruct": 1,
+        "policy": 2
+      },
+      "http_reported_total_tokens": 1920609,
+      "prediction_known_total_tokens": 1920609,
+      "empty_answers": 0,
+      "invalid_format": 28,
+      "incomplete_usage_items": 0
+    },
+    "b4_matched_clean": {
+      "requests": 871,
+      "errors": [],
+      "length_limited": 3,
+      "requests_by_model": {
+        "policy": 852,
+        "Qwen2.5-VL-7B-Instruct": 19
+      },
+      "syntax_warning_count": 0,
+      "length_limited_by_model": {
+        "policy": 3
+      },
+      "http_reported_total_tokens": 1308816,
+      "prediction_known_total_tokens": 1308816,
+      "empty_answers": 0,
+      "invalid_format": 16,
+      "incomplete_usage_items": 0
+    },
+    "ours_grpo_clean": {
+      "requests": 851,
+      "errors": [],
+      "length_limited": 3,
+      "requests_by_model": {
+        "policy": 828,
+        "Qwen2.5-VL-7B-Instruct": 23
+      },
+      "syntax_warning_count": 0,
+      "length_limited_by_model": {
+        "policy": 3
+      },
+      "http_reported_total_tokens": 1286179,
+      "prediction_known_total_tokens": 1286179,
+      "empty_answers": 0,
+      "invalid_format": 23,
+      "incomplete_usage_items": 0
+    },
+    "ours_no_edges_clean": {
+      "requests": 859,
+      "errors": [],
+      "length_limited": 3,
+      "requests_by_model": {
+        "policy": 838,
+        "Qwen2.5-VL-7B-Instruct": 21
+      },
+      "syntax_warning_count": 2,
+      "length_limited_by_model": {
+        "policy": 3
+      },
+      "http_reported_total_tokens": 1305117,
+      "prediction_known_total_tokens": 1305117,
+      "empty_answers": 0,
+      "invalid_format": 22,
+      "incomplete_usage_items": 0
+    },
+    "b5_exploratory": {
+      "requests": 1177,
+      "errors": [],
+      "length_limited": 2,
+      "requests_by_model": {
+        "policy": 1124,
+        "Qwen2.5-VL-7B-Instruct": 53
+      },
+      "syntax_warning_count": 12,
+      "length_limited_by_model": {
+        "Qwen2.5-VL-7B-Instruct": 1,
+        "policy": 1
+      },
+      "http_reported_total_tokens": 1900120,
+      "prediction_known_total_tokens": 1900120,
+      "empty_answers": 0,
+      "invalid_format": 35,
+      "incomplete_usage_items": 0
+    },
+    "b4_matched_exploratory": {
+      "requests": 847,
+      "errors": [],
+      "length_limited": 6,
+      "requests_by_model": {
+        "policy": 827,
+        "Qwen2.5-VL-7B-Instruct": 20
+      },
+      "syntax_warning_count": 10,
+      "length_limited_by_model": {
+        "policy": 6
+      },
+      "http_reported_total_tokens": 1272973,
+      "prediction_known_total_tokens": 1272973,
+      "empty_answers": 0,
+      "invalid_format": 22,
+      "incomplete_usage_items": 0
+    },
+    "ours_grpo_exploratory": {
+      "requests": 848,
+      "errors": [],
+      "length_limited": 1,
+      "requests_by_model": {
+        "policy": 838,
+        "Qwen2.5-VL-7B-Instruct": 10
+      },
+      "syntax_warning_count": 6,
+      "length_limited_by_model": {
+        "policy": 1
+      },
+      "http_reported_total_tokens": 1284065,
+      "prediction_known_total_tokens": 1284065,
+      "empty_answers": 0,
+      "invalid_format": 19,
+      "incomplete_usage_items": 0
+    },
+    "ours_g15_exploratory": {
+      "requests": 759,
+      "errors": [],
+      "length_limited": 4,
+      "requests_by_model": {
+        "policy": 752,
+        "Qwen2.5-VL-7B-Instruct": 7
+      },
+      "syntax_warning_count": 8,
+      "length_limited_by_model": {
+        "policy": 4
+      },
+      "http_reported_total_tokens": 1116369,
+      "prediction_known_total_tokens": 1116369,
+      "empty_answers": 0,
+      "invalid_format": 15,
+      "incomplete_usage_items": 0
+    }
+  },
+  "aggregate": {
+    "benchmark_configurations": 11,
+    "dataset_evaluations": 55,
+    "predictions": 2145,
+    "audited_benchmark_requests": 8564,
+    "non_200_or_exception_requests": 0,
+    "incomplete_usage_items": 0,
+    "http_reported_total_tokens": 13201681,
+    "prediction_known_total_tokens": 13201681
+  },
+  "survey": {
+    "verification": {
+      "stage1": {
+        "mode": "ours_policy",
+        "passed": true,
+        "target_papers": [
+          "2304.12244",
+          "2402.07314",
+          "2402.18571",
+          "2410.12096",
+          "2503.09516",
+          "2504.20595",
+          "2506.09033",
+          "2608.14575",
+          "2608.25992"
+        ],
+        "covered_papers": [
+          "2304.12244",
+          "2402.07314",
+          "2402.18571",
+          "2410.12096",
+          "2503.09516",
+          "2504.20595",
+          "2506.09033",
+          "2608.14575",
+          "2608.25992"
+        ],
+        "missing_papers": []
+      },
+      "stage2": {
+        "mode": "openai_compatible",
+        "base_url": "http://127.0.0.1:24530/v1",
+        "model": "Qwen2.5-VL-7B-Instruct",
+        "error": null,
+        "prompt_token_upper_bound": 5017,
+        "max_tokens": 4096
+      },
+      "claim_verification": {
+        "passed": false,
+        "status": "failed",
+        "verification_mode": "deterministic_lexical_numeric",
+        "checked_claims": 61,
+        "substantive_claims": 61,
+        "heading_lines": [
+          {
+            "line": 1,
+            "text": "## Comparative Survey of Academic Research Methods, Results, and Limitations",
+            "citations": []
+          },
+          {
+            "line": 3,
+            "text": "### Comparison of Methods, Results, and Limitations",
+            "citations": []
+          },
+          {
+            "line": 5,
+            "text": "#### WizardLM Models",
+            "citations": []
+          },
+          {
+            "line": 34,
+            "text": "#### Offline-IPO and SFT Methods",
+            "citations": []
+          },
+          {
+            "line": 43,
+            "text": "#### TAGs (Text Adaptation for Graphs)",
+            "citations": []
+          },
+          {
+            "line": 50,
+            "text": "#### Loss Masking",
+            "citations": []
+          },
+          {
+            "line": 55,
+            "text": "#### Ablation Study on Data",
+            "citations": []
+          },
+          {
+            "line": 63,
+            "text": "#### Router-R1-Qwen and FrugalGPT",
+            "citations": []
+          },
+          {
+            "line": 68,
+            "text": "#### Ablation Predictor",
+            "citations": []
+          },
+          {
+            "line": 75,
+            "text": "#### Alignment Methods and Feasibility Guarantees",
+            "citations": []
+          },
+          {
+            "line": 83,
+            "text": "#### Key Differences Between HW-Router and Existing Routing Approaches",
+            "citations": []
+          }
+        ],
+        "heading_count": 11,
+        "quantitative_claims": 45,
+        "failed_claims": 50,
+        "cited_node_ids": [
+          "2304.12244::tab:ablatio_ckpt",
+          "2402.07314::tab:ipo_search",
+          "2402.18571::tab:comp",
+          "2410.12096::tab:TAGs",
+          "2503.09516::tab:loss-mask",
+          "2504.20595::tab:abl_data",
+          "2506.09033::tab:exp_more_exp",
+          "2608.14575::tab:related_work",
+          "2608.25992::tab:ablation_predictor"
+        ],
+        "substantive_cited_node_ids": [
+          "2304.12244::tab:ablatio_ckpt",
+          "2402.07314::tab:ipo_search",
+          "2402.18571::tab:comp",
+          "2410.12096::tab:TAGs",
+          "2503.09516::tab:loss-mask",
+          "2504.20595::tab:abl_data",
+          "2506.09033::tab:exp_more_exp",
+          "2608.14575::tab:related_work",
+          "2608.25992::tab:ablation_predictor"
+        ],
+        "unknown_citations": [],
+        "diagnostics": [
+          {
+            "line": 6,
+            "claim": "WizardLM-13b**:",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "13"
+            ],
+            "ungrounded_tokens": [
+              "b",
+              "wizardlm"
+            ]
+          },
+          {
+            "line": 7,
+            "claim": "Epochs: 3.0 and 2.50",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "2.5",
+              "3"
+            ],
+            "ungrounded_tokens": [
+              "epochs"
+            ]
+          },
+          {
+            "line": 8,
+            "claim": "Performance metrics across various datasets:",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_tokens"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": [
+              "across",
+              "datasets",
+              "metrics",
+              "performance",
+              "various"
+            ]
+          },
+          {
+            "line": 9,
+            "claim": "MMLU: 52.92 and 52.50",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "52.5",
+              "52.92"
+            ],
+            "ungrounded_tokens": [
+              "mmlu"
+            ]
+          },
+          {
+            "line": 10,
+            "claim": "ARC: 57.25 and 56.83",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "56.83",
+              "57.25"
+            ],
+            "ungrounded_tokens": [
+              "arc"
+            ]
+          },
+          {
+            "line": 11,
+            "claim": "HellaSwag: 80.88 and 78.63",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "78.63",
+              "80.88"
+            ],
+            "ungrounded_tokens": [
+              "hellaswag"
+            ]
+          },
+          {
+            "line": 12,
+            "claim": "TruthfulQA: 50.55 and 49.72",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "49.72",
+              "50.55"
+            ],
+            "ungrounded_tokens": [
+              "truthfulqa"
+            ]
+          },
+          {
+            "line": 13,
+            "claim": "HumanEval: 24.0 and 22.8",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "22.8",
+              "24"
+            ],
+            "ungrounded_tokens": [
+              "humaneval"
+            ]
+          },
+          {
+            "line": 14,
+            "claim": "GSM8k: 37.15 and 35.81",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "35.81",
+              "37.15"
+            ],
+            "ungrounded_tokens": [
+              "gsm",
+              "k"
+            ]
+          },
+          {
+            "line": 15,
+            "claim": "AlpacaEval: 75.31 and 74.09",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "74.09",
+              "75.31"
+            ],
+            "ungrounded_tokens": [
+              "alpacaeval"
+            ]
+          },
+          {
+            "line": 16,
+            "claim": "MT-Bench: 6.35 and 6.27",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "6.27",
+              "6.35"
+            ],
+            "ungrounded_tokens": [
+              "bench",
+              "mt"
+            ]
+          },
+          {
+            "line": 17,
+            "claim": "WizardEval: 89.1 and 88.2",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "88.2",
+              "89.1"
+            ],
+            "ungrounded_tokens": [
+              "wizardeval"
+            ]
+          },
+          {
+            "line": 18,
+            "claim": "",
+            "citations": [
+              "2304.12244::tab:ablatio_ckpt"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 20,
+            "claim": "WizardLM-70b**:",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "7E+1"
+            ],
+            "ungrounded_tokens": [
+              "b",
+              "wizardlm"
+            ]
+          },
+          {
+            "line": 21,
+            "claim": "Epochs: 3.0 and 2.75",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "2.75",
+              "3"
+            ],
+            "ungrounded_tokens": [
+              "epochs"
+            ]
+          },
+          {
+            "line": 22,
+            "claim": "Performance metrics across various datasets:",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_tokens"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": [
+              "across",
+              "datasets",
+              "metrics",
+              "performance",
+              "various"
+            ]
+          },
+          {
+            "line": 23,
+            "claim": "MMLU: 63.32 and 63.44",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "63.32",
+              "63.44"
+            ],
+            "ungrounded_tokens": [
+              "mmlu"
+            ]
+          },
+          {
+            "line": 24,
+            "claim": "ARC: 64.52 and 64.89",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "64.52",
+              "64.89"
+            ],
+            "ungrounded_tokens": [
+              "arc"
+            ]
+          },
+          {
+            "line": 25,
+            "claim": "HellaSwag: 83.21 and 84.06",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "83.21",
+              "84.06"
+            ],
+            "ungrounded_tokens": [
+              "hellaswag"
+            ]
+          },
+          {
+            "line": 26,
+            "claim": "TruthfulQA: 54.60 and 53.21",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "53.21",
+              "54.6"
+            ],
+            "ungrounded_tokens": [
+              "truthfulqa"
+            ]
+          },
+          {
+            "line": 27,
+            "claim": "HumanEval: 42.1 and 42.4",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "42.1",
+              "42.4"
+            ],
+            "ungrounded_tokens": [
+              "humaneval"
+            ]
+          },
+          {
+            "line": 28,
+            "claim": "GSM8k: 70.61 and 69.55",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "69.55",
+              "70.61"
+            ],
+            "ungrounded_tokens": [
+              "gsm",
+              "k"
+            ]
+          },
+          {
+            "line": 29,
+            "claim": "AlpacaEval: 89.32 and 89.09",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "89.09",
+              "89.32"
+            ],
+            "ungrounded_tokens": [
+              "alpacaeval"
+            ]
+          },
+          {
+            "line": 30,
+            "claim": "MT-Bench: 7.46 and 7.38",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "7.38",
+              "7.46"
+            ],
+            "ungrounded_tokens": [
+              "bench",
+              "mt"
+            ]
+          },
+          {
+            "line": 31,
+            "claim": "WizardEval: 99.7 and 99.3",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "99.3",
+              "99.7"
+            ],
+            "ungrounded_tokens": [
+              "wizardeval"
+            ]
+          },
+          {
+            "line": 32,
+            "claim": "",
+            "citations": [
+              "2304.12244::tab:ablatio_ckpt"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 35,
+            "claim": "Offline-IPO** with different $\\eta$ values:",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_tokens"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": [
+              "different",
+              "eta",
+              "ipo",
+              "offline"
+            ]
+          },
+          {
+            "line": 36,
+            "claim": "$\\eta = 0.1$: 0.879, 0.5, 0.673, 0.769, 9.36",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.1",
+              "0.5",
+              "0.673",
+              "0.769",
+              "0.879",
+              "9.36"
+            ],
+            "ungrounded_tokens": [
+              "eta"
+            ]
+          },
+          {
+            "line": 37,
+            "claim": "$\\eta = 1.0$: 0.710, 0.230, 0.328, 0.5, 6.55",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.23",
+              "0.328",
+              "0.5",
+              "0.71",
+              "1",
+              "6.55"
+            ],
+            "ungrounded_tokens": [
+              "eta"
+            ]
+          },
+          {
+            "line": 38,
+            "claim": "",
+            "citations": [
+              "2402.07314::tab:ipo_search"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 40,
+            "claim": "SFT**: 0.5, 0.121, 0.205, 0.231, 4.63",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.121",
+              "0.205",
+              "0.231",
+              "0.5",
+              "4.63"
+            ],
+            "ungrounded_tokens": [
+              "sft"
+            ]
+          },
+          {
+            "line": 41,
+            "claim": "",
+            "citations": [
+              "2402.07314::tab:ipo_search"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 44,
+            "claim": "GLEMGNN**: 66.10, 81.72, {76.43}",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "66.1",
+              "76.43",
+              "81.72"
+            ],
+            "ungrounded_tokens": [
+              "glemgnn"
+            ]
+          },
+          {
+            "line": 45,
+            "claim": "InstructGLM**: 57.94, 71.26, 39.09",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "39.09",
+              "57.94",
+              "71.26"
+            ],
+            "ungrounded_tokens": [
+              "instructglm"
+            ]
+          },
+          {
+            "line": 46,
+            "claim": "LLaGA**: 62.94, 52.46, 72.78",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "52.46",
+              "62.94",
+              "72.78"
+            ],
+            "ungrounded_tokens": [
+              "llaga"
+            ]
+          },
+          {
+            "line": 47,
+            "claim": "GraphAdapter**: {67.40}, 72.75, 74.45",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "67.4",
+              "72.75",
+              "74.45"
+            ],
+            "ungrounded_tokens": [
+              "graphadapter"
+            ]
+          },
+          {
+            "line": 48,
+            "claim": "",
+            "citations": [
+              "2410.12096::tab:TAGs"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 51,
+            "claim": "Search-R1 with mask**: 0.480, 0.638, 0.457, 0.433, 0.382, 0.196, 0.432, 0.431",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.196",
+              "0.382",
+              "0.431",
+              "0.432",
+              "0.433",
+              "0.457",
+              "0.48",
+              "0.638"
+            ],
+            "ungrounded_tokens": [
+              "mask",
+              "r",
+              "search"
+            ]
+          },
+          {
+            "line": 52,
+            "claim": "Search-R1 without mask**: 0.388, 0.567, 0.391, 0.325, 0.321, 0.108, 0.304, 0.343",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.108",
+              "0.304",
+              "0.321",
+              "0.325",
+              "0.343",
+              "0.388",
+              "0.391",
+              "0.567"
+            ],
+            "ungrounded_tokens": [
+              "mask",
+              "r",
+              "search",
+              "without"
+            ]
+          },
+          {
+            "line": 53,
+            "claim": "",
+            "citations": [
+              "2503.09516::tab:loss-mask"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 56,
+            "claim": "Public+{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{HQ}}\\\\phantom{\\\\texttt{QQ}}}$}}{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{VL}}\\\\phantom{\\\\texttt{QQ}}}$}}**:",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_tokens"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": [
+              "hq",
+              "mathrlap",
+              "overline",
+              "phantom",
+              "protect",
+              "public",
+              "qq",
+              "textnormal",
+              "texttt",
+              "vl"
+            ]
+          },
+          {
+            "line": 57,
+            "claim": "GPT4 Reason-query: 43.6, 42.9, 32.7, 38.8, 20.9, 25.8, 27.5, 31.5, 19.6, 7.4, 33.1, 35.7, 29.9",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "19.6",
+              "20.9",
+              "25.8",
+              "27.5",
+              "29.9",
+              "31.5",
+              "32.7",
+              "33.1",
+              "35.7",
+              "38.8",
+              "42.9",
+              "43.6",
+              "7.4"
+            ],
+            "ungrounded_tokens": [
+              "gpt",
+              "query",
+              "reason"
+            ]
+          },
+          {
+            "line": 58,
+            "claim": "Llama3.1-8B: original query: 12.5, 6.5, 7.7, 7.7, 3.9, 7.5, 8.6, 22.0, 17.1, 10.5, 7.4, 2.0, 9.5",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "10.5",
+              "12.5",
+              "17.1",
+              "2",
+              "22",
+              "3.9",
+              "6.5",
+              "7.4",
+              "7.5",
+              "7.7",
+              "8",
+              "8.6",
+              "9.5"
+            ],
+            "ungrounded_tokens": [
+              "b",
+              "llama",
+              "original",
+              "query"
+            ]
+          },
+          {
+            "line": 59,
+            "claim": "Public+{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{VL}}\\\\phantom{\\\\texttt{QQ}}}$}}: GPT4 Reason-query: 33.8, 41.3, 28.9, 40.2, 20.6, 24.2, 25.9, 34.7, 19.6, 4.8, 32.5, 29.2, 28.0",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "19.6",
+              "20.6",
+              "24.2",
+              "25.9",
+              "28",
+              "28.9",
+              "29.2",
+              "32.5",
+              "33.8",
+              "34.7",
+              "4.8",
+              "40.2",
+              "41.3"
+            ],
+            "ungrounded_tokens": [
+              "gpt",
+              "mathrlap",
+              "overline",
+              "phantom",
+              "protect",
+              "public",
+              "qq",
+              "query",
+              "reason",
+              "textnormal",
+              "texttt",
+              "vl"
+            ]
+          },
+          {
+            "line": 60,
+            "claim": "Public+{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{EQ}}\\\\phantom{\\\\texttt{QQ}}}$}}{\\\\textnormal{\\\\protect $\\\\overline{\\\\mathrlap{\\\\texttt{VL}}\\\\phantom{\\\\texttt{QQ}}}$}}: GPT4 Reason-query: 37.9, 42.1, 30.6, 40.0, 22.1, 25.6, 27.4, 31.8, 15.5, 6.1, 27.3, 28.7, 27.9",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "15.5",
+              "22.1",
+              "25.6",
+              "27.3",
+              "27.4",
+              "27.9",
+              "28.7",
+              "30.6",
+              "31.8",
+              "37.9",
+              "42.1",
+              "4E+1",
+              "6.1"
+            ],
+            "ungrounded_tokens": [
+              "eq",
+              "gpt",
+              "mathrlap",
+              "overline",
+              "phantom",
+              "protect",
+              "public",
+              "qq",
+              "query",
+              "reason",
+              "textnormal",
+              "texttt",
+              "vl"
+            ]
+          },
+          {
+            "line": 61,
+            "claim": "",
+            "citations": [
+              "2504.20595::tab:abl_data"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 64,
+            "claim": "Router-R1-Qwen**: 0.388, 0.706, 0.384, 0.352, 0.434, 0.138, 0.512, 0.416",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.138",
+              "0.352",
+              "0.384",
+              "0.388",
+              "0.416",
+              "0.434",
+              "0.512",
+              "0.706"
+            ],
+            "ungrounded_tokens": [
+              "qwen",
+              "r",
+              "router"
+            ]
+          },
+          {
+            "line": 65,
+            "claim": "FrugalGPT**: 0.265, 0.562, 0.362, 0.234, 0.268, 0.103, 0.430, 0.318",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.103",
+              "0.234",
+              "0.265",
+              "0.268",
+              "0.318",
+              "0.362",
+              "0.43",
+              "0.562"
+            ],
+            "ungrounded_tokens": [
+              "frugalgpt"
+            ]
+          },
+          {
+            "line": 66,
+            "claim": "",
+            "citations": [
+              "2506.09033::tab:exp_more_exp"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 69,
+            "claim": "Structured path only**: MAE: 0.0967, $\\Delta$ MAE: +0.0247",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.0247",
+              "0.0967"
+            ],
+            "ungrounded_tokens": [
+              "delta",
+              "mae",
+              "only",
+              "path",
+              "structured"
+            ]
+          },
+          {
+            "line": 70,
+            "claim": "Dual paths + meta-learner**: MAE: 0.0720, $\\Delta$ MAE: 0",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0",
+              "0.072"
+            ],
+            "ungrounded_tokens": [
+              "delta",
+              "dual",
+              "learner",
+              "mae",
+              "meta",
+              "paths"
+            ]
+          },
+          {
+            "line": 71,
+            "claim": "Semantic path only**: MAE: 0.0788, $\\Delta$ MAE: +0.0068",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.0068",
+              "0.0788"
+            ],
+            "ungrounded_tokens": [
+              "delta",
+              "mae",
+              "only",
+              "path",
+              "semantic"
+            ]
+          },
+          {
+            "line": 72,
+            "claim": "Dual paths, mean-combined**: MAE: 0.0843, $\\Delta$ MAE: +0.0123",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "0.0123",
+              "0.0843"
+            ],
+            "ungrounded_tokens": [
+              "combined",
+              "delta",
+              "dual",
+              "mae",
+              "mean",
+              "paths"
+            ]
+          },
+          {
+            "line": 73,
+            "claim": "",
+            "citations": [
+              "2608.25992::tab:ablation_predictor"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 76,
+            "claim": "Alignment Methods: PPO \\citep{schulman2017proximal}",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_tokens"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": [
+              "alignment",
+              "citep",
+              "methods",
+              "ppo",
+              "proximal",
+              "schulman"
+            ]
+          },
+          {
+            "line": 77,
+            "claim": "Multi-objective Rewards: \\ding{55}",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "55"
+            ],
+            "ungrounded_tokens": [
+              "ding",
+              "multi",
+              "objective",
+              "rewards"
+            ]
+          },
+          {
+            "line": 78,
+            "claim": "Preference Arithmetic: \\ding{55}",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "55"
+            ],
+            "ungrounded_tokens": [
+              "arithmetic",
+              "ding",
+              "preference"
+            ]
+          },
+          {
+            "line": 79,
+            "claim": "Single Model: \\ding{51}",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "51"
+            ],
+            "ungrounded_tokens": [
+              "ding",
+              "model",
+              "single"
+            ]
+          },
+          {
+            "line": 80,
+            "claim": "Feasibility Guarantee: \\ding{51}",
+            "citations": [],
+            "passed": false,
+            "errors": [
+              "missing_citation",
+              "ungrounded_number",
+              "ungrounded_tokens",
+              "ungrounded_numeric_context"
+            ],
+            "unknown_citations": [],
+            "ungrounded_numbers": [
+              "51"
+            ],
+            "ungrounded_tokens": [
+              "ding",
+              "feasibility",
+              "guarantee"
+            ]
+          },
+          {
+            "line": 81,
+            "claim": "",
+            "citations": [
+              "2402.18571::tab:comp"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          },
+          {
+            "line": 84,
+            "claim": "",
+            "citations": [
+              "2608.14575::tab:related_work"
+            ],
+            "passed": true,
+            "errors": [],
+            "unknown_citations": [],
+            "ungrounded_numbers": [],
+            "ungrounded_tokens": []
+          }
+        ],
+        "limitations": "Lexical and numeric grounding only; no semantic entailment or derived arithmetic is certified.",
+        "missing_papers": []
+      }
+    },
+    "stage2_http": [
+      {
+        "timestamp": 1796531867.4039044,
+        "method": "post",
+        "url": "http://127.0.0.1:24530/v1/chat/completions",
+        "model": "Qwen2.5-VL-7B-Instruct",
+        "max_tokens": 4096,
+        "status_code": 200,
+        "usage": {
+          "prompt_tokens": 2166,
+          "total_tokens": 4113,
+          "completion_tokens": 1947,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "finish_reasons": [
+          "stop"
+        ],
+        "elapsed_sec": 29.466709852218628
+      }
+    ],
+    "markdown_characters": 3528,
+    "manual_inspection": {
+      "stage2_http_status": 200,
+      "prompt_tokens": 2166,
+      "completion_tokens": 1947,
+      "total_tokens": 4113,
+      "context_limit": 16384,
+      "context_overflow": false,
+      "genuine_comparative_prose": false,
+      "comparison_table_rows": 0,
+      "non_list_prose_lines": [],
+      "substantive_claims_reported": 61,
+      "heading_count": 11,
+      "nonempty_claims": 50,
+      "nonempty_claims_failed": 50,
+      "empty_citation_only_claims": 11,
+      "empty_citation_only_passed": 11,
+      "error_counts": {
+        "missing_citation": 50,
+        "ungrounded_number": 45,
+        "ungrounded_tokens": 50,
+        "ungrounded_numeric_context": 45
+      },
+      "assessment": "Failed. Numeric bullet-list transcription, no comparative prose or comparison table. All 50 nonempty claims lack inline citations. Eleven empty citation-only lines pass the lexical verifier and falsely satisfy substantive paper coverage. Stage 1 is live and covers all nine papers; Stage 2 is live, HTTP 200, and has no context overflow or exception. No fallback used."
+    }
+  }
+}

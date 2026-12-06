@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="660">
+<rect width="100%" height="100%" fill="white"/>
+<text x="65.0" y="30.0" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#222222">sciroute_dual_visual: accuracy vs cost</text>
+<path d="M65,410.0H605" stroke="#dddddd"/>
+<text x="10.0" y="414.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.00</text>
+<text x="57.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0</text>
+<path d="M65,323.75H605" stroke="#dddddd"/>
+<text x="10.0" y="327.8" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.26</text>
+<text x="192.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.14938</text>
+<path d="M65,237.5H605" stroke="#dddddd"/>
+<text x="10.0" y="241.5" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.53</text>
+<text x="327.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.29876</text>
+<path d="M65,151.25H605" stroke="#dddddd"/>
+<text x="10.0" y="155.2" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.79</text>
+<text x="462.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.44814</text>
+<path d="M65,65.0H605" stroke="#dddddd"/>
+<text x="10.0" y="69.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">1.05</text>
+<text x="597.0" y="434.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">0.59752</text>
+<rect x="65" y="65" width="540" height="345" fill="none" stroke="#333333"/>
+<text x="165.0" y="457.0" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#222222">Average asymmetric tool cost (lower is cheaper)</text>
+<circle cx="442.9" cy="320.4" r="4" fill="#8e44ad"/>
+<text x="65.0" y="488.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#8e44ad">b3_p3 (P3)</text>
+<circle cx="447.0" cy="141.2" r="4" fill="#e74c3c"/>
+<text x="335.0" y="488.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#e74c3c">b4_matched_clean (P3)</text>
+<circle cx="241.7" cy="111.3" r="4" fill="#e74c3c"/>
+<text x="65.0" y="505.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#e74c3c">b4_matched_exploratory (P3)</text>
+<circle cx="555.9" cy="365.2" r="4" fill="#2471a3"/>
+<text x="335.0" y="505.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#2471a3">b5_clean (P3)</text>
+<circle cx="477.8" cy="275.6" r="4" fill="#5dade2"/>
+<text x="65.0" y="522.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#5dade2">b5_exploratory (P3)</text>
+<circle cx="200.6" cy="126.2" r="4" fill="#117864"/>
+<text x="335.0" y="522.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#117864">ours_g15_exploratory (P3)</text>
+<circle cx="200.6" cy="111.3" r="4" fill="#16a085"/>
+<text x="65.0" y="539.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#16a085">ours_grpo_clean (P3)</text>
+<circle cx="200.6" cy="111.3" r="4" fill="#16a085"/>
+<text x="335.0" y="539.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#16a085">ours_grpo_exploratory (P3)</text>
+<polyline points="200.6,111.3 200.6,111.3" fill="none" stroke="#444444" stroke-width="2"/>
+<circle cx="200.6" cy="111.3" r="4" fill="#444444"/>
+<circle cx="200.6" cy="111.3" r="4" fill="#444444"/>
+<text x="65.0" y="556.0" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#444444">Pareto: Phase 3 (updated-tool re-run)</text>
+</svg>

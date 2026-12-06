@@ -1,0 +1,8 @@
+{
+  "renderer": "PyMuPDF",
+  "version": "1.28.2",
+  "scale": 3,
+  "device": "CPU",
+  "source_figures": "original local PDF assets",
+  "live_vlm_requests": 0
+}

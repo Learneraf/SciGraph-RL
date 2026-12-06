@@ -1,0 +1,92 @@
+\section{Method: SciGraph-RL}
+\label{sec:method}
+
+\subsection{Zero-LLM Scientific Multimodal Heterogeneous Graph}
+\label{subsec:graph}
+
+From arXiv LaTeX and BibTeX sources, we deterministically build a directed heterogeneous graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ without LLM preprocessing. Each node $v \in \mathcal{V}$ has a unique identifier \texttt{paper\_id::local\_id}, normalized text, and modality metadata across seven node types:
+\begin{equation*}
+\begin{aligned}
+\mathcal{T}_{\mathcal{V}} = \{&\texttt{PAPER}, \texttt{SECTION}, \texttt{PARAGRAPH},\\
+&\texttt{TABLE}, \texttt{FIGURE}, \texttt{EQUATION}, \texttt{BENCHMARK}\}.
+\end{aligned}
+\end{equation*}
+\texttt{TABLE} nodes store structured grids and Markdown tables; \texttt{FIGURE} nodes store captions and renderable image paths; \texttt{EQUATION} nodes store raw LaTeX math; and \texttt{BENCHMARK} hubs link papers evaluating on shared benchmarks (e.g., MMLU, GPQA). Five edge types encode document and cross-paper structure:
+\begin{equation*}
+\begin{aligned}
+\mathcal{T}_{\mathcal{E}} = \{&\texttt{CONTAINS}, \texttt{NEXT}, \texttt{REFERS\_TO},\\
+&\texttt{CITES}, \texttt{EVALUATES\_ON}\}.
+\end{aligned}
+\end{equation*}
+Specifically, \texttt{REFERS\_TO} resolves intra-paper \verb|\ref| links, \texttt{CITES} links BibTeX citations, and \texttt{EVALUATES\_ON} connects tables and papers to shared benchmark hubs. Our corpus graph contains $40$ papers ($37$ LLM routing and reasoning-retrieval domain papers plus $3$ auxiliary papers), $5{,}746$ nodes ($3{,}553$ paragraphs, $1{,}060$ sections, $561$ equations, $283$ figures, $242$ tables, $40$ papers, $7$ hubs), and $10{,}343$ edges ($5{,}699$ \texttt{CONTAINS}, $3{,}513$ \texttt{NEXT}, $1{,}038$ \texttt{REFERS\_TO}, $48$ \texttt{EVALUATES\_ON}, $45$ \texttt{CITES}).
+
+\paragraph{Zero-Leakage Training Subgraph.}
+We split the $37$ domain papers into $28$ training and $9$ held-out test papers and induce a training-only subgraph ($28$ papers, $3{,}843$ nodes, $6{,}805$ edges), scrubbing all held-out nodes, titles, citation contexts, and benchmark hub peer lists. Open-retrieval auditing confirms $0/167$ held-out paper hits across all training queries.
+
+\subsection{Cost-Asymmetric Tools and Authenticated Traces}
+\label{subsec:tools}
+
+We model multi-turn scientific QA as a finite-horizon MDP (up to $T=7$ assistant turns) over $\mathcal{G}$ with five native tools and asymmetric proxy costs $c(a)$:
+\begin{enumerate}
+  \item \textbf{\texttt{search\_nodes} ($c=0.05$):} Hybrid BM25 + dense Reciprocal Rank Fusion search with optional paper and node-type filters, returning 2-row table previews and filter-relaxation hints on empty hits.
+  \item \textbf{\texttt{jump\_ref} ($c=0.05$):} Traverses incoming or outgoing \texttt{REFERS\_TO} links.
+  \item \textbf{\texttt{expand\_graph} ($c=0.05$):} Traverses cross-paper \texttt{CITES} and 2-hop \texttt{EVALUATES\_ON} benchmark neighbors.
+  \item \textbf{\texttt{query\_table\_python} ($c=0.10$):} Runs agent-written Python/pandas code over a target table in an AST-guarded subprocess sandbox ($2\text{s}$ timeout, memory limit, I/O blocked), returning column schemas and sample rows on execution errors for self-recovery.
+  \item \textbf{\texttt{inspect\_figure\_vlm} ($c=1.00$):} Renders a target figure and queries a dedicated 7B VLM (\texttt{Qwen2.5-VL-7B-Instruct} \citep{bai2025qwen25vl}) with disk caching of successful calls.
+\end{enumerate}
+
+To prevent reward hacking via fabricated tool traces, the environment signs cumulative execution metadata (visited nodes $V_{\text{vis}}$, tool counts, and total cost) with a per-run HMAC-SHA256 key; unsigned or forged traces receive zero evidence and cost reward.
+
+\subsection{Four-Term Gated Cost-Asymmetric Reward}
+\label{subsec:reward}
+
+Upon termination, the policy outputs \texttt{<answer>} and \texttt{<citations>}, yielding prediction $\hat{y}$ and declared citations $C_{\text{decl}}$. Given gold evidence nodes $G$ and authenticated visited nodes $V_{\text{vis}}$, let $E_{\text{valid}} = C_{\text{decl}} \cap V_{\text{vis}}$ and define the unvisited citation ratio
+\begin{equation}
+  \rho_{\text{unvis}} = \frac{|C_{\text{decl}} \setminus V_{\text{vis}}|}{\max(|C_{\text{decl}}|, 1)}.
+\end{equation}
+The trajectory reward combines four terms:
+\begin{equation}
+  R(\tau) = R_{\text{fmt}} + w_{\text{ans}} R_{\text{ans}} + w_{\text{evid}} R_{\text{evid}} + w_{\text{cost}} R_{\text{cost}},
+  \label{eq:reward_total}
+\end{equation}
+with $(w_{\text{ans}}, w_{\text{evid}}, w_{\text{cost}}) = (1.0, 0.5, 0.4)$:
+\begin{itemize}
+  \item \textbf{Format ($R_{\text{fmt}}$):} $0$ if tags parse cleanly without malformed loops, else $-0.2$.
+  \item \textbf{Answer ($R_{\text{ans}} \in [0, 1]$):} Exact/normalized match for entities and node IDs, $1\%$ relative / $0.05$ absolute tolerance for numbers, or Token F1 for open-ended OOD answers.
+  \item \textbf{Grounded evidence ($R_{\text{evid}}$):}
+  \begin{equation}
+  \begin{aligned}
+    R_{\text{evid}} =\; &0.3\,\text{Rec}(V_{\text{vis}}, G) + 0.7\,\text{F1}(E_{\text{valid}}, G) \\
+    &- 0.2\,\rho_{\text{unvis}},
+  \end{aligned}
+  \end{equation}
+  explicitly penalizing unvisited citations.
+  \item \textbf{Gated cost bonus ($R_{\text{cost}}$):} Unlocked only when accuracy and verified recall clear strict gates ($\tau_{\text{ans}}=0.8, \tau_{\text{rec}}=0.5$):
+  \begin{equation}
+  \begin{aligned}
+    R_{\text{cost}} =\; &\mathbb{I}\!\left[R_{\text{ans}} \ge 0.8 \land \text{Rec}(E_{\text{valid}}, G) \ge 0.5\right] \\
+    &\cdot \exp\!\left(-\gamma \sum_{t=1}^{T} c(a_t)\right),
+  \end{aligned}
+    \label{eq:reward_cost}
+  \end{equation}
+  with default $\gamma = 0.5$ (and sensitivity variant $\gamma = 1.5$). Gating blocks zero-tool guessing, while exponential cost decay yields a $20\times$ stronger incentive to prune redundant VLM calls ($c=1.00$) than cheap graph hops ($c=0.05$).
+\end{itemize}
+
+\subsection{Two-Initialization SFT and Stabilized Multi-Turn GRPO}
+\label{subsec:training}
+
+\paragraph{Controlled SFT Warm-Starts.}
+To evaluate whether cost-asymmetric RL actively prunes expensive VLM calls rather than preserving an already-sparse SFT policy, we build two parallel 167-trajectory training sets over the $28$ training papers (admitting only trajectories passing real tool execution with $R_{\text{ans}} \ge 0.99$ and verified Evidence F1 $\ge 0.99$; $35\%$ omit paper IDs for open retrieval and $21.0\%$ are multi-hop \texttt{L2} tasks):
+\begin{itemize}
+  \item \textbf{\texttt{clean} init (\texttt{B5\_clean}):} $0$ non-figure VLM calls.
+  \item \textbf{\texttt{exploratory} init (\texttt{B5\_exploratory}):} Same questions and answers, but $38/108$ non-figure items include one cross-verification VLM call on a real figure from the same paper, enabling head-to-head RL pruning comparisons.
+\end{itemize}
+Both models fine-tune \texttt{Qwen2.5-7B-Instruct} for 1 epoch with LoRA \citep{hu2022lora} ($r=16, \alpha=32, \text{lr}=10^{-4}$, $100\%$ trajectory length retention).
+
+\paragraph{Stabilized Multi-Turn GRPO.}
+We train for 36 GRPO steps \citep{shao2024deepseekmath,sheng2024verl} with LoRA ($r=24, \alpha=48$), batch size $8$, group size $N=4$, and max $7$ turns. Because 1-epoch SFT retains $9.5\times$ higher entropy ($0.383$) than 2-epoch SFT ($0.040$), aggressive updates ($\text{lr}=5\times 10^{-5}, \beta_{\text{KL}}=0.0005$) caused KL collapse at step 6. Stabilizing at $\text{lr}=1.5\times 10^{-5}$ and $\beta_{\text{KL}}=0.01$ kept KL bounded ($0.005$--$0.044$) across all seven 36-step runs (details in Appendix~\ref{app:hyperparams}).
+
+\subsection{Two-Stage Verified Literature Survey Pipeline}
+\label{subsec:survey}
+
+For literature synthesis across all $9$ held-out papers, \textbf{Stage 1} runs the trained policy to extract tool-authenticated evidence cards while dropping unvisited citations. \textbf{Stage 2} compacts the cards (expanding LaTeX macros, stripping verbose raw tool logs, and preserving metric extrema) from $268.5\text{ KB}$ to $5.3\text{ KB}$ ($\approx 2{,}170$ prompt tokens), fitting comfortably inside a 16K context window. A deterministic lexical/numeric claim verifier then checks that every non-heading, non-empty claim cites an existing card, grounds its numbers and content tokens in a single source block, and rejects standalone citation-only lines.

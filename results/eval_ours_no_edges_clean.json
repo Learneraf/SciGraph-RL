@@ -1,0 +1,2371 @@
+{
+  "method": "ours_no_edges",
+  "model": "policy",
+  "datasets": {
+    "sciroute": {
+      "summary": {
+        "num_samples": 69,
+        "elapsed_sec": 72.32,
+        "accuracy": 0.6667,
+        "token_f1": 0.7051,
+        "evid_recall": 0.7101,
+        "evid_f1": 0.686,
+        "format_valid_rate": 0.9565,
+        "avg_steps": 2.5217,
+        "avg_graph_calls": 1.6957,
+        "avg_table_calls": 0.5072,
+        "avg_vlm_calls": 0.3188,
+        "avg_cost": 0.4543,
+        "avg_reward_ours": 1.1296,
+        "by_category": {
+          "L1_equation_lookup": {
+            "count": 11,
+            "accuracy": 0.9091,
+            "token_f1": 0.9697,
+            "evid_f1": 0.0,
+            "avg_vlm_calls": 0.0,
+            "avg_cost": 0.1
+          },
+          "L1_figure_grounding": {
+            "count": 24,
+            "accuracy": 0.75,
+            "token_f1": 0.8745,
+            "evid_f1": 0.625,
+            "avg_vlm_calls": 0.9167,
+            "avg_cost": 1.0229
+          },
+          "L1_table_argmax": {
+            "count": 14,
+            "accuracy": 0.2857,
+            "token_f1": 0.3929,
+            "evid_f1": 1.0,
+            "avg_vlm_calls": 0.0,
+            "avg_cost": 0.15
+          },
+          "L1_table_diff": {
+            "count": 14,
+            "accuracy": 0.9286,
+            "token_f1": 0.7143,
+            "evid_f1": 1.0,
+            "avg_vlm_calls": 0.0,
+            "avg_cost": 0.15
+          },
+          "L2_citation_hop": {
+            "count": 3,
+            "accuracy": 0.3333,
+            "token_f1": 0.5,
+            "evid_f1": 0.6667,
+            "avg_vlm_calls": 0.0,
+            "avg_cost": 0.25
+          },
+          "L2_cross_paper_table": {
+            "count": 3,
+            "accuracy": 0.0,
+            "token_f1": 0.0,
+            "evid_f1": 0.7778,
+            "avg_vlm_calls": 0.0,
+            "avg_cost": 0.25
+          }
+        }
+      },
+      "predictions": [
+        {
+          "sample_id": "test_fig_21",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2410.12096::fig:advan",
+          "gold_answer": "2410.12096::fig:advan",
+          "cited_nodes": [
+            "2410.12096::fig:advan"
+          ],
+          "visited_nodes": [
+            "2401.07324::p:19",
+            "2410.12096::fig:advan",
+            "2410.12096::p:13",
+            "2410.12096::p:14",
+            "2410.12096::p:15",
+            "2410.12096::p:16",
+            "2410.12096::p:53",
+            "2410.12096::p:58"
+          ],
+          "ranked_papers": [
+            "2410.12096",
+            "2401.07324"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_eq_42",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2504.20595::eq:1",
+          "gold_answer": "2504.20595::eq:objective",
+          "cited_nodes": [
+            "2504.20595::eq:1"
+          ],
+          "visited_nodes": [
+            "2502.18418::p:52",
+            "2502.18418::p:8",
+            "2504.20595::p:19",
+            "2504.20595::p:52",
+            "2504.20595::p:7",
+            "2504.20595::p:8",
+            "2504.20595::p:9"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2502.18418"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.6667,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "test_tab_max_55",
+          "category": "L1_table_argmax",
+          "pred_answer": "Full ProgRouter",
+          "gold_answer": "Full ProgRouter",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:all_models",
+            "2604.16915::tab:ablation",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:results_all"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2304.12244",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_eq_13",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.07314::eqn:target",
+          "gold_answer": "2402.07314::eqn:target",
+          "cited_nodes": [
+            "2402.07314::eqn:target"
+          ],
+          "visited_nodes": [
+            "2402.07314::p:11",
+            "2402.07314::p:12",
+            "2402.07314::p:13",
+            "2402.07314::p:34",
+            "2402.07314::p:68",
+            "2402.07314::p:72",
+            "2402.07314::p:77"
+          ],
+          "ranked_papers": [
+            "2402.07314"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.9
+        },
+        {
+          "sample_id": "test_fig_33",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2503.09516::fig:apx:loss-mask",
+          "gold_answer": "2503.09516::fig:apx:loss-mask",
+          "cited_nodes": [
+            "2503.09516::fig:apx:loss-mask"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:apx:loss-mask",
+            "2503.09516::p:14",
+            "2503.09516::p:16",
+            "2503.09516::p:38",
+            "2503.09516::p:39",
+            "2503.09516::p:40",
+            "2503.09516::p:59"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_max_0",
+          "category": "L1_table_argmax",
+          "pred_answer": "WizardLM-13b",
+          "gold_answer": "ChatGPT-3.5",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:all_models",
+            "2407.14477::table: triviaqa",
+            "2503.09516::tab:loss-mask",
+            "2504.20595::tab:reranker_comparison",
+            "2504.20595::tab:tie_breaking"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2407.14477",
+            "2503.09516",
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_eq_52",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2608.14575::eq:cost",
+          "gold_answer": "2608.14575::eq:cost",
+          "cited_nodes": [
+            "2608.14575::eq:cost"
+          ],
+          "visited_nodes": [
+            "2503.00223::p:88",
+            "2608.14575::p:17",
+            "2608.14575::p:22",
+            "2608.14575::p:23",
+            "2608.14575::p:24",
+            "2611.08228::p:132",
+            "2611.10193::p:81"
+          ],
+          "ranked_papers": [
+            "2608.14575",
+            "2503.00223",
+            "2611.08228",
+            "2611.10193"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.9
+        },
+        {
+          "sample_id": "test_eq_22",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2410.12096::eq:ELBO",
+          "gold_answer": "2410.12096::eq:ELBO",
+          "cited_nodes": [
+            "2410.12096::eq:ELBO"
+          ],
+          "visited_nodes": [
+            "2410.12096::p:14",
+            "2410.12096::p:146",
+            "2410.12096::p:28",
+            "2410.12096::p:29",
+            "2410.12096::p:30",
+            "2410.12096::p:34",
+            "2506.09033::p:1"
+          ],
+          "ranked_papers": [
+            "2410.12096",
+            "2506.09033"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.9
+        },
+        {
+          "sample_id": "test_fig_45",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2506.09033::fig:model_figure",
+          "gold_answer": "2506.09033::model_figure",
+          "cited_nodes": [
+            "2506.09033::fig:model_figure"
+          ],
+          "visited_nodes": [
+            "2506.09033::p:39",
+            "2506.09033::p:4",
+            "2506.09033::p:42",
+            "2506.09033::p:7",
+            "2506.09033::p:8",
+            "2506.09033::p:9",
+            "2506.09033::p:94"
+          ],
+          "ranked_papers": [
+            "2506.09033"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.8571,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "test_tab_diff_54",
+          "category": "L1_table_diff",
+          "pred_answer": "0.0247",
+          "gold_answer": "0.0247",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_predictor"
+          ],
+          "visited_nodes": [
+            "2402.07314::full",
+            "2509.09782::tab:reward-functions",
+            "2606.05868::tab:finance-application",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2402.07314",
+            "2509.09782",
+            "2606.05868"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_eq_15",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.07314::eq:log-likelihood",
+          "gold_answer": "2402.07314::eq:log-likelihood",
+          "cited_nodes": [
+            "2402.07314::eq:log-likelihood"
+          ],
+          "visited_nodes": [
+            "2402.07314::p:25",
+            "2402.07314::p:27",
+            "2402.07314::p:28",
+            "2402.07314::p:29",
+            "2402.07314::p:70",
+            "2402.07314::p:71",
+            "2409.02392::p:48"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2409.02392"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.9
+        },
+        {
+          "sample_id": "test_fig_49",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.14575::fig:router_overview",
+          "gold_answer": "2608.14575::fig:router_overview",
+          "cited_nodes": [
+            "2608.14575::fig:router_overview"
+          ],
+          "visited_nodes": [
+            "2401.07324::p:3",
+            "2506.09033::p:61",
+            "2605.28268::p:13",
+            "2608.14575::fig:router_overview",
+            "2608.14575::p:13",
+            "2608.14575::p:3",
+            "2608.14575::p:4",
+            "2608.14575::p:5"
+          ],
+          "ranked_papers": [
+            "2608.14575",
+            "2401.07324",
+            "2506.09033",
+            "2605.28268"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_34",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2503.09516::fig:apx:base-instruct",
+          "gold_answer": "2503.09516::fig:apx:base-instruct",
+          "cited_nodes": [
+            "2503.09516::fig:apx:base-instruct"
+          ],
+          "visited_nodes": [
+            "2005.07866::p:100",
+            "2502.18418::p:12",
+            "2503.09516::fig:apx:base-instruct",
+            "2503.09516::p:37",
+            "2503.09516::p:59",
+            "2503.09516::p:60",
+            "2503.09516::p:61",
+            "2602.06370::p:54"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "2005.07866",
+            "2502.18418",
+            "2602.06370"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_41",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2504.20595::fig:fig1",
+          "gold_answer": "2504.20595::fig:fig1",
+          "cited_nodes": [
+            "2504.20595::fig:fig1"
+          ],
+          "visited_nodes": [
+            "2502.18418::p:36",
+            "2504.20595::fig:fig1",
+            "2504.20595::p:26",
+            "2504.20595::p:27",
+            "2504.20595::p:28",
+            "2504.20595::p:3",
+            "2504.20595::p:37"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2502.18418"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_l2tab_63",
+          "category": "L2_cross_paper_table",
+          "pred_answer": "2.22",
+          "gold_answer": "2.05",
+          "cited_nodes": [
+            "2304.12244::tab:all_models",
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:all_models",
+            "2410.02223::tab:2",
+            "2502.18418::tab:beir",
+            "2502.18418::tab:bright",
+            "2504.20595::tab:decompose",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:reranker-additional",
+            "2506.09033::tab:exp_more_exp",
+            "2509.16679::tab:Performance",
+            "2509.16679::tab:benchmark_overview",
+            "2608.14575::tab:features"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2504.20595",
+            "2410.02223",
+            "2502.18418",
+            "2506.09033",
+            "2509.16679",
+            "2608.14575"
+          ],
+          "steps": 5,
+          "graph_calls": 3,
+          "table_calls": 2,
+          "vlm_calls": 0,
+          "total_cost": 0.35,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.3
+        },
+        {
+          "sample_id": "test_eq_14",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.07314::eqn:data_collect",
+          "gold_answer": "2402.07314::eqn:data_collect",
+          "cited_nodes": [
+            "2402.07314::eqn:data_collect"
+          ],
+          "visited_nodes": [
+            "2402.07314::p:21",
+            "2402.07314::p:22",
+            "2402.07314::p:23",
+            "2402.07314::p:30",
+            "2402.07314::p:50",
+            "2402.07314::p:8",
+            "2409.02392::p:4"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2409.02392"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.9
+        },
+        {
+          "sample_id": "test_fig_20",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2410.12096::fig:framework",
+          "gold_answer": "2410.12096::fig:framework",
+          "cited_nodes": [
+            "2410.12096::fig:framework"
+          ],
+          "visited_nodes": [
+            "2410.12096::fig:framework",
+            "2410.12096::p:13",
+            "2410.12096::p:138",
+            "2410.12096::p:14",
+            "2410.12096::p:143",
+            "2410.12096::p:15",
+            "2410.12096::p:26",
+            "2410.12096::p:27"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_50",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.14575::fig:1",
+          "gold_answer": "2608.14575::fig:motivation",
+          "cited_nodes": [
+            "2608.14575::fig:1"
+          ],
+          "visited_nodes": [
+            "2608.14575::p:38",
+            "2608.14575::p:39",
+            "2608.14575::p:4",
+            "2608.14575::p:44",
+            "2608.14575::p:45",
+            "2608.14575::p:5",
+            "2608.14575::p:6"
+          ],
+          "ranked_papers": [
+            "2608.14575"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.6667,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "test_tab_max_30",
+          "category": "L1_table_argmax",
+          "pred_answer": "topk=1",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_max_53",
+          "category": "L1_table_argmax",
+          "pred_answer": "Structured path only",
+          "gold_answer": "Structured path only",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_predictor"
+          ],
+          "visited_nodes": [
+            "2402.07314::full",
+            "2409.11136::tab:std_devs",
+            "2505.20977::tab:time",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2402.07314",
+            "2409.11136",
+            "2505.20977"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_eq_19",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2402.18571::eq:total-obj",
+          "gold_answer": "2402.18571::eq:total-obj",
+          "cited_nodes": [
+            "2402.18571::eq:total-obj"
+          ],
+          "visited_nodes": [
+            "2001.08941::p:21",
+            "2402.18571::p:18",
+            "2402.18571::p:19",
+            "2402.18571::p:20",
+            "2611.26643::p:52",
+            "2611.26643::p:87"
+          ],
+          "ranked_papers": [
+            "2402.18571",
+            "2001.08941",
+            "2611.26643"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.9
+        },
+        {
+          "sample_id": "test_fig_16",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2402.18571::fig:prompt-template",
+          "gold_answer": "2402.18571::fig:prompt-template",
+          "cited_nodes": [
+            "2402.18571::fig:prompt-template"
+          ],
+          "visited_nodes": [
+            "2402.07314::p:2",
+            "2402.18571::fig:prompt-template",
+            "2402.18571::p:22",
+            "2402.18571::p:29",
+            "2402.18571::p:4",
+            "2402.18571::p:5",
+            "2402.18571::p:6",
+            "2402.18571::p:7"
+          ],
+          "ranked_papers": [
+            "2402.18571",
+            "2402.07314"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_max_2",
+          "category": "L1_table_argmax",
+          "pred_answer": "ChatGPT-3.5",
+          "gold_answer": "ChatGPT-3.5",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2506.20670::tab:general-vqa",
+            "2604.16915::tab:cross_domain"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2506.20670",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_l2tab_65",
+          "category": "L2_cross_paper_table",
+          "pred_answer": "12.1",
+          "gold_answer": "11.1",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:all_models",
+            "2410.02223::tab:2",
+            "2502.18418::tab:beir",
+            "2504.20595::tab:decompose",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:reranker-additional",
+            "2509.16679::tab:Performance",
+            "2509.16679::tab:benchmark_overview"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2410.02223",
+            "2502.18418",
+            "2504.20595",
+            "2509.16679"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.2,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_fig_43",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2504.20595::fig:1",
+          "gold_answer": "2504.20595::fig:reasoning-query-example",
+          "cited_nodes": [
+            "2504.20595::fig:1"
+          ],
+          "visited_nodes": [
+            "2409.11136::p:10",
+            "2504.20595::p:10",
+            "2504.20595::p:11",
+            "2504.20595::p:72",
+            "2504.20595::p:73",
+            "2504.20595::p:74",
+            "2504.20595::p:76",
+            "2504.20595::p:9"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2409.11136"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.6667,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "test_tab_max_28",
+          "category": "L1_table_argmax",
+          "pred_answer": "topk=3",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_max_26",
+          "category": "L1_table_argmax",
+          "pred_answer": "topk=1",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2505.20977::tab:probing_diveristy"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "2505.20977"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_fig_62",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.25992::fig:2",
+          "gold_answer": "2608.25992::fig:pareto",
+          "cited_nodes": [
+            "2608.25992::fig:2"
+          ],
+          "visited_nodes": [
+            "2404.14618::p:3",
+            "2604.16915::p:59",
+            "2608.25992::p:3",
+            "2608.25992::p:40",
+            "2608.25992::p:41",
+            "2608.25992::p:42"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2404.14618",
+            "2604.16915"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.6667,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "test_tab_diff_5",
+          "category": "L1_table_diff",
+          "pred_answer": "34.0",
+          "gold_answer": "34",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2506.20670::tab:general-vqa",
+            "2604.16915::tab:cross_domain"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2506.20670",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_diff_58",
+          "category": "L1_table_diff",
+          "pred_answer": "3545.0",
+          "gold_answer": "3545",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2503.00223::tab:results_liter_evi",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:results_all",
+            "2609.30360::tab:violations_text2image"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2503.00223",
+            "2609.30360"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_l2cite_66",
+          "category": "L2_citation_hop",
+          "pred_answer": "Offline DPO",
+          "gold_answer": "Online-ELHF-IPO",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2401.07324::tab:res_toolbench_realtime",
+            "2402.07314::full",
+            "2402.07314::p:59",
+            "2402.07314::tab:ipo_search",
+            "2402.18571::p:11",
+            "2402.18571::p:12",
+            "2402.18571::p:41",
+            "2402.18571::p:6",
+            "2404.14618::tab:error_tolerance_cost_saving",
+            "2504.20595::tab:overlap"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2401.07324",
+            "2402.18571",
+            "2404.14618",
+            "2504.20595"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.25,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_l2tab_64",
+          "category": "L2_cross_paper_table",
+          "pred_answer": "2.17",
+          "gold_answer": "4.1",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:all_models",
+            "2410.02223::tab:2",
+            "2502.17282::tab:compared_results",
+            "2504.20595::tab:decompose",
+            "2504.20595::tab:main_nlp",
+            "2504.20595::tab:reranker-additional",
+            "2509.16679::tab:Performance",
+            "2509.16679::tab:benchmark_overview"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2410.02223",
+            "2502.17282",
+            "2504.20595",
+            "2509.16679"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.2,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_l2cite_68",
+          "category": "L2_citation_hop",
+          "pred_answer": "topk=1",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2505.20977::p:4",
+            "2505.20977::tab:probing_diveristy",
+            "2506.09033::p:7",
+            "2509.16679::p:51",
+            "2509.16679::p:52",
+            "2604.16915::p:1"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "2505.20977",
+            "2506.09033",
+            "2509.16679",
+            "2604.16915"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.25,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 0.383333
+        },
+        {
+          "sample_id": "test_tab_max_37",
+          "category": "L1_table_argmax",
+          "pred_answer": "ReasonIR",
+          "gold_answer": "Contriever",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:all_models",
+            "2410.02223::table:scale_experiment",
+            "2502.17282::tab:compared_results",
+            "2504.20595::tab:main_nlp",
+            "2509.16679::tab:rl_comparison"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2304.12244",
+            "2410.02223",
+            "2502.17282",
+            "2509.16679"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_fig_51",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.14575::fig:overview",
+          "gold_answer": "2608.14575::fig:overview",
+          "cited_nodes": [
+            "2608.14575::fig:overview"
+          ],
+          "visited_nodes": [
+            "2608.14575::fig:overview",
+            "2608.14575::p:14",
+            "2608.14575::p:5",
+            "2608.14575::p:7",
+            "2608.14575::p:8",
+            "2608.14575::p:9",
+            "2611.10193::p:4",
+            "2611.10193::p:9"
+          ],
+          "ranked_papers": [
+            "2608.14575",
+            "2611.10193"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_17",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2402.18571::fig:2",
+          "gold_answer": "2402.18571::fig:preference-conflict",
+          "cited_nodes": [
+            "2402.18571::fig:2"
+          ],
+          "visited_nodes": [
+            "2305.05176::p:24",
+            "2402.18571::p:5",
+            "2402.18571::p:6",
+            "2402.18571::p:7",
+            "2402.18571::p:8",
+            "2410.12096::p:33",
+            "2505.20977::p:28"
+          ],
+          "ranked_papers": [
+            "2402.18571",
+            "2305.05176",
+            "2410.12096",
+            "2505.20977"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.6667,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.1
+        },
+        {
+          "sample_id": "test_tab_diff_40",
+          "category": "L1_table_diff",
+          "pred_answer": "16.9",
+          "gold_answer": "16.9",
+          "cited_nodes": [
+            "2504.20595::tab:recall_bright"
+          ],
+          "visited_nodes": [
+            "2502.18418::tab:bright",
+            "2503.00223::tab:results_liter_evi",
+            "2503.00223::tab:task_metric_reward",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:recall_bright"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2502.18418",
+            "2503.00223"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_fig_44",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2504.20595::fig:flowchart",
+          "gold_answer": "2504.20595::fig:flowchart",
+          "cited_nodes": [
+            "2504.20595::fig:flowchart"
+          ],
+          "visited_nodes": [
+            "2404.14618::p:56",
+            "2504.20595::fig:flowchart",
+            "2504.20595::p:12",
+            "2504.20595::p:13",
+            "2504.20595::p:14",
+            "2505.20977::p:20",
+            "2505.20977::p:24",
+            "2606.05868::p:20"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2404.14618",
+            "2505.20977",
+            "2606.05868"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_8",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2304.12244::fig:overview",
+          "gold_answer": "2304.12244::fig:overview",
+          "cited_nodes": [
+            "2304.12244::fig:overview"
+          ],
+          "visited_nodes": [
+            "2304.12244::fig:overview",
+            "2304.12244::p:10",
+            "2304.12244::p:11",
+            "2304.12244::p:12",
+            "2304.12244::p:13",
+            "2304.12244::p:14",
+            "2304.12244::p:25",
+            "2304.12244::p:9"
+          ],
+          "ranked_papers": [
+            "2304.12244"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_60",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.25992::fig:framework",
+          "gold_answer": "2608.25992::fig:framework",
+          "cited_nodes": [
+            "2608.25992::fig:framework"
+          ],
+          "visited_nodes": [
+            "2503.00223::p:8",
+            "2608.25992::fig:framework",
+            "2608.25992::p:10",
+            "2608.25992::p:11",
+            "2608.25992::p:26",
+            "2608.25992::p:33",
+            "2608.25992::p:77",
+            "2608.25992::p:9"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2503.00223"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_max_57",
+          "category": "L1_table_argmax",
+          "pred_answer": "Full ProgRouter",
+          "gold_answer": "Naive task progress/cost",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:all_models",
+            "2604.16915::tab:ablation",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:results_all"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2304.12244",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_diff_10",
+          "category": "L1_table_diff",
+          "pred_answer": "0.659",
+          "gold_answer": "0.659",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2401.07324::tab:res_toolbench_realtime",
+            "2402.07314::full",
+            "2402.07314::tab:ipo_search",
+            "2402.18571::tab:comp",
+            "2504.20595::tab:overlap"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2401.07324",
+            "2402.18571",
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_eq_46",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2506.09033::formula:overall_reward",
+          "gold_answer": "2506.09033::formula:overall_reward",
+          "cited_nodes": [
+            "2506.09033::p:17"
+          ],
+          "visited_nodes": [
+            "2303.00957::p:41",
+            "2503.09516::p:17",
+            "2506.09033::p:16",
+            "2506.09033::p:17",
+            "2506.09033::p:18",
+            "2506.09033::p:54"
+          ],
+          "ranked_papers": [
+            "2506.09033",
+            "2303.00957",
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 1.0
+        },
+        {
+          "sample_id": "test_tab_max_9",
+          "category": "L1_table_argmax",
+          "pred_answer": "IPO",
+          "gold_answer": "Online-ELHF-IPO",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2401.07324::tab:res_toolbench_realtime",
+            "2402.07314::full",
+            "2402.07314::tab:ipo_search",
+            "2402.18571::tab:comp",
+            "2504.20595::tab:overlap"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2401.07324",
+            "2402.18571",
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_fig_24",
+          "category": "L1_figure_grounding",
+          "pred_answer": "<tool_call>\n{\"name\": \"search_nodes\", \"arguments\": {\"query\": \"demonstrated Appendix LLM \\mname enhances performance effectively cleaning\", \"top_k\": 5, \"node_types\": [\"PARAGRAPH\"]}}\n</tool_call>",
+          "gold_answer": "2410.12096::fig:rawclean_study",
+          "cited_nodes": [],
+          "visited_nodes": [],
+          "ranked_papers": [],
+          "steps": 0,
+          "graph_calls": 0,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.0,
+          "format_valid": false,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": -0.2
+        },
+        {
+          "sample_id": "test_fig_7",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2304.12244::fig:intro_case",
+          "gold_answer": "2304.12244::fig:intro_case",
+          "cited_nodes": [
+            "2304.12244::fig:intro_case"
+          ],
+          "visited_nodes": [
+            "2303.00957::p:28",
+            "2303.00957::p:51",
+            "2304.12244::fig:intro_case",
+            "2304.12244::p:4",
+            "2304.12244::p:5",
+            "2304.12244::p:6",
+            "2608.14575::p:36",
+            "2608.14575::p:44"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2303.00957",
+            "2608.14575"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_6",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2304.12244::fig:difficulty_std",
+          "gold_answer": "2304.12244::fig:difficulty",
+          "cited_nodes": [
+            "2304.12244::p:4"
+          ],
+          "visited_nodes": [
+            "2304.12244::p:13",
+            "2304.12244::p:3",
+            "2304.12244::p:4",
+            "2304.12244::p:5",
+            "2304.12244::p:73",
+            "2304.12244::p:74",
+            "2304.12244::p:9"
+          ],
+          "ranked_papers": [
+            "2304.12244"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.8571,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 1.0
+        },
+        {
+          "sample_id": "test_tab_diff_3",
+          "category": "L1_table_diff",
+          "pred_answer": "23.37",
+          "gold_answer": "23.37",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2506.20670::tab:general-vqa",
+            "2604.16915::tab:cross_domain"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2506.20670",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_max_11",
+          "category": "L1_table_argmax",
+          "pred_answer": "SFT",
+          "gold_answer": "Online-ELHF-IPO",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2401.07324::tab:res_toolbench_realtime",
+            "2402.07314::full",
+            "2402.07314::tab:ipo_search",
+            "2402.18571::tab:comp",
+            "2504.20595::tab:overlap"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2401.07324",
+            "2402.18571",
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_eq_25",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2410.12096::eq:ELBO_LM",
+          "gold_answer": "2410.12096::eq:ELBO_LM",
+          "cited_nodes": [
+            "2410.12096::eq:ELBO_LM"
+          ],
+          "visited_nodes": [
+            "2410.12096::p:14",
+            "2410.12096::p:145",
+            "2410.12096::p:146",
+            "2410.12096::p:147",
+            "2410.12096::p:29",
+            "2410.12096::p:34",
+            "2410.12096::p:44"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.9
+        },
+        {
+          "sample_id": "test_tab_diff_56",
+          "category": "L1_table_diff",
+          "pred_answer": "4.0",
+          "gold_answer": "75.3",
+          "cited_nodes": [
+            "2608.25992::tab:ablation_routing"
+          ],
+          "visited_nodes": [
+            "2401.07324::tab:res_toolbench_realtime",
+            "2604.16915::tab:ablation",
+            "2608.25992::tab:ablation_predictor",
+            "2608.25992::tab:ablation_routing",
+            "2608.25992::tab:results_all"
+          ],
+          "ranked_papers": [
+            "2608.25992",
+            "2401.07324",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_fig_48",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2506.09033::fig:cost_pareto",
+          "gold_answer": "2506.09033::fig:cost_pareto",
+          "cited_nodes": [
+            "2506.09033::fig:cost_pareto"
+          ],
+          "visited_nodes": [
+            "2505.20977::p:76",
+            "2506.09033::p:57",
+            "2506.09033::p:58",
+            "2506.09033::p:59",
+            "2602.06370::p:88",
+            "2609.30360::p:138"
+          ],
+          "ranked_papers": [
+            "2506.09033",
+            "2505.20977",
+            "2602.06370",
+            "2609.30360"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.9
+        },
+        {
+          "sample_id": "test_tab_max_35",
+          "category": "L1_table_argmax",
+          "pred_answer": "Contriever",
+          "gold_answer": "GRIT-7B",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:all_models",
+            "2502.17282::tab:compared_results",
+            "2504.20595::tab:main_nlp",
+            "2506.20670::tab:training-prompt",
+            "2509.16679::tab:Performance"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2304.12244",
+            "2502.17282",
+            "2506.20670",
+            "2509.16679"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_tab_max_39",
+          "category": "L1_table_argmax",
+          "pred_answer": "BM25",
+          "gold_answer": "+ Hybrid (BM25)",
+          "cited_nodes": [
+            "2504.20595::tab:recall_bright"
+          ],
+          "visited_nodes": [
+            "2502.18418::tab:bright",
+            "2503.00223::tab:results_liter_evi",
+            "2503.00223::tab:task_metric_reward",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:recall_bright"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2502.18418",
+            "2503.00223"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.5,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        },
+        {
+          "sample_id": "test_eq_23",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2410.12096::eq:Sim()",
+          "gold_answer": "2410.12096::eq:Sim()",
+          "cited_nodes": [
+            "2410.12096::p:39"
+          ],
+          "visited_nodes": [
+            "2410.12096::p:14",
+            "2410.12096::p:31",
+            "2410.12096::p:38",
+            "2410.12096::p:39",
+            "2410.12096::p:40",
+            "2410.12096::p:54",
+            "2410.12096::p:56"
+          ],
+          "ranked_papers": [
+            "2410.12096"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 1.0
+        },
+        {
+          "sample_id": "test_l2cite_67",
+          "category": "L2_citation_hop",
+          "pred_answer": "topk=3",
+          "gold_answer": "topk=3",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2502.18418::p:28",
+            "2502.18418::p:42",
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2504.20595::p:12",
+            "2504.20595::p:32",
+            "2504.20595::p:35",
+            "2505.20977::tab:probing_diveristy"
+          ],
+          "ranked_papers": [
+            "2503.09516",
+            "2502.18418",
+            "2504.20595",
+            "2505.20977"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.25,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 0.666667,
+          "reward_ours": 1.736332
+        },
+        {
+          "sample_id": "test_tab_diff_27",
+          "category": "L1_table_diff",
+          "pred_answer": "0.054",
+          "gold_answer": "0.054",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_fig_32",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2503.09516::fig:joint-study(a)",
+          "gold_answer": "2503.09516::fig:joint-study",
+          "cited_nodes": [
+            "2503.09516::fig:joint-study"
+          ],
+          "visited_nodes": [
+            "2503.09516::fig:joint-study",
+            "2503.09516::p:33",
+            "2503.09516::p:34",
+            "2503.09516::p:35",
+            "2503.09516::p:36",
+            "2503.09516::p:60",
+            "2503.09516::p:61",
+            "2503.09516::p:69"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.8571,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_diff_1",
+          "category": "L1_table_diff",
+          "pred_answer": "32.71",
+          "gold_answer": "32.71",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:all_models",
+            "2407.14477::table: triviaqa",
+            "2503.09516::tab:loss-mask",
+            "2504.20595::tab:reranker_comparison",
+            "2504.20595::tab:tie_breaking"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2407.14477",
+            "2503.09516",
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_eq_61",
+          "category": "L1_equation_lookup",
+          "pred_answer": "2608.25992::eq:score",
+          "gold_answer": "2608.25992::eq:score",
+          "cited_nodes": [
+            "2608.25992::eq:score"
+          ],
+          "visited_nodes": [
+            "2608.25992::p:20",
+            "2608.25992::p:21",
+            "2608.25992::p:25",
+            "2608.25992::p:32",
+            "2608.25992::p:33",
+            "2608.25992::p:34",
+            "2608.25992::p:68"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 2,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 0,
+          "total_cost": 0.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.9
+        },
+        {
+          "sample_id": "test_tab_diff_31",
+          "category": "L1_table_diff",
+          "pred_answer": "0.035",
+          "gold_answer": "0.035",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_diff_38",
+          "category": "L1_table_diff",
+          "pred_answer": "5.1",
+          "gold_answer": "5.1",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2410.02223::table:scale_experiment",
+            "2502.17282::tab:compared_results",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2509.16679::tab:rl_comparison"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2410.02223",
+            "2502.17282",
+            "2509.16679"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_diff_29",
+          "category": "L1_table_diff",
+          "pred_answer": "0.024",
+          "gold_answer": "0.024",
+          "cited_nodes": [
+            "2503.09516::tab:apx:topk"
+          ],
+          "visited_nodes": [
+            "2503.09516::tab:apx:grpo-size",
+            "2503.09516::tab:apx:loss-mask",
+            "2503.09516::tab:apx:topk",
+            "2503.09516::tab:loss-mask",
+            "2503.09516::tab:ppo-grpo"
+          ],
+          "ranked_papers": [
+            "2503.09516"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_diff_12",
+          "category": "L1_table_diff",
+          "pred_answer": "13.04",
+          "gold_answer": "13.04",
+          "cited_nodes": [
+            "2402.07314::full"
+          ],
+          "visited_nodes": [
+            "2401.07324::tab:res_toolbench_realtime",
+            "2402.07314::full",
+            "2402.07314::tab:ipo_search",
+            "2402.18571::tab:comp",
+            "2504.20595::tab:overlap"
+          ],
+          "ranked_papers": [
+            "2402.07314",
+            "2401.07324",
+            "2402.18571",
+            "2504.20595"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_fig_47",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2506.09033::fig:dis_api_call",
+          "gold_answer": "2506.09033::fig:dis",
+          "cited_nodes": [
+            "2506.09033::p:41"
+          ],
+          "visited_nodes": [
+            "2506.09033::p:40",
+            "2506.09033::p:41",
+            "2506.09033::p:42",
+            "2506.09033::p:66",
+            "2506.20670::p:30",
+            "2602.06370::p:72",
+            "2608.25992::p:13"
+          ],
+          "ranked_papers": [
+            "2506.09033",
+            "2506.20670",
+            "2602.06370",
+            "2608.25992"
+          ],
+          "steps": 4,
+          "graph_calls": 3,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.15,
+          "format_valid": false,
+          "acc": 1.0,
+          "token_f1": 0.75,
+          "evid_recall": 0.0,
+          "evid_f1": 0.0,
+          "reward_ours": 0.8
+        },
+        {
+          "sample_id": "test_fig_59",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2608.25992::fig:system-model",
+          "gold_answer": "2608.25992::fig:system-model",
+          "cited_nodes": [
+            "2608.25992::fig:system-model"
+          ],
+          "visited_nodes": [
+            "2608.25992::fig:system-model",
+            "2608.25992::p:10",
+            "2608.25992::p:11",
+            "2608.25992::p:13",
+            "2608.25992::p:28",
+            "2608.25992::p:4",
+            "2608.25992::p:5",
+            "2608.25992::p:6"
+          ],
+          "ranked_papers": [
+            "2608.25992"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_fig_18",
+          "category": "L1_figure_grounding",
+          "pred_answer": "2402.18571::fig:DPA_procedure",
+          "gold_answer": "2402.18571::fig:DPA_procedure",
+          "cited_nodes": [
+            "2402.18571::fig:DPA_procedure"
+          ],
+          "visited_nodes": [
+            "1411.4413::p:57",
+            "2304.12244::p:45",
+            "2402.18571::fig:DPA_procedure",
+            "2402.18571::p:18",
+            "2402.18571::p:19",
+            "2402.18571::p:20",
+            "2505.20977::p:51",
+            "2506.20670::p:6"
+          ],
+          "ranked_papers": [
+            "2402.18571",
+            "1411.4413",
+            "2304.12244",
+            "2505.20977",
+            "2506.20670"
+          ],
+          "steps": 3,
+          "graph_calls": 2,
+          "table_calls": 0,
+          "vlm_calls": 1,
+          "total_cost": 1.1,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 1.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.73078
+        },
+        {
+          "sample_id": "test_tab_diff_36",
+          "category": "L1_table_diff",
+          "pred_answer": "3.0",
+          "gold_answer": "3",
+          "cited_nodes": [
+            "2504.20595::tab:main_nlp"
+          ],
+          "visited_nodes": [
+            "2410.02223::table:scale_experiment",
+            "2502.17282::tab:compared_results",
+            "2504.20595::tab:main_bright",
+            "2504.20595::tab:main_nlp",
+            "2509.16679::tab:rl_comparison"
+          ],
+          "ranked_papers": [
+            "2504.20595",
+            "2410.02223",
+            "2502.17282",
+            "2509.16679"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 1.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 1.871097
+        },
+        {
+          "sample_id": "test_tab_max_4",
+          "category": "L1_table_argmax",
+          "pred_answer": "WizardLM-13b",
+          "gold_answer": "ChatGPT-3.5",
+          "cited_nodes": [
+            "2304.12244::tab:all_models"
+          ],
+          "visited_nodes": [
+            "2304.12244::tab:ablatio",
+            "2304.12244::tab:ablatio_ckpt",
+            "2304.12244::tab:all_models",
+            "2506.20670::tab:general-vqa",
+            "2604.16915::tab:cross_domain"
+          ],
+          "ranked_papers": [
+            "2304.12244",
+            "2506.20670",
+            "2604.16915"
+          ],
+          "steps": 2,
+          "graph_calls": 1,
+          "table_calls": 1,
+          "vlm_calls": 0,
+          "total_cost": 0.15,
+          "format_valid": true,
+          "acc": 0.0,
+          "token_f1": 0.0,
+          "evid_recall": 1.0,
+          "evid_f1": 1.0,
+          "reward_ours": 0.5
+        }
+      ]
+    }
+  }
+}

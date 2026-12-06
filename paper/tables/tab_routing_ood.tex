@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\caption{Diagnostic routing and out-of-domain (OOD) results: \textbf{Dual-Visual v2} ($N=19$, table-solvable), \textbf{Vision-Mandatory v2} ($N=17$, pixel-verified), \textbf{M3SciQA} ($N=50$, split into 20 exact / 30 open items; chronological \texttt{ref\_MRR}), and leak-free \textbf{PaperScope v2} ($N=40$, corpus titles + unsupervised title-term hubs only).}
+\label{tab:routing_ood}
+\vskip 0.06in
+\begin{center}
+\begin{small}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Method & Dual v2 Acc & Dual VLM\% & Vision v2 Acc & Vision VLM\% & M3 EM & M3 Open F1 & M3 \texttt{ref\_MRR} & PaperScope v2 Rec / MRR \\
+\midrule
+\texttt{B1} & 10.5\% & 0\% & 23.5\% & 0\% & 10.0\% & 0.422 & 0.730 & 0.025 / 0.055 \\
+\texttt{B1\_fulltext} & 94.7\% & 0\% & 23.5\% & 0\% & 5.0\% & 0.461 & 0.720 & 0.036 / 0.059 \\
+\texttt{B3} (Zero-Shot) & 15.8\% & 37\% & 82.3\% & 100\% & 0.0\% & 0.298 & 0.523 & 0.139 / 0.178 \\
+\midrule
+\texttt{B5\_clean} & 26.3\% & 58\% & 58.8\% & 100\% & 10.0\% & 0.349 & 0.544 & 0.010 / 0.019 \\
+\texttt{B4\_matched} (clean) & 36.8\% & 0\% & 52.9\% & 100\% & 10.0\% & 0.290 & 0.567 & 0.011 / 0.033 \\
+\texttt{Ours} (clean) & 26.3\% & 16\% & 52.9\% & 100\% & 15.0\% & 0.287 & 0.567 & 0.020 / 0.053 \\
+\texttt{B5\_expl.} & 52.6\% & 89\% & 64.7\% & 100\% & 10.0\% & 0.299 & 0.510 & 0.005 / 0.008 \\
+\texttt{B4\_matched} (expl.\ s42) & 36.8\% & 0\% & 52.9\% & 100\% & 10.0\% & 0.241 & 0.620 & 0.015 / 0.008 \\
+\texttt{Ours} (expl.\ s42) & 36.8\% & 0\% & 35.3\% & 100\% & 10.0\% & 0.212 & 0.517 & 0.030 / 0.058 \\
+\texttt{Ours} (expl.\ s101) & 36.8\% & 0\% & 52.9\% & 100\% & 10.0\% & 0.230 & 0.597 & 0.015 / 0.008 \\
+\texttt{Ours} ($\gamma=1.5$, expl.) & 36.8\% & 0\% & 52.9\% & 100\% & 10.0\% & 0.218 & 0.547 & 0.020 / 0.028 \\
+\bottomrule
+\end{tabular}%
+}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table*}

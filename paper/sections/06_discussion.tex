@@ -1,0 +1,18 @@
+\section{Limitations, Future Work, and Conclusion}
+\label{sec:discussion}
+
+\subsection{Limitations and Concrete Next Steps}
+\label{subsec:limitations}
+
+Our audited v2 evaluation highlights four actionable limitations that define our roadmap for the next training cycle:
+\begin{enumerate}
+  \item \textbf{Training-distribution gaps on composite tables and VQA:} Current SFT/GRPO data covers single-condition table lookups and figure-ID grounding, causing accuracy drops on composite \texttt{Query Type} filtering (\textbf{Dual-Visual v2}) and pixel-level reasoning (\textbf{Vision-Mandatory v2}). Augmenting the 28-paper training split with macro-expanded composite-condition Python trajectories and genuine pixel-based VQA demonstrations is the highest-leverage next step.
+  \item \textbf{Initialization dependence and $\gamma$ granularity:} While cost-asymmetric GRPO stably outperforms uniform-cost \texttt{B4\_matched} across two seeds under \texttt{exploratory} initialization, it incurs higher latency than \texttt{B4\_matched} under \texttt{clean} initialization, and only two $\gamma$ values ($0.5, 1.5$) were tested. Broader $\gamma$ sweeps and $3+$ seeds across both initializations are needed to characterize the full Pareto frontier.
+  \item \textbf{Zero-shot OOD transfer on title-only corpora:} Fine-tuning exclusively on rich 28-paper LaTeX graphs degrades zero-shot retrieval on sparse title-only OpenReview graphs (\textbf{PaperScope v2}). Mixing schema-diverse open-retrieval trajectories during SFT/GRPO should mitigate structural overfitting.
+  \item \textbf{Stage-2 survey writing reliability:} Although evidence compaction solved the 16K context bottleneck and deterministic verification reliably caught ungrounded citations and miscomputed arithmetic, zero-shot 7B prose synthesis failed strict claim verification. Coupling our verifier with iterative rejection sampling or a stronger Stage-2 writer is required for reliable end-to-end survey generation.
+\end{enumerate}
+
+\subsection{Conclusion}
+\label{sec:conclusion}
+
+We introduced \textbf{SciGraph-RL}, an open-weights cost-asymmetric multi-turn graph RL agent for multimodal scientific QA and literature review, together with an audited \textbf{v2} evaluation suite addressing label, leakage, ranking, and routing-control pitfalls. Across $11$ configurations, $5$ benchmarks, and two independent training seeds with measured wall-clock latency and token accounting, our experiments establish three robust signals: (i) multi-turn GRPO substantially reduces real inference latency ($24.2\%$--$35.1\%$) and token consumption ($24.8\%$--$31.1\%$) over SFT while raising format compliance; (ii) under exploratory initialization, cost-asymmetric GRPO stably reduces VLM calls ($-55.9\%$), proxy cost ($-36.5\%$), real latency ($-11.1\%$), and tokens ($-6.6\%$) relative to a strictly matched uniform-cost RL baseline without collapsing on pixel-mandatory visual tasks ($100\%$ VLM call rate); and (iii) explicit scientific graph edges remain vital for accurate evidence localization ($+7.25$ accuracy points, $+0.217$ Evidence F1). By reporting both verified gains and audited failure modes candidly, this work establishes a clean, reproducible empirical foundation for cost-aware multimodal scientific agents.

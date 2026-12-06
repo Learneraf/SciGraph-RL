@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import os
+from unittest.mock import patch
 import tempfile
 import unittest
 from pathlib import Path
@@ -200,7 +202,8 @@ class TestEnvAndTools(unittest.TestCase):
                 TrajectoryStore.release("req_multiturn_001")
                 return score_from_text, score_from_trace
 
-            sc_text, sc_trace = asyncio.run(_run_tool_agent_loop_sim())
+            with patch.dict(os.environ, {"SCIGRAPH_TRACE_HMAC_KEY": "unit-test-only-key"}):
+                sc_text, sc_trace = asyncio.run(_run_tool_agent_loop_sim())
             self.assertEqual(sc_text["acc"], 1.0)
             self.assertGreater(sc_text["score"], 1.5)
             self.assertAlmostEqual(sc_text["score"], sc_trace["score"], places=5)

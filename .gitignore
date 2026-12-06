@@ -8,6 +8,24 @@ outputs/
 # Heavy RL rollout traces and raw logs
 results/logs/
 results/rollouts_*/
+results/v2/logs/
+results/v2/rollouts_*/
+results/v2/validation_*/
+results/v2/runtime_cache/
+results/v2/server_*.log
+results/v2/http_*.jsonl
+results/v2/*.log
+results/v2/vllm_help.txt
+
+# LaTeX intermediate build artifacts and downloaded style kit archive
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/icml_kit/
 
 # Python & IDE artifacts
 __pycache__/

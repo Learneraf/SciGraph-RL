@@ -1,0 +1,27 @@
+{
+  "paperscope_corpus_only_rebuild_equal": true,
+  "paperscope_corpus_papers": 500,
+  "paperscope_questions_equal_frozen": true,
+  "datasets": {
+    "sciroute_test_v2.jsonl": {
+      "sha256": "c2f7555e591372694b75f4f209e7a185894b240f840386c3a02864d67466401e",
+      "samples": 69
+    },
+    "sciroute_test_dual_visual_v2.jsonl": {
+      "sha256": "8798ad8ad4e797da8658497433e78e1af29e6374311613abaccb9cd2861ef336",
+      "samples": 19
+    },
+    "sciroute_test_vision_mandatory_v2.jsonl": {
+      "sha256": "0abed3883a909515b45c870131b777d415eacdb449a1ba6d280ffaa4f094b436",
+      "samples": 17
+    },
+    "ood_m3sciqa_test.jsonl": {
+      "sha256": "f3f0c1edd5af3fbfdff8da0acb02d6e23f60b0d5a390f8accb2fcca2a3399b69",
+      "samples": 50
+    },
+    "ood_paperscope_test_v2.jsonl": {
+      "sha256": "e9fec8fe6421958bb7d126a9ca4bb783c660e10ef8eeddce4aad750ad8ccca60",
+      "samples": 40
+    }
+  }
+}

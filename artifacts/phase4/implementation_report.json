@@ -1,0 +1,244 @@
+{
+  "status": "implemented_and_verified",
+  "modified_files_this_task": [
+    "scripts/build_sciroute_qa.py",
+    "scripts/build_ood_eval_graphs.py",
+    "scripts/eval_benchmarks.py",
+    "scripts/run_grpo_train.sh",
+    "scripts/run_survey_demo.py",
+    "src/scigraph_rl/baselines/b1_text_rag.py",
+    "src/scigraph_rl/baselines/llm_client.py",
+    "src/scigraph_rl/env/graph_env.py",
+    "src/scigraph_rl/env/vlm_client.py",
+    "src/scigraph_rl/graph/retriever.py",
+    "src/scigraph_rl/survey/synthesizer.py"
+  ],
+  "created_files_this_task": [
+    "scripts/build_sciroute_v2.py",
+    "src/scigraph_rl/graph/latex_macros.py",
+    "tests/test_phase4.py",
+    "data/processed/sciroute_test_v2.jsonl",
+    "data/processed/sciroute_test_dual_visual_v2.jsonl",
+    "data/processed/sciroute_test_vision_mandatory_v2.jsonl",
+    "data/processed/ood_paperscope_test_v2.jsonl",
+    "data/processed/sciroute_v2_errata.json",
+    "data/processed/ood_paperscope_graph_v2.json",
+    "data/processed/sciroute_v2_figures/ (5 PNGs and source/render hash manifest)",
+    "artifacts/phase4/ (validation logs, dry-run survey, manifests, this report)"
+  ],
+  "preexisting_changes": "Preserved; git diff includes earlier Phase 3 edits and unrelated result files.",
+  "dataset_statistics": {
+    "sciroute_test_v2.jsonl": {
+      "items": 69,
+      "categories": {
+        "L1_figure_grounding": 24,
+        "L1_equation_lookup": 11,
+        "L1_table_argmax": 14,
+        "L1_table_diff": 14,
+        "L2_cross_paper_table": 3,
+        "L2_citation_hop": 3
+      },
+      "papers": [
+        "2304.12244",
+        "2402.07314",
+        "2402.18571",
+        "2410.12096",
+        "2503.09516",
+        "2504.20595",
+        "2506.09033",
+        "2608.14575",
+        "2608.25992"
+      ],
+      "sha256": "48b14261dd26ca792b338b10b9ee1554409bc459c6d17332867814a7e07e046b"
+    },
+    "sciroute_test_dual_visual_v2.jsonl": {
+      "items": 19,
+      "categories": {
+        "L1_dual_modal": 19
+      },
+      "papers": [
+        "2504.20595"
+      ],
+      "sha256": "8798ad8ad4e797da8658497433e78e1af29e6374311613abaccb9cd2861ef336"
+    },
+    "sciroute_test_vision_mandatory_v2.jsonl": {
+      "items": 17,
+      "categories": {
+        "vision_mandatory_encoding": 17
+      },
+      "papers": [
+        "2402.18571",
+        "2503.09516",
+        "2504.20595"
+      ],
+      "sha256": "0abed3883a909515b45c870131b777d415eacdb449a1ba6d280ffaa4f094b436"
+    },
+    "ood_paperscope_test_v2.jsonl": {
+      "items": 40,
+      "categories": {
+        "Figure-table-chart comparison": 10,
+        "Figure-table-chart reasoning": 10,
+        "Algorithm reasoning": 10,
+        "Formula reasoning": 10
+      },
+      "papers": [
+        "0bMmZ3fkCk",
+        "3mnWvUZIXt",
+        "4ZH48aGD60",
+        "7cNLsEAcmL",
+        "7ey2ugXs36",
+        "9uMJeCUeKk",
+        "BEiqNQZIky",
+        "FNzpVTpNbN",
+        "G80YGyxzv7",
+        "HSKaGOi7Ar",
+        "IOVzGtXiNr",
+        "It1AkQ6xEJ",
+        "PvkO6rIixC",
+        "QmYNBVukex",
+        "RMgqvQGTwH",
+        "THJEa8adBn",
+        "ez7w0Ss4g9",
+        "ezna4V4zHs",
+        "fAlcxvrOEX",
+        "gVTkMsaaGI",
+        "lXuByUeHhd",
+        "m11TbsaQQI",
+        "mmmd2vp0n0",
+        "mw1PWNSWZP",
+        "nN8TnHB5nw",
+        "o62ZzfCEwZ",
+        "oZyAqjAjJW",
+        "pPh9p8anUi",
+        "qdM260dXsa",
+        "qe49ybvvPs",
+        "qib0e91UcC",
+        "rDiMgZulwi",
+        "s1K5Z5QPog",
+        "uDD44NROOt",
+        "uRewSnLJAa",
+        "uznKlCpWjV",
+        "x7d1qXEn1e",
+        "xjTrTlBbrc",
+        "yW3tlSwusb"
+      ],
+      "sha256": "e9fec8fe6421958bb7d126a9ca4bb783c660e10ef8eeddce4aad750ad8ccca60"
+    }
+  },
+  "paperscope_graph": {
+    "graph_stats": {
+      "num_papers": 500,
+      "num_nodes": 1073,
+      "num_edges": 2795,
+      "node_types": {
+        "BENCHMARK": 573,
+        "PAPER": 500
+      },
+      "edge_types": {
+        "EVALUATES_ON": 2795
+      }
+    },
+    "test_count": 40,
+    "graph_source": "/home/metax/agent/data/benchmarks/paperscope/corpus_1.jsonl",
+    "index_scope": "corpus titles and unsupervised title-term hubs only"
+  },
+  "errata": {
+    "records": 56,
+    "changes_by_dataset": {
+      "sciroute_test": 34,
+      "dual_visual": 22
+    },
+    "changes_by_type": {
+      "changed": 53,
+      "removed": 3
+    },
+    "sciroute_gold_corrections": [
+      {
+        "sample_id": "test_l2tab_63",
+        "old_answer": "2.05",
+        "new_answer": "5.6"
+      },
+      {
+        "sample_id": "test_l2tab_64",
+        "old_answer": "4.1",
+        "new_answer": "4.7"
+      },
+      {
+        "sample_id": "test_l2tab_65",
+        "old_answer": "11.1",
+        "new_answer": "2.8"
+      },
+      {
+        "sample_id": "test_tab_diff_36",
+        "old_answer": "3",
+        "new_answer": "3.6"
+      },
+      {
+        "sample_id": "test_tab_diff_40",
+        "old_answer": "16.9",
+        "new_answer": "10.8"
+      },
+      {
+        "sample_id": "test_tab_max_35",
+        "old_answer": "GRIT-7B",
+        "new_answer": "ReasonIR"
+      },
+      {
+        "sample_id": "test_tab_max_37",
+        "old_answer": "Contriever",
+        "new_answer": "ReasonIR"
+      }
+    ],
+    "dual_v1_count": 22,
+    "dual_v2_count": 19,
+    "reason_for_dual_replacement": "Contriever is not plotted; GPQA GRIT=34.3 and ReasonIR=38.3 in fig1b disagree with tab:main_nlp. Only matching numeric facts and common winner identities are accepted."
+  },
+  "verification": {
+    "command": "PYTHONPATH=/home/metax/agent/src python3 -m unittest discover -s /home/metax/agent/tests -v",
+    "result": "OK",
+    "test_count": 53,
+    "seconds": 55.542,
+    "existing_test_count": 35,
+    "phase4_test_count": 18,
+    "frozen_files_verified": 8,
+    "scoped_git_diff_check": "passed",
+    "full_git_diff_check": "Existing unrelated results/demo_survey.md has an EOF blank-line warning; left untouched."
+  },
+  "builders_executed": [
+    "PYTHONPATH=/home/metax/agent/src python3 scripts/build_sciroute_v2.py",
+    "PYTHONPATH=/home/metax/agent/src python3 scripts/build_ood_eval_graphs.py --data-dir /home/metax/agent/data --paperscope-v2"
+  ],
+  "stage2_budget": {
+    "original_payload_bytes": 268532,
+    "compact_payload_bytes": 5285,
+    "prompt_token_upper_bound": 5925,
+    "bound_method": "UTF-8 byte count + chat framing; conservative byte-level tokenizer bound",
+    "papers": 9,
+    "cards": 13,
+    "max_completion_tokens": 4096,
+    "live_inference_executed": false
+  },
+  "verl_config_validation": {
+    "installed_version": "0.8.0.dev",
+    "data.seed": 42,
+    "actor_rollout_ref.actor.data_loader_seed": 42,
+    "trainer.val_before_train": true,
+    "trainer.test_freq": 12,
+    "validation": "Hydra composed successfully; no training/model/GPU operation executed"
+  },
+  "blockers": [],
+  "unverified_or_limited": [
+    "Live model evaluation, GPU training and Stage-2 inference on :24530 were not run, honoring the GPU 0/4 constraint. CPU tools, local figures and mocked HTTP verified implementation.",
+    "Vision controls test color/marker encodings; they do not measure scientific reasoning. Non-leakage uses a conservative lexical screen plus manual render inspection, not a general semantic proof.",
+    "PaperScope v2 indexes corpus titles only; corpus_1.jsonl does not supply paper full text.",
+    "Re-rendering original PDFs requires optional PyMuPDF. Normal builder runs reuse and hash-verify the included rendered PNGs.",
+    "Seed overrides validated by Hydra composition against installed veRL 0.8.0.dev; training was not started."
+  ],
+  "behavior_changes": [
+    "B1 remains on its original index; B1_fulltext uses a separate index containing SECTION and all five other scientific text-bearing types, and supplies complete indexed text including captions and vector labels.",
+    "Chronological first visits are retained; ranking is ordered citations followed by ordered visits. Legacy trajectories fall back to step order.",
+    "API token usage is accumulated per item using ContextVar isolation; missing usage is null, never estimated, and cache hits consume zero new API tokens.",
+    "Cross-metric training pairs are rejected. When valid L2 examples are scarce, the export reduces L1 examples deterministically while retaining category coverage and the existing L2 ratio.",
+    "Stage-2 prompts omit raw traces and duplicate cards; table macros, condition groups and metric extrema are preserved. Bare titles count as headings rather than research claims."
+  ]
+}
