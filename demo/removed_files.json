@@ -1,0 +1,14 @@
+[
+  "demo/index.html",
+  "demo/.gitignore",
+  "demo/styles.css",
+  "demo/build_demo_bundle.py",
+  "demo/README.md",
+  "demo/app.js",
+  "demo/verification.txt",
+  "demo/assets/figures/2504.20595_fig1b.png",
+  "demo/assets/figures/2402.18571_validation_rewards.png",
+  "demo/data/demo_bundle.json",
+  "demo/data/demo_bundle.js",
+  "tests/test_demo_bundle.py"
+]
