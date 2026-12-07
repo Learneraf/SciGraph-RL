@@ -16,6 +16,7 @@ results/v2/server_*.log
 results/v2/http_*.jsonl
 results/v2/*.log
 results/v2/vllm_help.txt
+demo/.runtime/
 
 # LaTeX intermediate build artifacts and downloaded style kit archive
 paper/*.aux

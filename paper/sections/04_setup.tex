@@ -15,10 +15,11 @@ Auditing our initial frozen split (\texttt{v1}) uncovered four systematic artifa
 \subsection{Baselines and Evaluation Protocol}
 \label{subsec:baselines}
 
-All methods share the same 7B backbone (\texttt{Qwen2.5-7B-Instruct}) and dedicated 7B VLM (\texttt{Qwen2.5-VL-7B-Instruct}):
+Graph and text methods share the same 7B backbone (\texttt{Qwen2.5-7B-Instruct}) and dedicated 7B VLM (\texttt{Qwen2.5-VL-7B-Instruct}):
 \begin{itemize}
   \item \textbf{\texttt{B1} (Paragraph-Only RAG):} Single-pass top-6 retrieval over \texttt{PARAGRAPH} and \texttt{PAPER} nodes only.
   \item \textbf{\texttt{B1\_fulltext} (Fair No-Edge Full-Text RAG):} Single-pass retrieval over \emph{all} six text-bearing node types (including tables, equations, and figure captions) with no graph traversal.
+  \item \textbf{VisRAG (ICLR 2025)~\citep{yu2024visrag}:} The official pretrained VisRAG-Ret embeds all $1{,}057$ pages from the same $40$-paper corpus using its query instruction, attention-mask-weighted pooling, and cosine ranking. We render complete official PDFs at up to $144$ DPI, capped at $1{,}280$ pixels on the longer side. Top-$3$ and Top-$5$ pages are passed jointly to the same Qwen2.5-VL-7B-Instruct generator used by our visual tool. This controls the generator while retaining the external retriever; it is an adaptation of VisRAG, not a reproduction of its original generator scores. Because VisRAG operates on raw PDF pages rather than graph nodes, node-level Evidence F1 is undefined (N/A).
   \item \textbf{\texttt{B3} (Zero-Shot ReAct):} Unfine-tuned 7B model operating all five tools ($\le 7$ turns).
   \item \textbf{\texttt{B5\_clean} / \texttt{B5\_exploratory} (SFT-Only):} 1-epoch SFT policies serving as supervised baselines and RL starting points.
   \item \textbf{\texttt{B4\_matched} (Uniform-Cost GRPO):} Identical initialization, data, steps, reward weights, and gates as \texttt{Ours}, differing \emph{only} in setting all five tool costs to a uniform constant $0.25$.
@@ -27,3 +28,5 @@ All methods share the same 7B backbone (\texttt{Qwen2.5-7B-Instruct}) and dedica
 
 \paragraph{Resource Metering and Statistical Testing.}
 Evaluations run deterministically (temperature $0.0$, max $7$ turns, $4$ concurrent workers, fresh per-method VLM cache). We record actual per-item wall-clock latency and server-reported prompt + completion tokens across policy and live VLM calls. On \textbf{SciRoute v2}, we compute 9-paper cluster bootstrap 95\% CIs ($10{,}000$ draws) and replicate the primary \texttt{exploratory} RL comparison (\texttt{Ours} vs.\ \texttt{B4\_matched}) across two independent seeds ($s=42, 101$) with periodic validation on $20$ held-in validation items at steps $0, 12, 24, 36$.
+
+VisRAG latency includes query encoding, cosine retrieval, image serialization, and live generation, but excludes offline page indexing and model loading. Page counts are recorded separately from VLM invocations: both variants make one multi-image call per query. All $9$ held-out papers are indexed. The original questions and deterministic answer verifier are unchanged; questions requiring internal graph node identifiers therefore impose a representational disadvantage on PDF-only retrieval. Subset intervals resample their observed paper clusters ($3$ for Vision-Mandatory); Dual-Visual contains one paper, so a between-paper interval is unavailable. These intervals quantify question/paper uncertainty within a fixed run, not training or serving variability.

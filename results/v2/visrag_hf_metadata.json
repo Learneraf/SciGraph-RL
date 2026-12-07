@@ -1,0 +1,172 @@
+{
+  "_id": "670d64c75759c2c673faeaca",
+  "id": "openbmb/VisRAG-Ret",
+  "private": false,
+  "pipeline_tag": "feature-extraction",
+  "tags": [
+    "safetensors",
+    "minicpmv",
+    "VisRAG",
+    "feature-extraction",
+    "custom_code",
+    "en",
+    "dataset:openbmb/VisRAG-Ret-Train-In-domain-data",
+    "dataset:openbmb/VisRAG-Ret-Train-Synthetic-data",
+    "arxiv:2410.10594",
+    "base_model:openbmb/MiniCPM-V-2",
+    "base_model:finetune:openbmb/MiniCPM-V-2",
+    "license:apache-2.0",
+    "region:us"
+  ],
+  "downloads": 1106,
+  "likes": 75,
+  "modelId": "openbmb/VisRAG-Ret",
+  "author": "openbmb",
+  "sha": "95ef596df871b606167cb7e4b7215caf1bfdf761",
+  "lastModified": "2024-11-04T13:12:45.000Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "VisRAG_Ret"
+    ],
+    "auto_map": {
+      "AutoConfig": "configuration_minicpm.MiniCPMVConfig",
+      "AutoModel": "modeling_visrag_ret.VisRAG_Ret"
+    },
+    "model_type": "minicpmv",
+    "tokenizer_config": {
+      "use_default_system_prompt": false,
+      "bos_token": "<s>",
+      "eos_token": "</s>",
+      "unk_token": "<unk>",
+      "pad_token": "<unk>"
+    }
+  },
+  "cardData": {
+    "license": "apache-2.0",
+    "datasets": [
+      "openbmb/VisRAG-Ret-Train-In-domain-data",
+      "openbmb/VisRAG-Ret-Train-Synthetic-data"
+    ],
+    "language": [
+      "en"
+    ],
+    "base_model": [
+      "openbmb/MiniCPM-V-2"
+    ],
+    "tags": [
+      "VisRAG"
+    ],
+    "pipeline_tag": "feature-extraction"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size": 1519
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "d29faa8798c651a15b6fc9bd7228e04f9cffac6f",
+      "size": 8152
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "e0740a0d0b1ebaa99f23f50667f9471c6c81cc3c",
+      "size": 1127
+    },
+    {
+      "rfilename": "configuration_minicpm.py",
+      "blobId": "2596b83d2713a0d0bc6cacd7d6dff17a2d2c50fe",
+      "size": 10532
+    },
+    {
+      "rfilename": "model-00001-of-00002.safetensors",
+      "blobId": "9468f2a6d0a1cf7fa63f236e7993a271a0a57a8d",
+      "size": 4993235928,
+      "lfs": {
+        "sha256": "2f2f1f0b353cd125705111c0363dd45baa26a586972152b2d55858bb7e8e53a2",
+        "size": 4993235928,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "model-00002-of-00002.safetensors",
+      "blobId": "377e378dc92a326d5ca993360bd7f6f3241fece6",
+      "size": 1876772888,
+      "lfs": {
+        "sha256": "85c5084077ee3ac7d0bae9bd746f78364ade0299b4fd074e245988e5e9b407f5",
+        "size": 1876772888,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "model.safetensors.index.json",
+      "blobId": "859a4404f3102a6736f3763782a3b03ad880763e",
+      "size": 54568
+    },
+    {
+      "rfilename": "modeling_minicpm.py",
+      "blobId": "38ceaf728936287ad7069d25714f152432bf68a0",
+      "size": 71201
+    },
+    {
+      "rfilename": "modeling_minicpmv.py",
+      "blobId": "f22bce8ad2374cf0a5a5f783f94542e55d510427",
+      "size": 21010
+    },
+    {
+      "rfilename": "modeling_visrag_ret.py",
+      "blobId": "6b03ac2e3d7869fdad315506b2684bb68aa81264",
+      "size": 4606
+    },
+    {
+      "rfilename": "resampler.py",
+      "blobId": "4dc35717d7afa4a053716fceb10def50325c1382",
+      "size": 5614
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "d0621528043e1289c20282fddda9778b3ca1e8e8",
+      "size": 765
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "06d2a845df30fb35627afe08e3ab67fd4ed89487",
+      "size": 6204808
+    },
+    {
+      "rfilename": "tokenizer.model",
+      "blobId": "2eae665fccc665f510fb12ead78b7ca60f9b3470",
+      "size": 1994817,
+      "lfs": {
+        "sha256": "b046f377b2f09a90623a46611bd5d23cb76ac89ca7804a372408f37aff7b96a0",
+        "size": 1994817,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "tokenizer.py",
+      "blobId": "9589a07b98d163da67a74c39473e0abd7f28775e",
+      "size": 983
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "e6eed35aff6b5043ceeef00451368165d20785a4",
+      "size": 3384
+    }
+  ],
+  "spaces": [
+    "tcy6/VisRAG_Pipeline"
+  ],
+  "createdAt": "2024-10-14T18:36:55.000Z",
+  "safetensors": {
+    "parameters": {
+      "BF16": 3434965792
+    },
+    "total": 3434965792
+  },
+  "usedStorage": 6872003633
+}

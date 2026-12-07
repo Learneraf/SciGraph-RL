@@ -214,6 +214,72 @@
 
 ---
 
-## 五、 早期整改记录（已完成项归档）
+## 五、 VisRAG（ICLR 2025）外部方法对比结果与复现协议
+
+### 1. 复现协议与同算力公平对照
+采用 [Yu et al., ICLR 2025](https://openreview.net/forum?id=zG459X3Xge) 的官方 [`openbmb/VisRAG-Ret`](https://huggingface.co/openbmb/VisRAG-Ret) 检索器，固定 revision `95ef596df871b606167cb7e4b7215caf1bfdf761`；两个权重分片均按官方 LFS SHA-256 校验。检索编码遵循官方 query instruction、attention-mask 累积位置加权池化、L2 归一化和余弦相似度排序。生成端使用与本项目视觉工具相同的 `Qwen2.5-VL-7B-Instruct`，将 Top-3 / Top-5 **完整 PDF 页图像**一次送入多图请求。这是控制生成器后的 VisRAG 适配对照，不等同于原论文使用其他生成器得到的分数。
+
+**语料覆盖**：`sciroute_graph.json` 中 40/40 篇论文的官方 arXiv PDF 均成功下载，未使用本地 TeX 回退；共渲染 1,057 页，覆盖全部 9 篇未见测试论文。完整记录见 `data/processed/visrag_pages/manifest.json`（PDF/PNG SHA-256、来源、页数、尺寸）。采用最高 144 DPI、长边不超过 1,280 像素的完整页面，未筛选测试论文或答案页。冻结图谱与测试文件保持只读。
+
+### 2. VisRAG（Top-3 / Top-5）实测对比结果（`results/v2/eval_visrag_k{3,5}_v2.json`）
+
+| 方法 | SciRoute v2 准确率 [95% CI] | Node Evidence F1 | VLM / 题（页数） | 实测耗时 (s/题) | 实测 Tokens/题 | Dual v2 Acc (VLM%) | Vision v2 Acc (VLM%) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `B1_fulltext` (无边全文本 RAG) | 23.2% [12.3, 34.3] | 0.498 | 0.000 (0) | 1.15 | 1,696 | 94.7% (0%) | 23.5% (0%) |
+| `B3` (零样本 ReAct) | 26.1% [17.1, 34.5] | 0.029 | 0.362 | 8.28 | 5,412 | 15.8% (37%) | 82.4% (100%) |
+| **VisRAG (Top-3)** | **24.6%** [12.3, 34.2] | N/A | 1.000 (3 页) | 2.05 | 4,942 | 73.7% (100%) | 76.5% (100%) |
+| **VisRAG (Top-5)** | **24.6%** [11.9, 35.0] | N/A | 1.000 (5 页) | 1.97 | 8,112 | 78.9% (100%) | **82.4%** (100%) |
+| `B5_clean` (1-ep SFT) | 66.7% [56.8, 77.4] | 0.918 | 0.565 | 6.56 | 8,145 | 26.3% (58%) | 58.8% (100%) |
+| `Ours (clean, γ=0.5)` | **65.2%** [52.9, 78.4] | **0.908** | **0.232** | 4.97 | 6,122 | 26.3% (16%) | 52.9% (100%) |
+| `Ours (expl., s42, γ=0.5)` | **62.3%** [50.6, 75.9] | **0.884** | **0.116** | 4.13 | 5,646 | 36.8% (**0%**) | 35.3% (100%) |
+| `Ours (expl., s101, γ=0.5)` | **63.8%** | **0.898** | **0.101** | 4.26 | 5,642 | 36.8% (**0%**) | 52.9% (100%) |
+
+**SciRoute v2 分题型拆解（揭示互补优势）**：
+
+| 题型（SciRoute v2, N=69） | 题数 | `B1_fulltext` | VisRAG (Top-3) | VisRAG (Top-5) | `Ours (clean)` | `Ours (expl. s42)` |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `L1_equation_lookup`（公式定位） | 11 | 0.0% | 0.0% | 0.0% | **100.0%** | 90.9% |
+| `L1_figure_grounding`（图表结构定位） | 24 | 4.2% | 0.0% | 0.0% | **91.7%** | **91.7%** |
+| `L1_table_diff`（表格差值计算） | 14 | 57.1% | 50.0% | 50.0% | 57.1% | **64.3%** |
+| `L1_table_argmax`（单表极值查找） | 14 | 42.9% | **71.4%** | **71.4%** | 28.6% | 14.3% |
+| `L2_citation_hop`（跨论文引用跳） | 3 | 33.3% | 0.0% | 0.0% | 0.0% | 0.0% |
+| `L2_cross_paper_table`（跨论文表对比） | 3 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+
+**客观分析结论**：
+1. **结构化溯源与表格程序计算优势（SciGraph-RL 占优）**：在 SciRoute v2 整体准确率上，`Ours`（`62.3%–65.2%`）显著高于 `VisRAG`（`24.6%`），并提供 `0.884–0.908` 节点级核验证据 F1（VisRAG 无节点级溯源）；在需要多行数值减法的 `L1_table_diff` 上，`Ours`（`57.1%–64.3%`）优于 `VisRAG` 视觉心算（`50.0%`）；同时 `Ours (exploratory)` 将 VLM 调用率降至 `0.101–0.116/题`（`Dual-Visual v2` 上 `0%` VLM），相比 `VisRAG (Top-5)` 的每题 5 整页视觉输入节省约 `30%` 总 Token。
+2. **像素直读与单表查值优势（VisRAG 占优）**：在无需内部图节点 ID 的**单表视觉查值**（`L1_table_argmax` `71.4%`、`Dual-Visual v2` `73.7%–78.9%`）以及**纯像素视觉题**（`Vision-Mandatory v2` `76.5%–82.4%`）上，`VisRAG` 表现非常强劲，但代价是对所有问题均固定发送 3–5 张整页图像（`100%` VLM 调用），无法按题型自适应省算力。这说明**图谱路由 + 程序沙箱**与**视觉原生页检索/像素 VQA**存在清晰的互补空间。
+
+### 3. 指标、测量口径与可复现命令
+
+**指标口径**：答案完全复用项目的 `verify_answer` 与原始 v2 问题/标签。VisRAG 不输出图节点，因此 node-level Evidence F1 / Recall 为 `null`（N/A），不使用自动页到节点映射。主集采用与 `v2_statistics.json` 相同的 seed 42、10,000 次 primary-paper cluster bootstrap；Vision-Mandatory 使用实际出现的 3 篇论文，Dual-Visual 仅有 1 篇论文，不能估计跨论文区间。
+
+**测量口径**：4 个并发生成 worker；每题记录真实 API 响应、服务端 prompt/completion/total tokens、图像页数、查询编码/排序/生成墙钟时间。`latency_sec` 为实测在线阶段时长之和，包括图像序列化与 HTTP 调用，排除离线语料编码和模型加载；同一问题只编码一次，其实测编码耗时用于两个 $K$ 设置。历史图代理结果和新 VisRAG 来自不同时间的服务运行，延迟不是硬件无关结论。两种 VisRAG 均为一次 VLM 调用，但分别发送 3/5 页，不能把调用次数当作视觉输入量。
+
+**可复现命令**（工作目录为项目根目录；容器挂载为 `/workspace`）：
+
+```bash
+python3 scripts/download_visrag_model.py
+python3 scripts/prepare_visrag_corpus.py --root /home/metax/agent --download-only
+docker exec -w /workspace scigraph-rl-train /opt/conda/bin/python scripts/prepare_visrag_corpus.py --render-only
+# 容器未安装 Git；在宿主机记录共享工作区的真实 Git 信息：
+python3 - <<'PYGIT'
+import json, subprocess
+from pathlib import Path
+Path('results/v2/visrag_git_provenance.json').write_text(json.dumps({
+    'git_commit': subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
+    'git_dirty': bool(subprocess.check_output(['git','status','--porcelain'], text=True).strip()),
+    'git_status': subprocess.check_output(['git','status','--porcelain'], text=True),
+    'source': 'host Git executable; container shares this exact workspace'}, indent=2)+'\n')
+PYGIT
+# 安装在独立目录，不改已有服务环境：
+docker exec scigraph-rl-train /opt/conda/bin/pip install --target /workspace/.cache/visrag_python --no-deps transformers==4.40.2 tokenizers==0.19.1 timm==0.9.10 sentencepiece==0.2.0
+docker exec -w /workspace -e CUDA_VISIBLE_DEVICES=1 -e HF_HOME=/workspace/.cache/huggingface -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e PYTHONPATH=/workspace/.cache/visrag_python:/workspace/src:/workspace scigraph-rl-train /opt/conda/bin/python scripts/eval_visrag.py --revision 95ef596df871b606167cb7e4b7215caf1bfdf761
+```
+
+网络下载在宿主机完成；容器只读取共享缓存。编码仅使用获准的空闲设备，完成查询编码后子进程退出，随后主进程才执行生成，从而释放包括运行时残留在内的显存。`cache/visrag_ret_embeddings.pt` 校验模型 revision 和页面 manifest；`results/v2/visrag_traces.jsonl` 保存真实逐题响应并校验恢复运行的配置签名。两个最终结果文件还记录代码/数据 SHA-256、包版本、Git 状态、完整提示词和 bootstrap 区间。重跑若要发起全新生成请求，应先将已有 trace journal 移至单独归档目录。
+
+---
+
+## 六、 早期整改记录（已完成项归档）
 
 （以下原第四节待办中的 v2 纠错、无泄漏 PaperScope v2、视觉必需对照、`B1_fulltext`、真实检索排序、M3SciQA 拆分指标、实测延迟/Token 溯源、Stage-2 载荷压缩及双种子周期验证均已于上述 Phase 4 中执行并落盘。）

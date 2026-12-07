@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\caption{Diagnostic routing and out-of-domain (OOD) results: \textbf{Dual-Visual v2} ($N=19$, table-solvable), \textbf{Vision-Mandatory v2} ($N=17$, pixel-verified), \textbf{M3SciQA} ($N=50$, split into 20 exact / 30 open items; chronological \texttt{ref\_MRR}), and leak-free \textbf{PaperScope v2} ($N=40$, corpus titles + unsupervised title-term hubs only).}
+\caption{Diagnostic routing and out-of-domain (OOD) results: \textbf{Dual-Visual v2} ($N=19$, table-solvable), \textbf{Vision-Mandatory v2} ($N=17$, pixel-verified), \textbf{M3SciQA} ($N=50$, split into 20 exact / 30 open items; chronological \texttt{ref\_MRR}), and leak-free \textbf{PaperScope v2} ($N=40$, corpus titles + unsupervised title-term hubs only). VisRAG uses one multi-page VLM call per question; dashes denote unevaluated OOD settings.}
 \label{tab:routing_ood}
 \vskip 0.06in
 \begin{center}
@@ -12,6 +12,8 @@ Method & Dual v2 Acc & Dual VLM\% & Vision v2 Acc & Vision VLM\% & M3 EM & M3 Op
 \texttt{B1} & 10.5\% & 0\% & 23.5\% & 0\% & 10.0\% & 0.422 & 0.730 & 0.025 / 0.055 \\
 \texttt{B1\_fulltext} & 94.7\% & 0\% & 23.5\% & 0\% & 5.0\% & 0.461 & 0.720 & 0.036 / 0.059 \\
 \texttt{B3} (Zero-Shot) & 15.8\% & 37\% & 82.3\% & 100\% & 0.0\% & 0.298 & 0.523 & 0.139 / 0.178 \\
+VisRAG (Top-3) & 73.7\% & 100\% & 76.5\% & 100\% & -- & -- & -- & -- \\
+VisRAG (Top-5) & 78.9\% & 100\% & 82.4\% & 100\% & -- & -- & -- & -- \\
 \midrule
 \texttt{B5\_clean} & 26.3\% & 58\% & 58.8\% & 100\% & 10.0\% & 0.349 & 0.544 & 0.010 / 0.019 \\
 \texttt{B4\_matched} (clean) & 36.8\% & 0\% & 52.9\% & 100\% & 10.0\% & 0.290 & 0.567 & 0.011 / 0.033 \\

@@ -1,7 +1,7 @@
 \section{Experimental Results}
 \label{sec:results}
 
-Across $11$ main configurations and $2$ independent seed-$101$ replications, we evaluate $2{,}535$ predictions with complete wall-clock latency and server-reported token accounting ($13.2\text{M}$ tokens on the $11$-model matrix).
+The $11$ graph/text configurations and $2$ independent seed-$101$ replications comprise $2{,}535$ predictions with complete wall-clock latency and server-reported token accounting ($13.2\text{M}$ tokens on the $11$-model matrix). We additionally evaluate VisRAG at two retrieval depths on the three audited SciRoute suites, using the same visual generation backbone.
 
 \input{tables/tab_main_sciroute_v2}
 \input{figures/fig2_pareto_v2}
@@ -13,6 +13,9 @@ Table~\ref{tab:main_sciroute_v2} and Figure~\ref{fig:pareto_v2} summarize result
 
 \paragraph{Gains Over Flat RAG and Zero-Shot Prompting.}
 Indexing tables, equations, and captions in flat RAG (\texttt{B1\_fulltext}) raises accuracy from $2.9\%$ (\texttt{B1}) to $23.2\%$ and Evidence F1 from $0.000$ to $0.498$, confirming that paragraph-only \texttt{B1} understated flat-text RAG. Zero-shot \texttt{B3} reaches $26.1\%$ accuracy at high latency ($8.28\text{s/Q}$) and poor format compliance ($21.7\%$). Fine-tuned graph agents reach $60.9\%$--$66.7\%$ accuracy and $0.884$--$0.923$ Evidence F1, with \texttt{Ours (clean)} achieving $65.2\%$ accuracy, $0.908$ Evidence F1, and $94.2\%$ format compliance.
+
+\paragraph{Comparison with VisRAG (ICLR 2025).}
+Indexing all $40$ corpus PDFs ($1{,}057$ full-page images) with \texttt{openbmb/VisRAG-Ret} and generating with the same \texttt{Qwen2.5-VL-7B-Instruct} backbone, VisRAG achieves fast single-call latency ($1.97$--$2.05\text{s/Q}$), yet obtains $24.6\%$ accuracy on \textbf{SciRoute v2} at both $K=3$ ($4{,}942$ tokens) and $K=5$ ($8{,}112$ tokens) while exposing no node-level Evidence F1. Category breakdown explains the complementary strengths: VisRAG scores $0.0\%$ on internal node-grounding tasks (\texttt{L1\_equation\_lookup}, \texttt{L1\_figure\_grounding}) and cross-paper two-hop items, and $50.0\%$ on \texttt{L1\_table\_diff} (below \texttt{Ours} at $57.1\%$--$64.3\%$ via sandboxed Python), whereas VisRAG reaches $71.4\%$ on single-table \texttt{L1\_table\_argmax}, $73.7\%$--$78.9\%$ on \textbf{Dual-Visual v2}, and $76.5\%$--$82.4\%$ on pixel-only \textbf{Vision-Mandatory v2}---always sending $3$--$5$ full pages ($100\%$ VLM rate) per query rather than routing selectively.
 
 \paragraph{GRPO Cuts Real Latency and Tokens Over SFT.}
 Compared to their SFT starting points, GRPO policies substantially improve inference efficiency without claiming a broad accuracy gain:
@@ -53,7 +56,7 @@ Table~\ref{tab:routing_ood} and Figure~\ref{fig:routing_diag} summarize our rout
 On pixel-only \textbf{Vision-Mandatory v2} ($N=17$), text-only \texttt{B1} and \texttt{B1\_fulltext} score $23.5\%$, confirming non-leakage. Crucially, \textbf{every fine-tuned policy---including \texttt{Ours} ($\gamma=1.5$)---calls the VLM on $100\%$ of Vision-Mandatory questions}, whereas \texttt{Ours} (\texttt{exploratory}, both seeds) calls the VLM on \textbf{$0\%$} of table-solvable \textbf{Dual-Visual v2} questions, confirming selective modality routing rather than collapse to a zero-VLM policy.
 
 \paragraph{Training-Distribution Gaps Exposed by v2.}
-Accuracy diagnostics pinpoint two specific limitations of the current training set: (1) on \textbf{Dual-Visual v2} ($N=19$), \texttt{B1\_fulltext} achieves $94.7\%$ by reading macro-expanded tables directly, whereas fine-tuned policies score $26.3\%$--$36.8\%$ because their single-column pandas scripts ignore the composite \texttt{Query Type} filter; and (2) on \textbf{Vision-Mandatory v2} ($N=17$), zero-shot \texttt{B3} achieves $82.4\%$ while fine-tuned policies score $35.3\%$--$52.9\%$, since training trajectories contained only figure-ID grounding rather than pixel-based VQA.
+Accuracy diagnostics pinpoint two specific limitations of the current training set: (1) on \textbf{Dual-Visual v2} ($N=19$), \texttt{B1\_fulltext} achieves $94.7\%$ by reading macro-expanded tables directly, whereas GRPO policies score $26.3\%$--$36.8\%$ because their single-column pandas scripts ignore the composite \texttt{Query Type} filter; and (2) on \textbf{Vision-Mandatory v2} ($N=17$), zero-shot \texttt{B3} achieves $82.4\%$ while GRPO policies score $35.3\%$--$52.9\%$, since training trajectories contained only figure-ID grounding rather than pixel-based VQA.
 
 \paragraph{Out-of-Domain Retrieval.}
 On \textbf{M3SciQA} ($N=50$), \texttt{Ours (clean)} leads Exact Match ($15.0\%$) with $0.567$ chronological \texttt{ref\_MRR}, but trails \texttt{B1\_fulltext} on open Token F1 ($0.287$ vs.\ $0.461$) and \texttt{ref\_MRR} ($0.720$). On leak-free \textbf{PaperScope v2} ($N=40$), removing test-link leakage lowers fine-tuned recall to $0.005$--$0.030$, below zero-shot \texttt{B3} ($0.139$ recall, $0.357$ visit-only MRR), revealing structural overfitting to rich LaTeX schemas when transferring zero-shot to sparse title-only indices.

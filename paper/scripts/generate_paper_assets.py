@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 
-ROOT = Path("/home/metax/agent")
+ROOT = Path(__file__).resolve().parents[2]
 V2_DIR = ROOT / "results" / "v2"
 PAPER_DIR = ROOT / "paper"
 FIG_DIR = PAPER_DIR / "figures"
@@ -242,6 +242,20 @@ def write_fig2_pareto_v2(stats: dict[str, Any], evals: dict[str, dict[str, Any]]
     b4e = pt("b4_matched_exploratory")
     oe = pt("ours_grpo_exploratory")
     og = pt("ours_g15_exploratory")
+    vis = {k: evals[f"visrag_k{k}"]["datasets"]["sciroute_v2"]["summary"] for k in (3, 5)}
+    latency_max = max(9.1, max(v["avg_latency_sec"] for v in vis.values()) * 1.25)
+    vis_lat_tex = "\n".join([
+        rf"  \addplot[only marks, mark=diamond*, mark size=2.8pt, color=teal!80!black] coordinates {{({vis[3]['avg_latency_sec']:.4f},{vis[3]['accuracy']*100:.3f})}};",
+        rf"  \addplot[only marks, mark=diamond*, mark size=2.8pt, color=violet!80!black] coordinates {{({vis[5]['avg_latency_sec']:.4f},{vis[5]['accuracy']*100:.3f})}};",
+        rf"  \node[font=\tiny, anchor=south west, text=teal!80!black] at (axis cs:{vis[3]['avg_latency_sec']+0.12:.4f},{vis[3]['accuracy']*100+1.5:.3f}) {{VisRAG-3}};",
+        rf"  \node[font=\tiny, anchor=north west, text=violet!80!black] at (axis cs:{vis[5]['avg_latency_sec']+0.12:.4f},{vis[5]['accuracy']*100-1.5:.3f}) {{VisRAG-5}};",
+    ])
+    vis_vlm_tex = "\n".join([
+        rf"  \addplot[only marks, mark=diamond*, mark size=2.8pt, color=teal!80!black] coordinates {{({vis[3]['avg_vlm_calls']:.4f},{vis[3]['accuracy']*100:.3f})}};",
+        rf"  \addplot[only marks, mark=diamond*, mark size=2.8pt, color=violet!80!black] coordinates {{({vis[5]['avg_vlm_calls']:.4f},{vis[5]['accuracy']*100:.3f})}};",
+        rf"  \node[font=\tiny, anchor=south east, text=teal!80!black] at (axis cs:{vis[3]['avg_vlm_calls']-0.015:.4f},{vis[3]['accuracy']*100+1.5:.3f}) {{VisRAG-3}};",
+        rf"  \node[font=\tiny, anchor=north east, text=violet!80!black] at (axis cs:{vis[5]['avg_vlm_calls']-0.015:.4f},{vis[5]['accuracy']*100-1.5:.3f}) {{VisRAG-5}};",
+    ])
 
     tex = rf"""\begin{{figure*}}[t]
 \centering
@@ -253,7 +267,7 @@ def write_fig2_pareto_v2(stats: dict[str, Any], evals: dict[str, dict[str, Any]]
   xlabel={{Measured Wall-Clock Latency (s / question)}},
   ylabel={{SciRoute v2 Accuracy (\%)}},
   title={{(a) Accuracy vs.\ Measured Latency}},
-  xmin=0.4, xmax=9.1, ymin=0, ymax=82,
+  xmin=0.4, xmax={latency_max:.2f}, ymin=0, ymax=82,
   grid=major, grid style={{dotted, gray!50}},
   tick label style={{font=\scriptsize}},
   label style={{font=\footnotesize}},
@@ -276,7 +290,7 @@ def write_fig2_pareto_v2(stats: dict[str, Any], evals: dict[str, dict[str, Any]]
   \draw[-{{Stealth[length=1.8mm]}}, dashed, blue!70, line width=0.7pt] (axis cs:{b5c[0]:.3f},{b5c[2]:.2f}) -- (axis cs:{oc[0]:.3f},{oc[2]:.2f});
   \draw[-{{Stealth[length=1.8mm]}}, dashed, red!75!black, line width=0.7pt] (axis cs:{b5e[0]:.3f},{b5e[2]:.2f}) -- (axis cs:{oe[0]:.3f},{oe[2]:.2f});
 
-  \node[font=\tiny, anchor=west] at (axis cs:1.25,22.5) {{\texttt{{B1\_fulltext}}}};
+  \node[font=\tiny, anchor=north west] at (axis cs:0.62,19.5) {{\texttt{{B1\_fulltext}}}};
   \node[font=\tiny, anchor=west, text=gray!80!black] at (axis cs:1.25,4.2) {{\texttt{{B1}}}};
   \node[font=\tiny, anchor=east, text=orange!80!black] at (axis cs:8.15,28.5) {{\texttt{{B3}}}};
   \node[font=\tiny, anchor=west, text=blue!70] at (axis cs:6.68,69.5) {{\texttt{{B5}} clean}};
@@ -284,6 +298,7 @@ def write_fig2_pareto_v2(stats: dict[str, Any], evals: dict[str, dict[str, Any]]
   \node[font=\tiny, anchor=north, text=cyan!75!black] at (axis cs:4.75,54.8) {{w/o edges}};
   \node[font=\tiny, anchor=east, text=purple!80!black] at (axis cs:3.65,62.3) {{\textbf{{\texttt{{Ours}} ($\gamma=1.5$)}}}};
   \node[font=\tiny, anchor=west, text=red!60] at (axis cs:6.48,60.5) {{\texttt{{B5}} expl.}};
+{vis_lat_tex}
 \end{{axis}}
 
 \begin{{axis}}[
@@ -294,7 +309,7 @@ def write_fig2_pareto_v2(stats: dict[str, Any], evals: dict[str, dict[str, Any]]
   height=4.8cm,
   xlabel={{Average VLM Calls / Question}},
   title={{(b) Accuracy vs.\ VLM Invocation Rate}},
-  xmin=-0.05, xmax=0.95, ymin=0, ymax=82,
+  xmin=-0.05, xmax=1.18, ymin=0, ymax=82,
   yticklabels={{}},
   grid=major, grid style={{dotted, gray!50}},
   tick label style={{font=\scriptsize}},
@@ -326,10 +341,11 @@ def write_fig2_pareto_v2(stats: dict[str, Any], evals: dict[str, dict[str, Any]]
   \node[font=\tiny, anchor=south, text=purple!80!black] at (axis cs:0.06,69.5) {{\textbf{{$\gamma=1.5$}}}};
   \node[font=\tiny, anchor=west, text=orange!80!black] at (axis cs:0.39,26.1) {{\texttt{{B3}}}};
   \node[font=\tiny, anchor=west, text=black!75] at (axis cs:0.03,23.2) {{\texttt{{B1\_fulltext}}}};
+{vis_vlm_tex}
 \end{{axis}}
 \end{{tikzpicture}}
 \vskip -0.08in
-\caption{{Efficiency--accuracy trade-off on \textbf{{SciRoute-MMBench v2}} ($N=69$). Dashed arrows show SFT$\to$GRPO transitions. Hollow red circle/pentagon indicate independent seed $s=101$ for \texttt{{B4\_matched}} and \texttt{{Ours}} (\texttt{{exploratory}}), closely reproducing $s=42$. Under \texttt{{exploratory}} initialization, cost-asymmetric GRPO shifts left of uniform-cost \texttt{{B4\_matched}} in both measured latency and VLM calls.}}
+\caption{{Efficiency--accuracy trade-off on \textbf{{SciRoute-MMBench v2}} ($N=69$). VisRAG-3/5 use the official external retriever and one generator call with 3/5 full pages; page counts are not invocation counts. Latency excludes offline indexing and includes query encoding. Dashed arrows show SFT$\to$GRPO transitions. Hollow red circle/pentagon indicate independent seed $s=101$ for \texttt{{B4\_matched}} and \texttt{{Ours}} (\texttt{{exploratory}}), closely reproducing $s=42$. Under \texttt{{exploratory}} initialization, cost-asymmetric GRPO shifts left of uniform-cost \texttt{{B4\_matched}} in both measured latency and VLM calls.}}
 \label{{fig:pareto_v2}}
 \vskip -0.1in
 \end{{figure*}}
@@ -514,6 +530,8 @@ def write_tables(stats: dict[str, Any], evals: dict[str, dict[str, Any]]) -> Non
         ("b1", r"\texttt{B1} (Para-Only RAG)", "Base"),
         ("b1_fulltext", r"\texttt{B1\_fulltext} (No-Edge RAG)", "Base"),
         ("b3", r"\texttt{B3} (Zero-Shot ReAct)", "Base"),
+        ("visrag_k3", r"VisRAG (Top-3)", "External"),
+        ("visrag_k5", r"VisRAG (Top-5)", "External"),
         ("MIDRULE", "", ""),
         ("b5_clean", r"\texttt{B5\_clean} (1-ep SFT)", "Clean"),
         ("b4_matched_clean", r"\texttt{B4\_matched} (Uniform RL)", "Clean"),
@@ -527,7 +545,7 @@ def write_tables(stats: dict[str, Any], evals: dict[str, dict[str, Any]]) -> Non
     ]
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{Main evaluation on \textbf{SciRoute-MMBench v2} ($N=69$, 9 held-out papers). Brackets show 9-paper cluster bootstrap 95\% CIs (10,000 draws; single training seed $s=42$). Latency and tokens are wall-clock and server-reported actuals across 4 concurrent workers.}",
+        r"\caption{Main evaluation on \textbf{SciRoute-MMBench v2} ($N=69$, 9 held-out papers). Brackets show 9-paper cluster bootstrap 95\% CIs (10,000 draws; single observed run; trained policies use $s=42$). Latency and tokens are measured with 4 concurrent workers. VisRAG operates on raw PDF pages, so node-level Evidence F1 and graph-format compliance are N/A.}",
         r"\label{tab:main_sciroute_v2}",
         r"\vskip 0.06in",
         r"\begin{center}",
@@ -545,11 +563,12 @@ def write_tables(stats: dict[str, Any], evals: dict[str, dict[str, Any]]) -> Non
         s = stats["methods"][key]
         raw = evals[key]["datasets"]["sciroute_v2"]["summary"]
         acc_str = f"{s['acc']['mean']*100:.1f} [{s['acc']['low']*100:.1f}, {s['acc']['high']*100:.1f}]"
-        ev_str = f"{s['evid_f1']['mean']:.3f} [{s['evid_f1']['low']:.3f}, {s['evid_f1']['high']:.3f}]"
+        ev_str = "N/A" if s["evid_f1"] is None else f"{s['evid_f1']['mean']:.3f} [{s['evid_f1']['low']:.3f}, {s['evid_f1']['high']:.3f}]"
         vlm_str = f"{s['vlm_calls']['mean']:.3f} [{s['vlm_calls']['low']:.3f}, {s['vlm_calls']['high']:.3f}]"
+        fmt = f"{raw['format_valid_rate']*100:.1f}" + r"\%" if 'format_valid_rate' in raw else "N/A"
         lines.append(
             f"{label} & {init} & {acc_str} & {ev_str} & {vlm_str} & "
-            f"{raw['avg_latency_sec']:.2f} & {raw['avg_total_tokens']:,.0f} & {raw['format_valid_rate']*100:.1f}\\% \\\\"
+            f"{raw['avg_latency_sec']:.2f} & {raw['avg_total_tokens']:,.0f} & {fmt} \\\\"
         )
     lines += [
         r"\bottomrule",
@@ -611,6 +630,8 @@ def write_tables(stats: dict[str, Any], evals: dict[str, dict[str, Any]]) -> Non
         ("b1", r"\texttt{B1}"),
         ("b1_fulltext", r"\texttt{B1\_fulltext}"),
         ("b3", r"\texttt{B3} (Zero-Shot)"),
+        ("visrag_k3", "VisRAG (Top-3)"),
+        ("visrag_k5", "VisRAG (Top-5)"),
         ("MIDRULE", ""),
         ("b5_clean", r"\texttt{B5\_clean}"),
         ("b4_matched_clean", r"\texttt{B4\_matched} (clean)"),
@@ -623,7 +644,7 @@ def write_tables(stats: dict[str, Any], evals: dict[str, dict[str, Any]]) -> Non
     ]
     t3 = [
         r"\begin{table*}[t]",
-        r"\caption{Diagnostic routing and out-of-domain (OOD) results: \textbf{Dual-Visual v2} ($N=19$, table-solvable), \textbf{Vision-Mandatory v2} ($N=17$, pixel-verified), \textbf{M3SciQA} ($N=50$, split into 20 exact / 30 open items; chronological \texttt{ref\_MRR}), and leak-free \textbf{PaperScope v2} ($N=40$, corpus titles + unsupervised title-term hubs only).}",
+        r"\caption{Diagnostic routing and out-of-domain (OOD) results: \textbf{Dual-Visual v2} ($N=19$, table-solvable), \textbf{Vision-Mandatory v2} ($N=17$, pixel-verified), \textbf{M3SciQA} ($N=50$, split into 20 exact / 30 open items; chronological \texttt{ref\_MRR}), and leak-free \textbf{PaperScope v2} ($N=40$, corpus titles + unsupervised title-term hubs only). VisRAG uses one multi-page VLM call per question; dashes denote unevaluated OOD settings.}",
         r"\label{tab:routing_ood}",
         r"\vskip 0.06in",
         r"\begin{center}",
@@ -641,6 +662,12 @@ def write_tables(stats: dict[str, Any], evals: dict[str, dict[str, Any]]) -> Non
         d = evals[k]["datasets"]
         dv = d["sciroute_dual_visual_v2"]
         vm = d["sciroute_vision_mandatory_v2"]
+        if k.startswith("visrag_"):
+            dv_rate=100*sum(p['vlm_calls']>0 for p in dv['predictions'])/len(dv['predictions'])
+            vm_rate=100*sum(p['vlm_calls']>0 for p in vm['predictions'])/len(vm['predictions'])
+            t3.append(f"{lbl} & {dv['summary']['accuracy']*100:.1f}\\% & {dv_rate:.0f}\\% & "
+                      f"{vm['summary']['accuracy']*100:.1f}\\% & {vm_rate:.0f}\\% & -- & -- & -- & -- \\\\")
+            continue
         m3 = d["m3sciqa"]["summary"]
         ps = d["paperscope_v2"]["summary"]
         dv_vlm_pct = 100.0 * sum(1 for p in dv["predictions"] if p["vlm_calls"] > 0) / len(dv["predictions"])
@@ -724,8 +751,13 @@ def main() -> None:
         "ours_g15_exploratory": "eval_ours_g15_exploratory_v2.json",
         "ours_s101": "eval_ours_grpo_exploratory_s101_v2.json",
         "b4_s101": "eval_b4_matched_exploratory_s101_v2.json",
+        "visrag_k3": "eval_visrag_k3_v2.json",
+        "visrag_k5": "eval_visrag_k5_v2.json",
     }
     evals = {k: load_eval(fn) for k, fn in eval_files.items()}
+    for k in (3,5):
+        summary=evals[f"visrag_k{k}"]["datasets"]["sciroute_v2"]["summary"]
+        stats["methods"][f"visrag_k{k}"] = dict(summary["bootstrap"]["ci95"], evid_f1=None)
     write_fig1_architecture()
     write_fig2_pareto_v2(stats, evals)
     write_fig3_routing_diagnostics(evals)

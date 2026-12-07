@@ -1,0 +1,6 @@
+{
+  "git_commit": "b7245c4a00b087417b12872e3972048eb0fb800b",
+  "git_dirty": true,
+  "git_status": " M docs/EXPERIMENT_RESULTS.md\n M paper/main.pdf\n M paper/references.bib\n M paper/scripts/generate_paper_assets.py\n M paper/sections/04_setup.tex\n M paper/sections/05_results.tex\n?? \"SciGraph-RL_\\351\\241\\271\\347\\233\\256\\350\\257\\264\\346\\230\\216\\346\\226\\207\\346\\241\\243.docx\"\n?? demo/\n?? results/v2/visrag_api_smoke.json\n?? results/v2/visrag_frozen_sha256.json\n?? results/v2/visrag_hf_metadata.json\n?? scripts/download_visrag_model.py\n?? scripts/eval_visrag.py\n?? scripts/prepare_visrag_corpus.py\n?? src/scigraph_rl/baselines/visrag.py\n?? tests/test_visrag.py\n",
+  "source": "host Git executable; container shares this exact workspace"
+}
